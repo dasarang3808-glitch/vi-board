@@ -307,6 +307,222 @@
     }
   }
 
+  /* =====================================================================
+     3번 테마 — '버터 옐로 × 차콜' (html[data-theme="butter"], 뮤즈 ⑯ 스타일)
+     부드러운 버터 옐로 전광판(#FFF3B8) + 차콜 굵은 글씨(#1F2429) + 순백 입체 키캡
+     선택 = 딥 차콜(#1F2429→#2F363D) + 순백 글씨. (밝은 테마 — OS 다크에서도 그대로)
+     ===================================================================== */
+  html[data-theme="butter"] {
+    --bg: #fff8e1;
+    --bg-deco: rgba(255, 253, 240, 0.95);
+    --card: #ffffff;
+    --card-2: #fffbee;
+    --ink: #1f2429;
+    --ink-2: #474e56;
+    --ink-3: #6b727b;
+    --line: #ebddb0;
+    --line-2: #f3e9c8;
+    --accent: #1f2429;
+    --accent-2: #0f1215;
+    --accent-tint: #fff3c4;
+    --sky-1: #ffe9a3;
+    --sky-2: #ffdd7a;
+    --sky-border: #d9ae33;
+    --sky-lip: #c39a26;
+    --sky-ink: #1f2429;
+    --danger: #b42318;
+    --danger-tint: #fdecea;
+    --danger-fill-1: #c93227;
+    --danger-fill-2: #b42318;
+    --danger-lip: #7e1710;
+
+    --case-1: #ffffff;
+    --case-2: #fff7dd;
+    --case-line: #efe2b8;
+    --case-shadow: 0 8px 22px rgba(122, 95, 10, 0.14);
+    --case-ink: #474e56;
+    --case-ok: #0a7a52;
+    --case-warn: #8a5300;
+
+    --led-1: #fff5c2;
+    --led-2: #ffefab;
+    --led-edge: #e2c458;
+    --led-text: #1f2429;
+    --led-ko: #3a3f45;
+    --led-shadow: 0 2px 0 #e9d58c, 0 10px 24px rgba(122, 95, 10, 0.14), inset 0 1px 0 #fffdf0;
+    --led-glow: rgba(138, 105, 20, 0.45);
+
+    --key-top: #ffffff;
+    --key-bottom: #fffbef;
+    --key-border: #e9dcb4;
+    --key-lip: #dcc98c;
+    --key-sheen: #ffffff;
+    --key-shadow: 0 2px 6px rgba(122, 95, 10, 0.12);
+    --key-press-bg: #fff3c4;
+    --fn-top: #fffbee;
+    --fn-bottom: #fff4d2;
+
+    --fill-top: #1f2429;
+    --fill-bottom: #2f363d;
+    --fill-border: #0f1215;
+    --fill-lip: #0f1215;
+    --fill-sheen: rgba(255, 255, 255, 0.14);
+    --fill-ink: #ffffff;
+    --sub-on-accent: #e3e8ee;
+
+    --toast-bg: #1f2429;
+    --toast-fg: #ffffff;
+    --sheet: #ffffff;
+    --sheet-line: #ebddb0;
+    --backdrop: rgba(40, 34, 10, 0.45);
+    --shadow: 0 2px 10px rgba(122, 95, 10, 0.10);
+    --shadow-press: 0 2px 8px rgba(15, 18, 21, 0.35);
+  }
+
+  /* =====================================================================
+     4번 테마 — '아이보리 블랙' (html[data-theme="ivory"], 클로드 ★ 아이보리 반전)
+     깔끔한 순백 전광판(#FFFFFF · 먹색 외곽선) + 먹색 굵은 글씨(#1B1B1D)
+     + 정갈한 화이트 입체 키캡. 선택 = 먹색(#1B1B1D→#2E2E31) + 순백 글씨. 갈색 없음.
+     ===================================================================== */
+  html[data-theme="ivory"] {
+    --bg: #f5f3ee;
+    --bg-deco: rgba(255, 255, 255, 0.95);
+    --card: #ffffff;
+    --card-2: #f7f6f2;
+    --ink: #1b1b1d;
+    --ink-2: #45454a;
+    --ink-3: #66666c;
+    --line: #d9d7d0;
+    --line-2: #e8e6e0;
+    --accent: #1b1b1d;
+    --accent-2: #000000;
+    --accent-tint: #ecebe6;
+    --sky-1: #f6f4ef;
+    --sky-2: #e9e7e1;
+    --sky-border: #c6c4bc;
+    --sky-lip: #b3b1a8;
+    --sky-ink: #1b1b1d;
+    --danger: #b42318;
+    --danger-tint: #fdecea;
+    --danger-fill-1: #c93227;
+    --danger-fill-2: #b42318;
+    --danger-lip: #7e1710;
+
+    --case-1: #ffffff;
+    --case-2: #f6f5f1;
+    --case-line: #e2e0d9;
+    --case-shadow: 0 8px 22px rgba(27, 27, 29, 0.10);
+    --case-ink: #45454a;
+    --case-ok: #0a7a52;
+    --case-warn: #8a5300;
+
+    --led-1: #ffffff;
+    --led-2: #fcfcfa;
+    --led-edge: #1b1b1d;
+    --led-text: #1b1b1d;
+    --led-ko: #3c3c40;
+    --led-shadow: 0 2px 0 #d9d7d0, 0 10px 24px rgba(27, 27, 29, 0.10), inset 0 1px 0 #ffffff;
+    --led-glow: rgba(27, 27, 29, 0.35);
+
+    --key-top: #ffffff;
+    --key-bottom: #f7f6f2;
+    --key-border: #d3d1ca;
+    --key-lip: #b7b5ac;
+    --key-sheen: #ffffff;
+    --key-shadow: 0 2px 6px rgba(27, 27, 29, 0.08);
+    --key-press-bg: #ecebe6;
+    --fn-top: #f3f2ee;
+    --fn-bottom: #eae8e3;
+
+    --fill-top: #1b1b1d;
+    --fill-bottom: #2e2e31;
+    --fill-border: #000000;
+    --fill-lip: #000000;
+    --fill-sheen: rgba(255, 255, 255, 0.16);
+    --fill-ink: #ffffff;
+    --sub-on-accent: #dedee0;
+
+    --toast-bg: #1b1b1d;
+    --toast-fg: #ffffff;
+    --sheet: #ffffff;
+    --sheet-line: #d9d7d0;
+    --backdrop: rgba(20, 20, 22, 0.45);
+    --shadow: 0 2px 10px rgba(27, 27, 29, 0.08);
+    --shadow-press: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  /* =====================================================================
+     5번 테마 — '먹색 다크' (html[data-theme="ink"], 클로드 ★ 먹색)
+     눈부심 0 차분한 먹색 전광판(#232325) + 순백 굵은 글씨(#F7F7F5)
+     + 정갈한 다크 슬레이트 키캡. 선택 = 화이트 키캡(#FFFFFF→#E9E9E6) + 먹색 글씨. 갈색 없음.
+     ===================================================================== */
+  html[data-theme="ink"] {
+    --bg: #171719;
+    --bg-deco: rgba(40, 40, 44, 0.60);
+    --card: #222224;
+    --card-2: #1c1c1e;
+    --ink: #f5f5f3;
+    --ink-2: #c3c3c6;
+    --ink-3: #9a9aa0;
+    --line: #38383c;
+    --line-2: #2a2a2e;
+    --accent: #f0f0ee;
+    --accent-2: #c9c9c6;
+    --accent-tint: #2b2b30;
+    --sky-1: #e9e9e6;
+    --sky-2: #d6d6d2;
+    --sky-border: #b5b5b0;
+    --sky-lip: #8f8f8a;
+    --sky-ink: #1b1b1d;
+    --danger: #ff8a80;
+    --danger-tint: #2e1b1b;
+    --danger-fill-1: #c93227;
+    --danger-fill-2: #b42318;
+    --danger-lip: #7e1710;
+
+    --case-1: #1f1f22;
+    --case-2: #171719;
+    --case-line: #303034;
+    --case-shadow: 0 8px 22px rgba(0, 0, 0, 0.50);
+    --case-ink: #c3c3c6;
+    --case-ok: #7fe0c0;
+    --case-warn: #ffd38a;
+
+    --led-1: #262629;
+    --led-2: #232325;
+    --led-edge: #3c3c40;
+    --led-text: #f7f7f5;
+    --led-ko: #cfcfcc;
+    --led-shadow: 0 2px 0 #0c0c0d, 0 10px 24px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --led-glow: rgba(255, 255, 255, 0.35);
+
+    --key-top: #303035;
+    --key-bottom: #29292d;
+    --key-border: #44444a;
+    --key-lip: #131315;
+    --key-sheen: rgba(255, 255, 255, 0.07);
+    --key-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    --key-press-bg: #3a3a40;
+    --fn-top: #2a2a2f;
+    --fn-bottom: #242428;
+
+    --fill-top: #ffffff;
+    --fill-bottom: #e9e9e6;
+    --fill-border: #ffffff;
+    --fill-lip: #a9a9a4;
+    --fill-sheen: #ffffff;
+    --fill-ink: #1b1b1e;
+    --sub-on-accent: #44444a;
+
+    --toast-bg: #f7f7f5;
+    --toast-fg: #171719;
+    --sheet: #202023;
+    --sheet-line: #38383c;
+    --backdrop: rgba(0, 0, 0, 0.70);
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.40);
+    --shadow-press: 0 2px 10px rgba(0, 0, 0, 0.50);
+  }
+
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
@@ -465,8 +681,7 @@
     font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", sans-serif;
     line-height: 1;
   }
-  .theme-btn .theme-cur { font-size: 20px; font-weight: 700; color: var(--accent); }
-  .theme-btn .theme-of { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+  .theme-btn .theme-ico { font-size: 21px; line-height: 1; font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Sans CJK KR', sans-serif; }
   @keyframes ledGlow {
     from { text-shadow: 0 0 0 rgba(0, 0, 0, 0); }
     to   { text-shadow: 0 0 18px var(--led-glow); }
@@ -921,7 +1136,7 @@
         <span class="lang-pill-flag" id="langPillFlag" aria-hidden="true">🇻🇳</span>
         <span class="lang-pill-caret" aria-hidden="true">▾</span>
       </button>
-      <button type="button" class="theme-btn" id="btnTheme" aria-label="테마 바꾸기 — 지금 1번 클린 화이트 × 네이비, 누르면 2번 웜 크림 × 차콜" title="지금 1번 클린 화이트 × 네이비 · 누르면 2번 웜 크림 × 차콜"><span class="theme-cur" id="themeCur" aria-hidden="true">1</span><span class="theme-of" aria-hidden="true">/2</span></button>
+      <button type="button" class="theme-btn" id="btnTheme" aria-label="테마 바꾸기 — 지금 1번 클린 화이트 × 네이비, 누르면 2번 웜 크림 × 차콜" title="테마 바꾸기 (5가지) · 지금 1번 클린 화이트 × 네이비 · 누르면 2번 웜 크림 × 차콜"><span class="theme-ico" aria-hidden="true">🎨</span></button>
       <button type="button" class="clear-btn" id="btnClear" aria-label="전광판과 선택 모두 지우기">🗑 <span id="clearLabel">지우기</span></button>
     </div>
 
@@ -2797,7 +3012,6 @@
   var voiceBadge = $('voiceBadge');
   /* v3.2: 테마 전환 버튼 + 테마별 브라우저 바 색 메타 */
   var btnTheme = $('btnTheme');
-  var themeCur = $('themeCur');
   var metaThemeLight = $('metaThemeLight');
   var metaThemeDark = $('metaThemeDark');
   var metaThemeBar = document.querySelector('meta[name="theme-color"]:not([media])');
@@ -3626,29 +3840,38 @@
   });
 
   /* =====================================================================
-     14-B. v3.2: 테마 전환 — 1번 클린 화이트 × 네이비(기본) ↔ 2번 웜 크림 × 차콜
+     14-B. v3.2: 테마 5종 순환 — 1 클린 화이트×네이비(기본) → 2 웜 크림×차콜 → 3 버터 옐로×차콜 → 4 아이보리 블랙 → 5 먹색 다크
      ---------------------------------------------------------------------
-     · <html data-theme>가 없으면 1번(navy), 'cream'이면 2번 — CSS 변수가 통째로 갈린다.
-     · 탭할 때만 localStorage('daviet.theme')에 저장한다(로드 때는 읽기만).
+     · <html data-theme>가 없으면 1번(navy), 그 밖에는 data-theme=cream|butter|ivory|ink — CSS 변수가 통째로 갈린다.
+     · 🎨 버튼을 탭할 때마다 다음 테마로 한 바퀴 순환. 탭할 때만 localStorage('daviet.theme')에 저장한다(로드 때는 읽기만).
      · 바뀔 때 화면이 살짝 스르륵 번지듯(opacity 0.45 → 1, 0.3초) 나타난다.
      ===================================================================== */
   var THEME_KEY = 'daviet.theme';
+  var THEME_ORDER = ['navy', 'cream', 'butter', 'ivory', 'ink'];
   var THEME_META = {
-    navy:  { num: '1', ko: '1번 클린 화이트 × 네이비', next: '2번 웜 크림 × 차콜', light: '#f2f6fb', dark: '#0a1322', bar: '#0b2545' },
-    cream: { num: '2', ko: '2번 웜 크림 × 차콜', next: '1번 클린 화이트 × 네이비', light: '#f6eee1', dark: '#16120f', bar: '#2b2622' }
+    navy:   { num: '1', ko: '클린 화이트 × 네이비', light: '#f2f6fb', dark: '#0a1322', bar: '#0b2545' },
+    cream:  { num: '2', ko: '웜 크림 × 차콜',       light: '#f6eee1', dark: '#16120f', bar: '#2b2622' },
+    butter: { num: '3', ko: '버터 옐로 × 차콜',     light: '#fff8e1', dark: '#fff8e1', bar: '#fff3b8' },
+    ivory:  { num: '4', ko: '아이보리 블랙',        light: '#f5f3ee', dark: '#f5f3ee', bar: '#1b1b1d' },
+    ink:    { num: '5', ko: '먹색 다크',            light: '#171719', dark: '#171719', bar: '#232325' }
   };
   var currentTheme = 'navy';
+
+  function themeLabel(t) {
+    var m = THEME_META[t];
+    var n = THEME_META[THEME_ORDER[(THEME_ORDER.indexOf(t) + 1) % THEME_ORDER.length]];
+    return '테마 바꾸기 — 지금 ' + m.num + '번 ' + m.ko + ', 누르면 ' + n.num + '번 ' + n.ko;
+  }
 
   function applyTheme(t, opts) {
     if (!THEME_META[t]) t = 'navy';
     currentTheme = t;
-    if (t === 'cream') document.documentElement.setAttribute('data-theme', 'cream');
-    else document.documentElement.removeAttribute('data-theme');
+    if (t === 'navy') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', t);
     var m = THEME_META[t];
-    if (themeCur) themeCur.textContent = m.num;
     if (btnTheme) {
-      btnTheme.setAttribute('aria-label', '테마 바꾸기 — 지금 ' + m.ko + ', 누르면 ' + m.next);
-      btnTheme.setAttribute('title', '지금 ' + m.ko + ' · 누르면 ' + m.next);
+      btnTheme.setAttribute('aria-label', themeLabel(t));
+      btnTheme.setAttribute('title', themeLabel(t).replace(' — ', ' · '));
     }
     if (metaThemeLight) metaThemeLight.setAttribute('content', m.light);
     if (metaThemeDark) metaThemeDark.setAttribute('content', m.dark);
@@ -3671,7 +3894,8 @@
 
   if (btnTheme) {
     btnTheme.addEventListener('click', function () {
-      applyTheme(currentTheme === 'cream' ? 'navy' : 'cream', { persist: true, animate: true });
+      var next = THEME_ORDER[(THEME_ORDER.indexOf(currentTheme) + 1) % THEME_ORDER.length];
+      applyTheme(next, { persist: true, animate: true });
       playTap('tap');
       popTile(btnTheme);
     });
@@ -3989,7 +4213,8 @@
   /* v3.2: 저장된 테마 복원 (읽기만 — 없으면 1번 클린 화이트) */
   var initTheme = 'navy';
   try {
-    if (localStorage.getItem(THEME_KEY) === 'cream') initTheme = 'cream';
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme && THEME_META[savedTheme] && THEME_ORDER.indexOf(savedTheme) !== -1) initTheme = savedTheme;
   } catch (e) { /* 무시 */ }
   applyTheme(initTheme, { persist: false, animate: false });
 
@@ -4041,6 +4266,7 @@
     lang: function () { return curLangId; },
     setLang: function (code) { applyLanguage(code); return curLangId; },
     theme: function () { return currentTheme; },
+    THEME_ORDER: THEME_ORDER.slice(),
     THEME_KEY: THEME_KEY,
     idleBoard: idleBoard,
     otherKo: function () { return otherKoText(); },
