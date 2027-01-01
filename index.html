@@ -6,6 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5EFE0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#081310" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="복약 보드">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>다사랑 14개국 복약 보드</title>
 <style>
   /*
@@ -13,7 +19,7 @@
     바탕은 약국 처방 봉투의 크림색(#F5EFE0), 맨 위는 짙은 약국 녹색 케이스에 담긴
     검은 LED 판(호박빛 글씨가 번지는), 그 아래 버튼들은 약통 칸처럼 큼직한 흰 타일이
     격자로 놓인다. 선택된 칸은 약국 녹색으로 꽉 차고 체크가 찍힌다.
-    전광판 위에는 1·2·3 빠른 버튼과 ⚙ 설정, 그 아래 조작 바(손님 방향·다시 듣기·⭐ 세트·지우기)가 붙는다.
+    전광판 위에는 나라 선택 알약과 지우기만 둔다. 전광판을 누르면 다시 읽어 준다.
   */
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -127,11 +133,16 @@
       radial-gradient(circle at 1px 1px, rgba(255, 244, 214, 0.055) 1px, transparent 1.3px) 0 0 / 9px 9px,
       linear-gradient(180deg, var(--led-1), var(--led-2));
     box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(0, 0, 0, 0.4);
-    padding: 8px 8px 8px;
+    padding: 10px 10px 11px;
     overflow: hidden;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: filter 0.1s ease;
   }
+  .led:active { filter: brightness(1.08); }
+  .led:focus-visible { outline: 3px solid #FFC469; outline-offset: 3px; }
   .led-stage {
-    height: clamp(108px, 31vw, 222px);
+    height: clamp(160px, 56vw, 420px);
     display: grid;
     align-items: center;
     overflow: hidden;
@@ -142,8 +153,8 @@
     text-align: center;
     font-family: Pretendard, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-weight: 800;
-    font-size: 38px;
-    line-height: 1.22;
+    font-size: 56px;
+    line-height: 1.18;
     letter-spacing: -0.005em;
     color: var(--led-text);
     text-shadow: 0 0 12px var(--led-glow), 0 0 2px rgba(255, 226, 160, 0.65);
@@ -151,16 +162,15 @@
     transition: transform 0.28s ease;
   }
   .led-ko {
-    margin: 2px 0 0;
+    margin: 4px 0 0;
     text-align: center;
-    font-size: 15.5px;
+    font-size: clamp(17px, 4.8vw, 24px);
     font-weight: 700;
-    line-height: 1.32;
+    line-height: 1.34;
     color: var(--led-ko);
     word-break: keep-all;
     transition: transform 0.28s ease;
   }
-  .led.mirror .led-stage, .led.mirror .led-ko { transform: rotate(180deg); }
   .led.talking .led-vi { animation: ledGlow 0.62s ease-in-out infinite alternate; }
   /* v3: 나라를 바꿀 때 전광판이 스르륵 바뀌는 전환 + 우르두어(RTL) 오른쪽→왼쪽 */
   .led-vi.lang-swap { animation: ledSwap 0.34s ease; }
@@ -170,8 +180,24 @@
   }
   .led-vi[dir="rtl"] { direction: rtl; text-align: center; unicode-bidi: isolate; }
 
-  /* ---------- v3: 손님 나라 전환 알약 버튼 ---------- */
-  .lang-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; min-width: 0; }
+  /* ---------- v3.1: 나라 선택 알약 + 지우기 (전광판 위 최소 조작) ---------- */
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; min-width: 0; }
+  .clear-btn {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; padding: 0 15px;
+    border-radius: 999px;
+    background: rgba(255, 138, 128, 0.14);
+    border: 1px solid rgba(255, 138, 128, 0.42);
+    color: #FFC9C2;
+    font-size: 15px; font-weight: 800; white-space: nowrap;
+    transition: transform 0.08s ease, background-color 0.12s ease, color 0.12s ease;
+  }
+  .clear-btn:active { transform: scale(0.96); background: rgba(255, 138, 128, 0.3); }
+  .clear-btn[data-armed="1"] {
+    background: #FF8A80; border-color: #FF8A80; color: #3A0B07;
+    box-shadow: 0 0 14px rgba(255, 138, 128, 0.55);
+  }
   .lang-pill {
     flex: 0 0 auto;
     display: inline-flex; align-items: center; gap: 6px;
@@ -188,81 +214,15 @@
   .lang-pill-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 48vw; }
   .lang-pill-flag { font-size: 19px; line-height: 1; font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Sans CJK KR', sans-serif; }
   .lang-pill-caret { font-size: 13px; opacity: 0.8; margin-left: 1px; }
-  .lang-hint {
-    min-width: 0; font-size: 11.5px; font-weight: 700; line-height: 1.3;
-    color: var(--case-ink); opacity: 0.8;
-  }
   @keyframes ledGlow {
     from { text-shadow: 0 0 8px var(--led-glow), 0 0 2px rgba(255, 226, 160, 0.5); }
     to   { text-shadow: 0 0 28px var(--led-glow), 0 0 5px rgba(255, 236, 186, 0.95); }
   }
 
-  /* ---------- 1 · 2 · 3 빠른 버튼 줄 ---------- */
-  .slot-bar { display: flex; gap: 6px; margin-top: 8px; }
-  .slot-btn {
-    flex: 1 1 0; min-width: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-    min-height: 54px; padding: 4px 4px 5px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.075);
-    border: 1px solid var(--case-line);
-    color: var(--case-ink);
-    transition: transform 0.08s ease, background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
-  }
-  .slot-btn:active { transform: scale(0.955); background: rgba(255, 255, 255, 0.17); }
-  .slot-btn[aria-pressed="true"] {
-    background: #FFC469; border-color: #FFC469; color: #1B1405;
-    box-shadow: 0 0 14px rgba(255, 196, 105, 0.45);
-  }
-  .slot-num {
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
-    font-weight: 400; font-size: 21px; line-height: 1.05;
-  }
-  .slot-name {
-    max-width: 100%;
-    font-size: 10.5px; font-weight: 700; line-height: 1.25;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    opacity: 0.94;
-  }
-  .slot-gear { flex: 0 0 50px; }
-  .slot-gear .slot-num { font-size: 19px; }
-
-  /* ---------- 조작 바 ---------- */
-  .board-bar {
-    display: flex; gap: 7px; margin-top: 7px;
-  }
-  .bar-btn {
-    flex: 1 1 0; min-width: 0;
-    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    min-height: 46px; padding: 0 4px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.09);
-    border: 1px solid var(--case-line);
-    color: var(--case-ink);
-    font-size: 13px; font-weight: 700; white-space: nowrap;
-    transition: transform 0.08s ease, background-color 0.12s ease, color 0.12s ease;
-  }
-  .bar-btn:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.18); }
-  .bar-btn[aria-pressed="true"] {
-    background: #FFC469; border-color: #FFC469; color: #1B1405;
-    box-shadow: 0 0 14px rgba(255, 196, 105, 0.45);
-  }
-  .bar-btn.danger {
-    flex: 0 0 auto; padding: 0 11px;
-    background: rgba(255, 138, 128, 0.14);
-    border-color: rgba(255, 138, 128, 0.42);
-    color: #FFC9C2;
-  }
-  .bar-btn.danger:active { background: rgba(255, 138, 128, 0.3); }
-  .bar-btn.danger[data-armed="1"] {
-    background: #FF8A80; border-color: #FF8A80; color: #3A0B07;
-    box-shadow: 0 0 14px rgba(255, 138, 128, 0.55);
-  }
-
   .voice-badge {
-    margin: 6px 2px 0; min-height: 17px;
+    margin: 5px 2px 0; min-height: 16px;
     text-align: center;
-    font-size: 12px; line-height: 1.35; font-weight: 600;
+    font-size: 11.5px; line-height: 1.35; font-weight: 600;
     color: var(--case-ink);
   }
   .voice-badge.ok { color: #A8E8D2; }
@@ -390,7 +350,7 @@
   .tile-wide .tile-vi { font-size: 13px; }
 
   /* 눌림 순간의 톡 튀는 손맛 */
-  .tile.hit, .chip.hit, .step-btn.hit, .key.hit, .quick-btn.hit, .bar-btn.hit, .slot-btn.hit, .sel-chip.hit { animation: pop 0.22s ease; }
+  .tile.hit, .chip.hit, .step-btn.hit, .key.hit, .quick-btn.hit, .sel-chip.hit { animation: pop 0.22s ease; }
   .lang-card.hit { animation: pop 0.22s ease; }
   @keyframes pop {
     0% { transform: scale(1); }
@@ -398,7 +358,7 @@
     100% { transform: scale(1); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .tile.hit, .chip.hit, .step-btn.hit, .key.hit, .quick-btn.hit, .bar-btn.hit, .slot-btn.hit, .sel-chip.hit { animation: none; }
+    .tile.hit, .chip.hit, .step-btn.hit, .key.hit, .quick-btn.hit, .sel-chip.hit { animation: none; }
     .lang-card.hit { animation: none; }
     .led.talking .led-vi { animation: none; }
     .led-vi.lang-swap { animation: none; }
@@ -495,7 +455,7 @@
   .sheet-wrap.open .sheet { transform: none; opacity: 1; }
   .sheet-grip {
     width: 44px; height: 5px; border-radius: 999px;
-    background: var(--line); margin: 2px auto 8px;
+    background: var(--line); margin: 2px auto 6px;
   }
   .sheet-title {
     margin: 0 0 4px;
@@ -504,7 +464,7 @@
   }
   .sheet-title span { font-family: Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif; font-size: 14px; color: var(--ink-3); font-weight: 600; }
   .sheet-sub {
-    margin: 4px 2px 10px; text-align: center;
+    margin: 2px 2px 8px; text-align: center;
     font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--ink-2);
   }
   .sheet-amount {
@@ -563,7 +523,7 @@
   .key:active { transform: scale(0.95); background: var(--accent-tint); }
   .key-fn { background: var(--card-2); font-size: 26px; }
 
-  .sheet-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 12px; }
+  .sheet-actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 10px; }
   .sheet-actions.single { grid-template-columns: 1fr; }
   .sheet-close, .sheet-ok {
     min-height: 52px; padding: 0 10px;
@@ -578,125 +538,10 @@
   }
   .sheet-close:active, .sheet-ok:active { transform: scale(0.96); }
 
-  /* ---------- 저장 시트 ---------- */
-  .save-preview {
-    margin: 8px 0 12px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: var(--card-2);
-    border: 1.5px solid var(--line);
-    font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--ink-2);
-    word-break: break-word;
-  }
-  .save-label { display: block; margin: 0 2px 6px; font-size: 13.5px; font-weight: 800; color: var(--ink-2); }
-  .save-input {
-    width: 100%;
-    min-height: 52px;
-    padding: 0 14px;
-    border-radius: 15px;
-    border: 1.5px solid var(--line);
-    background: var(--card);
-    color: var(--ink);
-    font: inherit; font-size: 17px; font-weight: 700;
-    -webkit-appearance: none; appearance: none;
-  }
-  .save-input:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-
-  /* ---------- 세트 목록 ---------- */
-  .set-group-title { margin: 10px 2px 6px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
-  .set-list { display: flex; flex-direction: column; gap: 8px; }
-  .set-chip {
-    display: flex; align-items: stretch;
-    background: var(--card-2);
-    border: 1.5px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
-  }
-  .set-chip.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
-  .set-badge {
-    flex: none; width: 36px;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
-    font-size: 21px; color: var(--accent-2);
-    border-right: 1.5px solid var(--line);
-  }
-  @media (prefers-color-scheme: dark) { .set-badge { color: var(--accent); } }
-  .set-main {
-    flex: 1 1 auto; min-width: 0;
-    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
-    min-height: 56px; padding: 8px 12px;
-    text-align: left;
-    transition: background-color 0.1s ease;
-  }
-  .set-main:active { background: var(--accent-tint); }
-  .set-name {
-    font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.25;
-    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .set-vi {
-    font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.3;
-    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .set-del {
-    flex: none; width: 46px;
-    border-left: 1.5px solid var(--line);
-    color: var(--ink-3); font-size: 16px; font-weight: 800;
-    display: inline-flex; align-items: center; justify-content: center;
-    transition: background-color 0.1s ease, color 0.1s ease;
-  }
-  .set-del:active { background: var(--danger-tint); color: var(--danger); }
-  .set-del.armed { background: var(--danger); color: #FFFFFF; font-size: 13px; width: 58px; }
-  .saved-empty { margin: 4px 2px 2px; text-align: center; font-size: 13px; font-weight: 600; color: var(--ink-3); }
-  .save-now-btn {
-    width: 100%; min-height: 50px; margin-top: 12px; padding: 0 10px;
-    border-radius: 16px;
-    background: var(--accent); border: 1.5px solid var(--accent-2); color: var(--on-accent);
-    font-size: 16px; font-weight: 800;
-    box-shadow: 0 2px 0 var(--accent-2);
-    transition: transform 0.07s ease;
-  }
-  .save-now-btn:active { transform: scale(0.97); }
-
-  /* ---------- 1·2·3 설정 시트 ---------- */
-  .slot-cards { display: flex; flex-direction: column; gap: 10px; }
-  .slot-card {
-    border: 1.5px solid var(--line); border-radius: 16px;
-    padding: 10px 10px 11px; background: var(--card-2);
-  }
-  .slot-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
-  .slot-card-head .slot-badge {
-    width: 28px; height: 28px; border-radius: 9px;
-    background: var(--accent); color: var(--on-accent);
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif; font-size: 18px;
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .slot-card-title { font-size: 14.5px; font-weight: 800; color: var(--ink); }
-  .slot-name-row { display: flex; gap: 6px; align-items: stretch; }
-  .slot-name-row .save-input { flex: 1 1 auto; width: auto; min-width: 0; min-height: 46px; font-size: 15px; padding: 0 10px; }
-  .slot-name-save {
-    flex: none; min-height: 46px; padding: 0 12px;
-    border-radius: 13px;
-    background: var(--accent-tint); border: 1.5px solid var(--accent); color: var(--accent-2);
-    font-size: 13px; font-weight: 800; white-space: nowrap;
-  }
-  @media (prefers-color-scheme: dark) { .slot-name-save { color: var(--accent); } }
-  .slot-name-save:active { transform: scale(0.96); }
-  .slot-preview { margin: 7px 2px 8px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.4; word-break: break-word; }
-  .slot-ops { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6px; }
-  .slot-op {
-    min-height: 44px; padding: 4px 6px;
-    border-radius: 12px;
-    background: var(--card); border: 1.5px solid var(--line); color: var(--ink);
-    font-size: 13px; font-weight: 800; line-height: 1.25;
-    transition: transform 0.07s ease;
-  }
-  .slot-op.primary { background: var(--accent); border-color: var(--accent-2); color: var(--on-accent); }
-  .slot-op:active { transform: scale(0.97); }
-
   /* ---------- v3: 나라 고르기 시트 (14개국 + 검색 + 기타 국가) ---------- */
-  .lang-search-wrap { margin: 2px 0 9px; }
+  .lang-search-wrap { margin: 2px 0 7px; }
   .lang-search {
-    width: 100%; min-height: 46px; padding: 0 14px;
+    width: 100%; min-height: 44px; padding: 0 14px;
     border-radius: 14px;
     border: 1.5px solid var(--line);
     background: var(--card); color: var(--ink);
@@ -705,11 +550,11 @@
   }
   .lang-search::placeholder { color: var(--ink-3); font-weight: 600; }
   .lang-search:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
-  .lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
   .lang-card {
     position: relative;
     display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
-    min-height: 52px; padding: 6px 10px 6px 11px;
+    min-height: 52px; padding: 6px 11px 6px 12px;
     border-radius: 14px;
     background: var(--card-2);
     border: 1.5px solid var(--line);
@@ -729,7 +574,7 @@
   .lang-card-top { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-width: 0; }
   .lang-ko {
     font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
-    font-size: 17px; line-height: 1.15; color: var(--ink);
+    font-size: 18px; line-height: 1.15; color: var(--ink);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
   }
   .lang-flag { flex: none; font-size: 18px; line-height: 1; font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Sans CJK KR', sans-serif; }
@@ -743,15 +588,15 @@
     font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink-2);
   }
   .other-box {
-    margin-top: 10px; padding: 9px 11px 11px;
+    margin-top: 8px; padding: 8px 10px 10px;
     border-radius: 17px;
     border: 1.5px dashed var(--line);
     background: var(--card-2);
   }
   .other-title { font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif; font-size: 17px; line-height: 1.2; color: var(--ink); }
-  .other-sub { margin: 2px 0 7px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--ink-2); }
+  .other-sub { margin: 2px 0 6px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--ink-2); }
   .other-preview {
-    margin: 0 0 8px; padding: 8px 10px;
+    margin: 0 0 6px; padding: 7px 10px;
     border-radius: 12px; background: var(--card); border: 1.5px solid var(--line);
     font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--ink);
     word-break: keep-all; overflow-wrap: anywhere;
@@ -761,7 +606,7 @@
   .other-actions { display: grid; grid-template-columns: 1.15fr 1fr; gap: 7px; }
   .other-copy, .other-link {
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: 46px; padding: 4px 8px;
+    min-height: 44px; padding: 4px 8px;
     border-radius: 13px;
     font-size: 13px; font-weight: 800; line-height: 1.25; text-align: center;
     text-decoration: none;
@@ -789,13 +634,10 @@
       border-radius: 28px;
       padding: 16px 16px 12px;
     }
-    .led { padding: 14px 14px 12px; }
-    .led-stage { height: clamp(200px, 32vh, 340px); }
-    .led-ko { font-size: 19px; }
-    .slot-btn { min-height: 58px; }
-    .slot-name { font-size: 11.5px; }
-    .bar-btn { min-height: 48px; font-size: 14px; }
-    .voice-badge { font-size: 13px; margin-top: 8px; }
+    .led { padding: 14px 16px 14px; }
+    .led-stage { height: clamp(240px, 44vh, 440px); }
+    .led-ko { font-size: 23px; }
+    .voice-badge { font-size: 12.5px; margin-top: 7px; }
     .controls { padding: 0; gap: 14px; }
     .foot { grid-column: 1 / -1; padding: 6px 12px 0; }
     .sheet-wrap { align-items: center; }
@@ -808,43 +650,22 @@
 <div class="app">
 
   <header class="board-shell" id="boardShell">
-    <div class="lang-row">
+    <div class="top-row">
       <button type="button" class="lang-pill" id="btnLang" aria-haspopup="dialog" aria-expanded="false" aria-label="손님 나라 바꾸기">
         <span class="lang-pill-name" id="langPillName">베트남</span>
         <span class="lang-pill-flag" id="langPillFlag" aria-hidden="true">🇻🇳</span>
         <span class="lang-pill-caret" aria-hidden="true">▾</span>
       </button>
-      <span class="lang-hint">나라를 바꿔도 조합은 그대로</span>
+      <button type="button" class="clear-btn" id="btnClear" aria-label="전광판과 선택 모두 지우기">🗑 <span id="clearLabel">지우기</span></button>
     </div>
 
-    <div class="led" id="led" role="status" aria-live="polite" aria-atomic="true">
+    <div class="led" id="led" role="status" aria-live="polite" aria-atomic="true" tabindex="0" title="전광판을 누르면 다시 읽어 드려요">
       <div class="led-stage" id="ledStage">
         <p class="led-vi" id="ledVi" lang="vi">Xin chào quý khách!</p>
       </div>
       <p class="led-ko" id="ledKo">버튼을 누르면 베트남어 복약 안내가 크게 나옵니다</p>
     </div>
 
-    <div class="slot-bar" role="group" aria-label="빠른 버튼 1, 2, 3">
-      <button type="button" class="slot-btn" id="slotBtn1" data-slot="1" aria-pressed="false">
-        <span class="slot-num">1</span><span class="slot-name">아침·저녁 1알 식후 먹기</span>
-      </button>
-      <button type="button" class="slot-btn" id="slotBtn2" data-slot="2" aria-pressed="false">
-        <span class="slot-num">2</span><span class="slot-name">아침·저녁 2방울 눈 넣기</span>
-      </button>
-      <button type="button" class="slot-btn" id="slotBtn3" data-slot="3" aria-pressed="false">
-        <span class="slot-num">3</span><span class="slot-name">냉장보관</span>
-      </button>
-      <button type="button" class="slot-btn slot-gear" id="btnSlotSettings" aria-label="1 2 3 버튼 설정">
-        <span class="slot-num" aria-hidden="true">⚙</span><span class="slot-name">설정</span>
-      </button>
-    </div>
-
-    <div class="board-bar" role="group" aria-label="전광판 조작">
-      <button type="button" class="bar-btn" id="btnMirror" aria-pressed="false">🔄 <span>손님 방향</span></button>
-      <button type="button" class="bar-btn" id="btnReplay">🔊 <span>다시 듣기</span></button>
-      <button type="button" class="bar-btn" id="btnSets">⭐ <span>세트</span></button>
-      <button type="button" class="bar-btn danger" id="btnClear">🗑 <span id="clearLabel">지우기</span></button>
-    </div>
     <p class="voice-badge" id="voiceBadge" aria-live="polite"></p>
   </header>
 
@@ -1037,62 +858,13 @@
   </div>
 </div>
 
-<!-- ⭐ 세트 시트 (전광판 위 ⭐ 세트 버튼으로 열림) -->
-<div class="sheet-wrap" id="setSheet" hidden>
-  <div class="sheet-backdrop" id="setBackdrop"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
-    <div class="sheet-grip" aria-hidden="true"></div>
-    <h2 class="sheet-title" id="setTitle">⭐ 자주 쓰는 세트</h2>
-    <p class="sheet-sub">빠른 버튼 1·2·3은 전광판 위에서 바로 누르고(다시 누르면 원래 조합으로 돌아가요), 저장한 세트는 여기서 꺼내요.</p>
-    <div class="set-group-title">빠른 버튼 1 · 2 · 3</div>
-    <div class="set-list" id="slotQuickList"></div>
-    <div class="set-group-title">내가 저장한 세트</div>
-    <div class="set-list" id="savedSetList"></div>
-    <p class="saved-empty" id="savedEmpty" hidden>아직 저장한 세트가 없어요. 아래 버튼으로 지금 조합을 저장해 보세요.</p>
-    <button type="button" class="save-now-btn" id="btnSaveNow">⭐ 지금 조합 저장</button>
-    <div class="sheet-actions single">
-      <button type="button" class="sheet-close" id="setClose">닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- ⚙ 1·2·3 설정 시트 -->
-<div class="sheet-wrap" id="slotSheet" hidden>
-  <div class="sheet-backdrop" id="slotBackdrop"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="slotTitle">
-    <div class="sheet-grip" aria-hidden="true"></div>
-    <h2 class="sheet-title" id="slotTitle">⚙ 1·2·3 버튼 설정</h2>
-    <p class="sheet-sub">지금 전광판에 만든 조합을 버튼에 담거나, 이름을 바꾸거나, 기본값으로 되돌릴 수 있어요.</p>
-    <div class="slot-cards" id="slotCards"></div>
-    <div class="sheet-actions single">
-      <button type="button" class="sheet-close" id="slotClose">닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- 자주 쓰기 저장 시트 -->
-<div class="sheet-wrap" id="saveSheet" hidden>
-  <div class="sheet-backdrop" id="saveBackdrop"></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
-    <div class="sheet-grip" aria-hidden="true"></div>
-    <h2 class="sheet-title" id="saveTitle">⭐ 자주 쓰는 세트로 저장</h2>
-    <p class="save-preview" id="savePreview"></p>
-    <label class="save-label" for="saveName">세트 이름</label>
-    <input class="save-input" id="saveName" type="text" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="예) 아침·저녁 1알 식후">
-    <div class="sheet-actions">
-      <button type="button" class="sheet-close" id="saveCancel">취소</button>
-      <button type="button" class="sheet-ok" id="saveOk">저장</button>
-    </div>
-  </div>
-</div>
-
 <!-- 🌍 나라 고르기 시트 (14개국 + 검색 + 기타 국가) -->
 <div class="sheet-wrap" id="langSheet" hidden>
   <div class="sheet-backdrop" id="langBackdrop"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="langTitle">
     <div class="sheet-grip" aria-hidden="true"></div>
     <h2 class="sheet-title" id="langTitle">🌍 나라 고르기 <span>14개국</span></h2>
-    <p class="sheet-sub">나라를 바꿔도 지금 만든 복약 조합은 그대로 유지돼요. 전광판과 버튼 글자만 그 나라 말로 바뀌어요.</p>
+    <p class="sheet-sub">나라를 바꿔도 조합은 그대로 유지돼요.</p>
     <div class="lang-search-wrap">
       <input class="lang-search" id="langSearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="나라 또는 언어 검색…" aria-label="나라 또는 언어 검색">
     </div>
@@ -1196,7 +968,7 @@
      · 외부 요청 0건 — 모든 번역이 이 파일 안에 들어 있다.
      ===================================================================== */
   var LANG_KEY = 'daviet.lang';
-  var LANG_ORDER = ['vi', 'en', 'zh', 'tw', 'km', 'tl', 'th', 'hi', 'id', 'ru', 'bn', 'ur', 'uz', 'tr'];
+  var LANG_ORDER = ['vi', 'zh', 'km', 'tl', 'th', 'tw', 'hi', 'id', 'ru', 'bn', 'ur', 'uz', 'tr', 'en'];
   var PACKS = {};
 
   function mkBase(d) {
@@ -2610,7 +2382,7 @@
     };
   }
 
-  /* 세트·슬롯·칩에 담기는 복약+보관 부분 (금액·Tax Free는 거래마다 달라서 제외) */
+  /* 칩·보드 스냅샷에 담기는 복약+보관 부분 (금액·Tax Free는 거래마다 달라서 제외) */
   function medPart(s) {
     s = cloneState(s);
     return {
@@ -2624,16 +2396,7 @@
     };
   }
 
-  function medPartEquals(a, b) {
-    return JSON.stringify(medPart(a)) === JSON.stringify(medPart(b));
-  }
-
-  function isMedEmpty(s) {
-    s = cloneState(s);
-    return !s.times.length && !s.meal.length && !s.unit && !s.sites.length && !s.method && !s.storage;
-  }
-
-  /* part에 storage 키가 없으면(옛 저장 세트) 지금 보관 설정을 유지한다 */
+  /* part에 storage 키가 없으면 지금 보관 설정을 유지한다 */
   function applyMedPart(target, part) {
     var p = cloneState(part);
     target.times = p.times;
@@ -2763,18 +2526,12 @@
   var ledStage = $('ledStage');
   var ledVi = $('ledVi');
   var ledKo = $('ledKo');
-  var btnMirror = $('btnMirror');
-  var btnReplay = $('btnReplay');
-  var btnSets = $('btnSets');
   var btnClear = $('btnClear');
   var clearLabel = $('clearLabel');
   var voiceBadge = $('voiceBadge');
 
   var selBar = $('selBar');
   var selChips = $('selChips');
-
-  var slotBtns = { 1: $('slotBtn1'), 2: $('slotBtn2'), 3: $('slotBtn3') };
-  var btnSlotSettings = $('btnSlotSettings');
 
   var qtyVal = $('qtyVal');
   var qtyMinus = $('qtyMinus');
@@ -2796,23 +2553,6 @@
   var keyRemove = $('keyRemove');
   var sheetClose = $('sheetClose');
   var sheetOk = $('sheetOk');
-
-  var setSheet = $('setSheet');
-  var slotQuickList = $('slotQuickList');
-  var savedSetList = $('savedSetList');
-  var savedEmpty = $('savedEmpty');
-  var btnSaveNow = $('btnSaveNow');
-  var setClose = $('setClose');
-
-  var slotSheet = $('slotSheet');
-  var slotCards = $('slotCards');
-  var slotClose = $('slotClose');
-
-  var saveSheet = $('saveSheet');
-  var savePreview = $('savePreview');
-  var saveName = $('saveName');
-  var saveCancel = $('saveCancel');
-  var saveOk = $('saveOk');
 
   /* v3: 나라 전환 · 검색 · 기타 국가 */
   var btnLang = $('btnLang');
@@ -3133,74 +2873,18 @@
   var state = emptyState();
   var board = IDLE_BOARD;
   var priceDigits = '';
-  var pendingSnap = null;
 
-  var SLOT_KEY = 'daviet.slot.';
-  var SLOT_ORDER = [1, 2, 3];
-
-  var DEFAULT_SLOTS = {
-    1: {
-      name: '아침·저녁 1알 식후 먹기',
-      state: { times: ['sang', 'toi'], meal: ['sau'], qty: 1, unit: 'vien', sites: [], method: 'uong', storage: null }
-    },
-    2: {
-      name: '아침·저녁 2방울 눈 넣기',
-      state: { times: ['sang', 'toi'], meal: [], qty: 2, unit: 'giot', sites: ['mat'], method: 'nho', storage: null }
-    },
-    3: {
-      name: '냉장보관',
-      state: { times: [], meal: [], qty: 1, unit: null, sites: [], method: null, storage: 'fridge' }
-    }
-  };
-
-  var slots = {};
-  var activeSlot = null;
-  var preSlotMed = null;
-
-  function cloneSlot(obj) {
-    return { name: String(obj.name || '').slice(0, 24), state: medPart(obj.state || {}) };
-  }
-
-  function loadSlots() {
-    for (var i = 0; i < SLOT_ORDER.length; i++) {
-      var n = SLOT_ORDER[i];
-      slots[n] = cloneSlot(DEFAULT_SLOTS[n]);
-      try {
-        var raw = localStorage.getItem(SLOT_KEY + n);
-        if (raw) {
-          var obj = JSON.parse(raw);
-          if (obj && typeof obj === 'object') {
-            if (typeof obj.name === 'string' && obj.name.trim()) slots[n].name = obj.name.trim().slice(0, 24);
-            if (obj.state && typeof obj.state === 'object') slots[n].state = medPart(obj.state);
-          }
-        }
-      } catch (e) { /* 깨진 값은 기본값 유지 */ }
-    }
-  }
-
-  function saveSlot(n) {
-    try {
-      localStorage.setItem(SLOT_KEY + n, JSON.stringify({ name: slots[n].name, state: medPart(slots[n].state) }));
-    } catch (e) {
-      showToast('저장 공간을 쓸 수 없어 버튼을 저장하지 못했어요.');
-    }
-  }
-
-  function clearActiveSlot() {
-    activeSlot = null;
-    preSlotMed = null;
-  }
-
+  /* 전광판 글자 크기 자동 맞춤 — 크게 시작해서 전광판 안에 다 들어올 때까지 줄인다 (여러 줄 여유롭게) */
   function fitLed() {
     if (!ledVi || !ledStage) return;
     var availH = ledStage.clientHeight;
     if (!availH) return;
-    var max = Math.min(64, Math.max(34, Math.round(window.innerWidth * 0.135)));
-    var min = 14;
+    var max = Math.min(124, Math.max(58, Math.round(window.innerWidth * 0.2)));
+    var min = 15;
     var size = max;
     ledVi.style.fontSize = size + 'px';
     var guard = 0;
-    while (size > min && ledVi.scrollHeight > availH - 2 && guard < 90) {
+    while (size > min && ledVi.scrollHeight > availH - 2 && guard < 160) {
       size -= 1;
       ledVi.style.fontSize = size + 'px';
       guard++;
@@ -3273,7 +2957,6 @@
     else if (it.kind === 'storage') state.storage = null;
     else if (it.kind === 'taxfree') state.taxFree = false;
     else if (it.kind === 'price') state.price = null;
-    if (it.kind !== 'taxfree' && it.kind !== 'price') clearActiveSlot();
     playTap('tap');
     stopSpeech();
     afterStateChange();
@@ -3323,11 +3006,6 @@
       priceTileVi.textContent = curLangId === 'vi' ? '금액 입력 · Nhập số tiền' : ('금액 입력 · ' + curPack.placeholder);
     }
 
-    for (var j = 0; j < SLOT_ORDER.length; j++) {
-      var sn = SLOT_ORDER[j];
-      if (slotBtns[sn]) slotBtns[sn].setAttribute('aria-pressed', activeSlot === sn ? 'true' : 'false');
-    }
-
     qtyVal.textContent = String(state.qty);
     var chips = qtyQuick.querySelectorAll('.chip');
     for (var c = 0; c < chips.length; c++) {
@@ -3359,7 +3037,6 @@
     if (q < 0.5) q = 0.5;
     if (q > 100) q = 100;
     state.qty = q;
-    clearActiveSlot();
     afterStateChange();
   }
 
@@ -3380,7 +3057,6 @@
   bindGroup('times', function (key, btn) {
     toggleIn(state.times, key);
     var on = state.times.indexOf(key) >= 0;
-    clearActiveSlot();
     playTap('tap');
     popTile(btn);
     afterStateChange();
@@ -3391,7 +3067,6 @@
   bindGroup('meal', function (key, btn) {
     toggleIn(state.meal, key);
     var on = state.meal.indexOf(key) >= 0;
-    clearActiveSlot();
     playTap('tap');
     popTile(btn);
     afterStateChange();
@@ -3402,7 +3077,6 @@
   bindGroup('unit', function (key, btn) {
     state.unit = (state.unit === key) ? null : key;
     var on = state.unit === key;
-    clearActiveSlot();
     playTap('tap');
     popTile(btn);
     afterStateChange();
@@ -3413,7 +3087,6 @@
   bindGroup('site', function (key, btn) {
     toggleIn(state.sites, key);
     var on = state.sites.indexOf(key) >= 0;
-    clearActiveSlot();
     playTap('tap');
     popTile(btn);
     afterStateChange();
@@ -3424,7 +3097,6 @@
   bindGroup('method', function (key, btn) {
     state.method = (state.method === key) ? null : key;
     var on = state.method === key;
-    clearActiveSlot();
     playTap('tap');
     popTile(btn);
     afterStateChange();
@@ -3484,8 +3156,7 @@
           if (!STORAGES[key]) return;
           state.storage = (state.storage === key) ? null : key;
           var on = state.storage === key;
-          clearActiveSlot();
-          playTap(on ? 'ok' : 'tap');
+                playTap(on ? 'ok' : 'tap');
           popTile(btn);
           afterStateChange();
           if (on) sayWordThenSentence(curLangId === 'vi' ? STORAGES[key].speakWord : curPack.stor[key].speak);
@@ -3628,468 +3299,24 @@
   });
 
   /* =====================================================================
-     12. 빠른 버튼 1·2·3 (localStorage 키별 저장 · 초기 로드 때는 읽기만)
+     14. 전광판 조작 — 전광판을 누르면 다시 읽고, 지우기만 버튼으로 둔다
      ===================================================================== */
-  function updateSlotBarLabels() {
-    for (var i = 0; i < SLOT_ORDER.length; i++) {
-      var n = SLOT_ORDER[i];
-      var btn = slotBtns[n];
-      if (!btn) continue;
-      var nm = btn.querySelector('.slot-name');
-      if (nm) nm.textContent = slots[n].name;
-      btn.setAttribute('aria-label', '버튼 ' + n + ': ' + slots[n].name);
-    }
-  }
-
-  function applySlot(n) {
-    if (!slots[n]) return;
-    if (activeSlot === n) {
-      /* 다시 누르면 OFF — 이 버튼을 누르기 전 조합으로 되돌린다 */
-      stopSpeech();
-      var back = preSlotMed ? cloneState(preSlotMed) : emptyState();
-      applyMedPart(state, back);
-      activeSlot = null;
-      preSlotMed = null;
-      afterStateChange();
-      playTap('clear');
-      showToast('버튼 ' + n + ' 해제 — 이전 조합으로 돌아갔어요.');
-      return;
-    }
-    preSlotMed = medPart(state);
-    var next = cloneState(state);
-    applyMedPart(next, slots[n].state);
-    state = next;
-    activeSlot = n;
-    afterStateChange();
-    playTap('ok');
-    if (slotBtns[n]) popTile(slotBtns[n]);
-    if (board && board.speak) sayFull(board.speak);
-  }
-
-  for (var sb = 0; sb < SLOT_ORDER.length; sb++) {
-    (function (n) {
-      if (slotBtns[n]) {
-        slotBtns[n].addEventListener('click', function () { applySlot(n); });
-      }
-    })(SLOT_ORDER[sb]);
-  }
-
-  /* ---------- ⚙ 1·2·3 설정 시트 ---------- */
-  function slotPreviewText(n) {
-    var pb = boardFromSnapshot({ type: 'set', state: slots[n].state });
-    return pb ? pb.vi : '아직 비어 있어요';
-  }
-
-  function updateSlotPreviews() {
-    for (var i = 0; i < SLOT_ORDER.length; i++) {
-      var n = SLOT_ORDER[i];
-      var pv = slotCards.querySelector('[data-slotpreview="' + n + '"]');
-      if (pv) pv.textContent = '전광판: ' + slotPreviewText(n);
-    }
-  }
-
-  function refreshSlotUI() {
-    updateSlotBarLabels();
-    renderSlotQuickList();
-    updateSlotPreviews();
-  }
-
-  function slotNameInput(n) {
-    return slotCards.querySelector('[data-slotnameinput="' + n + '"]');
-  }
-
-  function saveSlotName(n, quiet) {
-    var input = slotNameInput(n);
-    if (!input) return false;
-    var v = String(input.value || '').trim().slice(0, 24);
-    if (!v) {
-      if (!quiet) showToast('버튼 이름을 입력해 주세요.');
-      input.value = slots[n].name;
-      return false;
-    }
-    if (v === slots[n].name) {
-      if (!quiet) showToast('이름이 그대로예요.');
-      return false;
-    }
-    slots[n].name = v;
-    saveSlot(n);
-    refreshSlotUI();
-    if (!quiet) showToast('버튼 ' + n + ' 이름을 저장했어요.');
-    return true;
-  }
-
-  function commitAllSlotNames(quiet) {
-    for (var i = 0; i < SLOT_ORDER.length; i++) saveSlotName(SLOT_ORDER[i], quiet);
-  }
-
-  function overwriteSlotFromCurrent(n) {
-    var input = slotNameInput(n);
-    var typed = input ? String(input.value || '').trim().slice(0, 24) : '';
-    if (isMedEmpty(state)) {
-      showToast('먼저 버튼으로 조합을 만들어 주세요.');
-      return;
-    }
-    /* 이름을 직접 고친 게 아니면(기본 이름 그대로면) 새 조합에 맞는 이름으로 바꾼다 */
-    var nameTouched = typed && typed !== slots[n].name;
-    if (nameTouched) {
-      slots[n].name = typed;
-    } else if (!typed || slots[n].name === DEFAULT_SLOTS[n].name) {
-      var auto = shortNameForState(state);
-      if (auto) slots[n].name = auto.slice(0, 24);
-    }
-    slots[n].state = medPart(state);
-    saveSlot(n);
-    if (activeSlot != null && activeSlot !== n) clearActiveSlot();
-    refreshSlotUI();
-    renderSlotSheet();
-    showToast('버튼 ' + n + '에 지금 조합을 담았어요.');
-  }
-
-  function revertSlot(n) {
-    slots[n] = cloneSlot(DEFAULT_SLOTS[n]);
-    try { localStorage.removeItem(SLOT_KEY + n); } catch (e) { /* 무시 */ }
-    if (activeSlot === n) clearActiveSlot();
-    refreshSlotUI();
-    renderSlotSheet();
-    showToast('버튼 ' + n + '을 기본값으로 되돌렸어요.');
-  }
-
-  function renderSlotSheet() {
-    clearChildren(slotCards);
-    for (var i = 0; i < SLOT_ORDER.length; i++) {
-      (function (n) {
-        var card = el('div', 'slot-card');
-        card.setAttribute('data-slotcard', String(n));
-
-        var head = el('div', 'slot-card-head');
-        var badge = el('span', 'slot-badge');
-        badge.textContent = String(n);
-        var title = el('span', 'slot-card-title');
-        title.textContent = '버튼 ' + n;
-        head.appendChild(badge);
-        head.appendChild(title);
-
-        var row = el('div', 'slot-name-row');
-        var inp = document.createElement('input');
-        inp.className = 'save-input slot-name-input';
-        inp.type = 'text';
-        inp.maxLength = 24;
-        inp.setAttribute('autocomplete', 'off');
-        inp.setAttribute('enterkeyhint', 'done');
-        inp.setAttribute('data-slotnameinput', String(n));
-        inp.setAttribute('aria-label', '버튼 ' + n + ' 이름');
-        inp.value = slots[n].name;
-        inp.addEventListener('change', function () { saveSlotName(n, true); });
-        inp.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter') {
-            ev.preventDefault();
-            saveSlotName(n, false);
-            try { inp.blur(); } catch (e) { /* 무시 */ }
-          }
-        });
-        var nameBtn = el('button', 'slot-name-save');
-        nameBtn.type = 'button';
-        nameBtn.textContent = '이름 저장';
-        nameBtn.setAttribute('data-slotnamesave', String(n));
-        nameBtn.addEventListener('click', function () { saveSlotName(n, false); });
-        row.appendChild(inp);
-        row.appendChild(nameBtn);
-
-        var pv = el('p', 'slot-preview');
-        pv.setAttribute('data-slotpreview', String(n));
-        pv.textContent = '전광판: ' + slotPreviewText(n);
-
-        var ops = el('div', 'slot-ops');
-        var ow = el('button', 'slot-op primary');
-        ow.type = 'button';
-        ow.textContent = '현재 조합으로 덮어쓰기';
-        ow.setAttribute('data-slotoverwrite', String(n));
-        ow.addEventListener('click', function () { overwriteSlotFromCurrent(n); });
-        var rv = el('button', 'slot-op');
-        rv.type = 'button';
-        rv.textContent = '기본값으로 되돌리기';
-        rv.setAttribute('data-slotrevert', String(n));
-        rv.addEventListener('click', function () { revertSlot(n); });
-        ops.appendChild(ow);
-        ops.appendChild(rv);
-
-        card.appendChild(head);
-        card.appendChild(row);
-        card.appendChild(pv);
-        card.appendChild(ops);
-        slotCards.appendChild(card);
-      })(SLOT_ORDER[i]);
-    }
-  }
-
-  btnSlotSettings.addEventListener('click', function () {
-    renderSlotSheet();
-    playTap('tap');
-    popTile(btnSlotSettings);
-    openOverlay(slotSheet, null);
-  });
-
-  function closeSlotSheet() {
-    commitAllSlotNames(true);
-    closeOverlay(slotSheet);
-  }
-
-  slotClose.addEventListener('click', function () {
-    closeSlotSheet();
-    playTap('tap');
-  });
-
-  $('slotBackdrop').addEventListener('click', function () {
-    closeSlotSheet();
-  });
-
-  /* =====================================================================
-     13. ⭐ 세트 시트 + 저장한 세트 (localStorage 키별 저장)
-     ===================================================================== */
-  var LS_PREFIX = 'daviet.set.';
-  var savedSets = [];
-
-  function loadSavedSets() {
-    savedSets = [];
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && k.indexOf(LS_PREFIX) === 0) {
-          try {
-            var obj = JSON.parse(localStorage.getItem(k) || 'null');
-            if (obj && obj.snap && typeof obj.name === 'string' && typeof obj.id === 'string') {
-              savedSets.push(obj);
-            }
-          } catch (e) { /* 깨진 값은 건너뜀 */ }
-        }
-      }
-    } catch (e) { savedSets = []; }
-    savedSets.sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
-  }
-
-  function renderSlotQuickList() {
-    clearChildren(slotQuickList);
-    for (var i = 0; i < SLOT_ORDER.length; i++) {
-      (function (n) {
-        var sl = slots[n];
-        var wrap = el('div', 'set-chip' + (activeSlot === n ? ' is-on' : ''));
-        var badge = el('span', 'set-badge');
-        badge.textContent = String(n);
-        var main = el('button', 'set-main');
-        main.type = 'button';
-        main.setAttribute('aria-pressed', activeSlot === n ? 'true' : 'false');
-        var nm = el('span', 'set-name');
-        nm.textContent = sl.name;
-        var vi = el('span', 'set-vi');
-        vi.setAttribute('lang', 'vi');
-        var pb = boardFromSnapshot({ type: 'set', state: sl.state });
-        vi.textContent = pb ? pb.vi : '';
-        main.appendChild(nm);
-        main.appendChild(vi);
-        main.addEventListener('click', function () {
-          applySlot(n);
-          closeOverlay(setSheet);
-        });
-        wrap.appendChild(badge);
-        wrap.appendChild(main);
-        slotQuickList.appendChild(wrap);
-      })(SLOT_ORDER[i]);
-    }
-  }
-
-  function armDelete(btn, obj, wrap) {
-    if (btn.getAttribute('data-armed') === '1') {
-      try { localStorage.removeItem(LS_PREFIX + obj.id); } catch (e) { /* 무시 */ }
-      for (var i = 0; i < savedSets.length; i++) {
-        if (savedSets[i].id === obj.id) { savedSets.splice(i, 1); break; }
-      }
-      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
-      savedEmpty.hidden = savedSets.length > 0;
-      playTap('clear');
-      showToast('세트를 삭제했습니다.');
-      return;
-    }
-    btn.setAttribute('data-armed', '1');
-    btn.classList.add('armed');
-    btn.textContent = '삭제?';
-    setTimeout(function () {
-      if (!btn.parentNode) return;
-      btn.removeAttribute('data-armed');
-      btn.classList.remove('armed');
-      btn.textContent = '✕';
-    }, 3000);
-  }
-
-  function buildSavedChip(obj) {
-    var wrap = el('div', 'set-chip');
-
-    var main = el('button', 'set-main');
-    main.type = 'button';
-    main.setAttribute('data-set-id', obj.id);
-
-    var name = el('span', 'set-name');
-    name.textContent = obj.name;
-
-    var vi = el('span', 'set-vi');
-    vi.setAttribute('lang', 'vi');
-    var b = boardFromSnapshot(obj.snap);
-    vi.textContent = b ? b.vi : '';
-
-    main.appendChild(name);
-    main.appendChild(vi);
-    main.addEventListener('click', function () {
-      applySnapshot(obj.snap, main);
-    });
-    wrap.appendChild(main);
-
-    var del = el('button', 'set-del');
-    del.type = 'button';
-    del.setAttribute('aria-label', obj.name + ' 세트 삭제');
-    del.textContent = '✕';
-    del.addEventListener('click', function (ev) {
-      if (ev) ev.stopPropagation();
-      armDelete(del, obj, wrap);
-    });
-    wrap.appendChild(del);
-    return wrap;
-  }
-
-  function renderSavedSets() {
-    clearChildren(savedSetList);
-    for (var j = 0; j < savedSets.length; j++) {
-      savedSetList.appendChild(buildSavedChip(savedSets[j]));
-    }
-    savedEmpty.hidden = savedSets.length > 0;
-  }
-
-  function renderSets() {
-    renderSlotQuickList();
-    renderSavedSets();
-  }
-
-  function applySnapshot(snap, btn) {
-    if (!snap) return;
-    var next = cloneState(state);
-    if (snap.type === 'set' || snap.type === 'combo') {
-      applyMedPart(next, snap.state || {});
-    } else if (snap.type === 'storage') {
-      next.storage = (snap.key && STORAGES[snap.key]) ? snap.key : null;
-    } else if (snap.type === 'taxfree') {
-      next.taxFree = true;
-    } else if (snap.type === 'price') {
-      var amt = Math.max(0, Math.floor(Number(snap.amount) || 0));
-      next.price = amt > 0 ? amt : null;
-    } else {
-      return;
-    }
-    state = next;
-    clearActiveSlot();
-    afterStateChange();
-    playTap('ok');
-    if (btn) popTile(btn);
-    if (board && board.speak) sayFull(board.speak);
-    closeOverlay(setSheet);
-  }
-
-  btnSets.addEventListener('click', function () {
-    renderSets();
-    playTap('tap');
-    popTile(btnSets);
-    openOverlay(setSheet, null);
-  });
-
-  setClose.addEventListener('click', function () {
-    closeOverlay(setSheet);
-    playTap('tap');
-  });
-
-  $('setBackdrop').addEventListener('click', function () {
-    closeOverlay(setSheet);
-  });
-
-  btnSaveNow.addEventListener('click', function () {
-    if (isMedEmpty(state)) {
-      showToast('먼저 버튼으로 복약 조합을 만들어 주세요.');
-      return;
-    }
-    var snap = { type: 'set', state: medPart(state) };
-    pendingSnap = snap;
-    var b = boardFromSnapshot(snap);
-    savePreview.textContent = b ? (b.vi + (b.ko ? '  ·  ' + b.ko : '')) : '';
-    saveName.value = shortNameForSnapshot(snap);
-    openOverlay(saveSheet, saveName);
-    setTimeout(function () {
-      try { saveName.select(); } catch (e) { /* 무시 */ }
-    }, 90);
-  });
-
-  function commitSave() {
-    if (!pendingSnap) return;
-    var nm = String(saveName.value || '').trim();
-    if (!nm) nm = shortNameForSnapshot(pendingSnap);
-    if (nm.length > 24) nm = nm.slice(0, 24);
-    var id = 's' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
-    var obj = { id: id, name: nm, snap: pendingSnap, createdAt: Date.now() };
-    try {
-      localStorage.setItem(LS_PREFIX + id, JSON.stringify(obj));
-    } catch (e) {
-      showToast('저장 공간을 쓸 수 없어 저장하지 못했어요.');
-      return;
-    }
-    savedSets.push(obj);
-    renderSavedSets();
-    pendingSnap = null;
-    closeOverlay(saveSheet);
-    playTap('ok');
-    showToast('⭐ 저장했습니다. ⭐ 세트에서 1탭으로 꺼내요.');
-  }
-
-  saveOk.addEventListener('click', commitSave);
-  saveCancel.addEventListener('click', function () {
-    pendingSnap = null;
-    closeOverlay(saveSheet);
-    playTap('tap');
-  });
-  $('saveBackdrop').addEventListener('click', function () {
-    pendingSnap = null;
-    closeOverlay(saveSheet);
-  });
-  saveName.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Enter') {
-      ev.preventDefault();
-      commitSave();
-    }
-  });
-
-  /* =====================================================================
-     14. 전광판 조작 버튼
-     ===================================================================== */
-  function setMirror(on, silent) {
-    if (on) led.classList.add('mirror');
-    else led.classList.remove('mirror');
-    btnMirror.setAttribute('aria-pressed', on ? 'true' : 'false');
-    try { sessionStorage.setItem('daviet.mirror', on ? '1' : '0'); } catch (e) { /* 무시 */ }
-    if (!silent) {
-      playTap('tap');
-      popTile(btnMirror);
-      showToast(on ? '손님 쪽에서 읽도록 180° 뒤집었습니다.' : '약사님 쪽 방향으로 되돌렸습니다.');
-    }
-  }
-
-  btnMirror.addEventListener('click', function () {
-    var on = !led.classList.contains('mirror');
-    setMirror(on, false);
-  });
-
-  btnReplay.addEventListener('click', function () {
+  function replayBoard() {
     if (!canSpeak()) {
       playTap('ok');
-      popTile(btnReplay);
       notifyNoVoice();
       return;
     }
-    popTile(btnReplay);
+    playTap('tap');
     sayFull(board.speak);
+  }
+
+  led.addEventListener('click', replayBoard);
+  led.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      replayBoard();
+    }
   });
 
   /* 지우기 — 한 번 누르면 무장, 3.2초 안에 한 번 더 누르면 모두 지움 (오터치 보호) */
@@ -4120,9 +3347,6 @@
     disarmClear();
     stopSpeech();
     state = emptyState();
-    activeSlot = null;
-    preSlotMed = null;
-    pendingSnap = null;
     afterStateChange();
     playTap('clear');
     popTile(btnClear);
@@ -4317,9 +3541,6 @@
     afterStateChange(); /* 컨트롤·전광판·기타 국가 미리보기까지 지금 나라 말로 다시 그림 */
     updateLangGridState();
 
-    if (setSheet && !setSheet.hidden) renderSets();
-    if (slotSheet && !slotSheet.hidden) renderSlotSheet();
-
     if (opts.persist !== false) {
       try { localStorage.setItem(LANG_KEY, id); } catch (e) { /* 무시 */ }
     }
@@ -4413,7 +3634,7 @@
       playTap('tap');
       popTile(btnLang);
       btnLang.setAttribute('aria-expanded', 'true');
-      openOverlay(langSheet, langSearch);
+      openOverlay(langSheet, null); /* 검색창 자동 포커스 없음 — 직접 탭할 때만 키보드 */
     });
     $('langBackdrop').addEventListener('click', function () {
       closeLangSheet();
@@ -4440,10 +3661,6 @@
      ===================================================================== */
   captureViText();
   buildLangGrid();
-  loadSlots();
-  updateSlotBarLabels();
-  loadSavedSets();
-  renderSets();
 
   var initLang = 'vi';
   try {
@@ -4456,10 +3673,6 @@
   if (synth && typeof synth.addEventListener === 'function') {
     try { synth.addEventListener('voiceschanged', detectVoice); } catch (e) { /* 무시 */ }
   }
-
-  try {
-    if (sessionStorage.getItem('daviet.mirror') === '1') setMirror(true, true);
-  } catch (e) { /* 무시 */ }
 
   window.addEventListener('resize', function () { fitLed(); });
   window.addEventListener('orientationchange', function () {
@@ -4487,15 +3700,10 @@
     shortNameForState: shortNameForState,
     cloneState: cloneState,
     medPart: medPart,
-    medPartEquals: medPartEquals,
     state: function () { return cloneState(state); },
     board: function () { return board; },
-    slots: function () {
-      return { 1: cloneSlot(slots[1]), 2: cloneSlot(slots[2]), 3: cloneSlot(slots[3]) };
-    },
-    activeSlot: function () { return activeSlot; },
     voice: function () { return { hasSynth: !!synth, voice: curVoice ? curVoice.name : null, lang: curVoice ? curVoice.lang : null, blocked: speechBlocked }; },
-    /* v3: 14개국 */
+    /* v3: 14개국 (v3.1 순서 반영) */
     LANG_ORDER: LANG_ORDER.slice(),
     composeLang: function (st, speech, code) { return composeLang(st, speech, PACKS[code || curLangId]); },
     composeCur: composeCur,
