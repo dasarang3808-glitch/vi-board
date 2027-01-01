@@ -1,0 +1,12 @@
+# 다사랑 14개국 복약 보드 v3.4 — 손님 말 → 한국어 번역 Worker (완전 독립 · 무저장)
+# 배포:  npx wrangler deploy   (work/my_ai_team_saas_mvp/.tools/wrangler-tool 또는 전역 wrangler)
+# 주의:  my-ai-team-mvp 프로젝트·DB·env 와는 아무것도 공유하지 않는다.
+
+name = "vi-board-translate"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Cloudflare Workers AI 무료 모델(@cf/meta/m2m100-1.2b) 바인딩 — 외부 API 키 0개
+[ai]
+binding = "AI"
