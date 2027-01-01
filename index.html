@@ -51,6 +51,11 @@
     --danger-fill-1: #c93227;
     --danger-fill-2: #b42318;
     --danger-lip: #7e1710;
+    /* v3.3.1: '마세요(금지)' 경고 레드 — 5종 테마 공통 선명한 경고색 */
+    --forbid-1: #dc2626;
+    --forbid-2: #b91c1c;
+    --forbid-border: #7f1d1d;
+    --forbid-lip: #7f1d1d;
 
     /* 상단 전광판 케이스 */
     --case-1: #ffffff;
@@ -562,7 +567,8 @@
     border: 1.5px solid var(--led-edge);
     background: linear-gradient(180deg, var(--led-1), var(--led-2));
     box-shadow: var(--led-shadow);
-    padding: 10px 10px 11px;
+    /* v3.3: 평소 조합 화면 전광판은 처음(v1~v3)처럼 컴팩트 — 아래 입체 키캡 버튼 자리를 넉넉히 남긴다 */
+    padding: 8px 10px 8px;
     overflow: hidden;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
@@ -571,7 +577,7 @@
   .led:active { filter: brightness(0.985); }
   .led:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .led-stage {
-    height: clamp(160px, 56vw, 420px);
+    height: clamp(96px, 28vw, 128px);
     display: grid;
     align-items: center;
     overflow: hidden;
@@ -591,11 +597,11 @@
     transition: transform 0.28s ease;
   }
   .led-ko {
-    margin: 4px 0 0;
+    margin: 2px 0 0;
     text-align: center;
-    font-size: clamp(17px, 4.8vw, 24px);
+    font-size: 15.5px;
     font-weight: 700;
-    line-height: 1.34;
+    line-height: 1.32;
     color: var(--led-ko);
     word-break: keep-all;
     transition: transform 0.28s ease;
@@ -614,7 +620,7 @@
 
   /* 공통: 도톰한 입체 키캡 (미선택 = 흰 그라데이션 + 하단 립 3px) */
   .clear-btn, .lang-pill, .theme-btn, .sel-chip, .tile, .step-btn, .chip, .key, .quick-btn,
-  .sheet-close, .sheet-ok, .lang-card, .other-copy, .other-link, .quick-free {
+  .sheet-close, .sheet-ok, .lang-card, .other-copy, .other-link, .quick-free, .forbid-toggle {
     --pb: 0px;
     background-image: linear-gradient(180deg, var(--key-top) 0%, var(--key-bottom) 100%);
     border-style: solid;
@@ -629,7 +635,7 @@
   /* 눌림: 손끝에 푹! — 2px 내려가고 하단 립이 3px → 1px */
   .clear-btn:active, .lang-pill:active, .theme-btn:active, .sel-chip:active, .tile:active, .step-btn:active, .chip:active,
   .key:active, .quick-btn:active, .sheet-close:active, .sheet-ok:active, .lang-card:active,
-  .other-copy:active, .other-link:active, .quick-free:active {
+  .other-copy:active, .other-link:active, .quick-free:active, .forbid-toggle:active {
     transform: translateY(2px);
     border-bottom-width: 1px;
     padding-bottom: calc(var(--pb) + 2px);
@@ -689,12 +695,96 @@
 
   .voice-badge {
     margin: 5px 2px 0; min-height: 16px;
+    padding: 0 56px 0 0; /* v3.3: 우하단 '↗ 크게' 힌트 배지 자리 */
     text-align: center;
     font-size: 11.5px; line-height: 1.35; font-weight: 600;
     color: var(--case-ink);
   }
   .voice-badge.ok { color: var(--case-ok); }
   .voice-badge.warn { color: var(--case-warn); }
+  /* v3.3: 전광판 우하단 작은 '↗ 크게' 힌트 배지 (별도 버튼 줄 없음 — 높이 0) */
+  .led-more-hint {
+    position: absolute; right: 16px; bottom: 11px;
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 18px; padding: 0 7px;
+    border-radius: 999px;
+    border: 1px solid var(--case-line);
+    background: var(--case-1);
+    color: var(--case-ink);
+    font-size: 10.5px; font-weight: 800; line-height: 1; letter-spacing: 0;
+    white-space: nowrap; pointer-events: none; opacity: 0.9;
+  }
+
+  /* ---------- v3.3: 전광판 크게 보기 — 가로 풀화면 ---------- */
+  .led-full {
+    position: fixed; inset: 0; z-index: 70;
+    background: var(--led-2);
+    opacity: 0; transition: opacity 0.16s ease;
+  }
+  .led-full.open { opacity: 1; }
+  /* 세로로 든 기기에서도 가로로 꽉 차게: 패널 실크기를 100dvh × 100dvw로 두고 90° 회전 */
+  .led-full-panel {
+    position: absolute; top: 50%; left: 50%;
+    width: 100vh; height: 100vw;
+    width: 100dvh; height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center center;
+    display: flex; flex-direction: column;
+    padding: clamp(16px, 4.4vmin, 34px) clamp(18px, 5vmin, 42px) clamp(30px, 8.6vmin, 54px);
+    background: linear-gradient(180deg, var(--led-1), var(--led-2));
+    color: var(--led-text);
+    overflow: hidden;
+  }
+  /* 이미 가로가 더 긴 화면(태블릿·PC)에서는 회전 없이 풀화면 */
+  @media (orientation: landscape) {
+    .led-full-panel {
+      width: 100vw; height: 100vh;
+      width: 100dvw; height: 100dvh;
+      transform: translate(-50%, -50%);
+    }
+  }
+  .led-full-stage {
+    flex: 1 1 auto; min-height: 0; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .led-full-vi {
+    margin: 0; width: 100%; text-align: center;
+    font-family: Pretendard, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
+    font-weight: 800;
+    font-size: 64px;
+    line-height: 1.12;
+    letter-spacing: -0.005em;
+    color: var(--led-text);
+    text-shadow: none;
+    word-break: break-word;
+  }
+  .led-full-vi[dir="rtl"] { direction: rtl; text-align: center; unicode-bidi: isolate; }
+  .led-full-ko {
+    flex: 0 0 auto;
+    margin: clamp(4px, 1.6vmin, 10px) 0 0;
+    text-align: center;
+    font-size: clamp(19px, 6vmin, 36px);
+    font-weight: 700; line-height: 1.3;
+    color: var(--led-ko);
+    word-break: keep-all;
+  }
+  .led-full-hints {
+    position: absolute; right: clamp(18px, 5vmin, 42px); bottom: clamp(5px, 2.4vmin, 14px);
+    display: flex; align-items: center; gap: 6px; z-index: 2;
+  }
+  .led-full-hint {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: clamp(26px, 7.2vmin, 34px); padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--led-edge);
+    background: var(--led-1);
+    color: var(--led-ko);
+    font-family: Pretendard, "Noto Sans KR", sans-serif;
+    font-size: clamp(11px, 3.4vmin, 15px); font-weight: 800; line-height: 1;
+    white-space: nowrap; opacity: 0.86;
+  }
+  .led-full-hint:active { transform: translateY(1px); filter: brightness(0.95); opacity: 1; }
 
   /* ============ 본문 ============ */
   .controls {
@@ -819,6 +909,45 @@
   .tile-wide .tile-ko { font-size: 20px; }
   .tile-wide .tile-vi { font-size: 13px; }
 
+  /* ---------- v3.3.1: 마세요(금지) 토글 — 켜지면 선명한 경고 레드로 한눈에 ---------- */
+  .forbid-toggle {
+    --pb: 9px;
+    position: relative;
+    width: 100%; margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 60px; padding: 9px 12px var(--pb);
+    border-radius: 17px;
+    background-image: linear-gradient(180deg, var(--danger-tint), var(--danger-tint));
+    border-color: var(--danger);
+    border-bottom-color: var(--danger);
+    color: var(--danger);
+    box-shadow: 0 2px 6px rgba(180, 35, 24, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    text-align: center;
+  }
+  .forbid-toggle:active { background-image: linear-gradient(180deg, var(--danger-tint), var(--danger-tint)); filter: brightness(0.97); }
+  .forbid-toggle[aria-pressed="true"] {
+    background-image: linear-gradient(180deg, var(--forbid-1) 0%, var(--forbid-2) 100%);
+    border-color: var(--forbid-border);
+    border-bottom-color: var(--forbid-lip);
+    color: #ffffff;
+    box-shadow: 0 3px 12px rgba(185, 28, 28, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .forbid-toggle[aria-pressed="true"]:active { background-image: linear-gradient(180deg, var(--forbid-1) 0%, var(--forbid-2) 100%); }
+  .forbid-ko {
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
+    font-size: 21px; font-weight: 400; line-height: 1.12; white-space: nowrap;
+  }
+  .forbid-vi {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
+    font-size: 13.5px; font-weight: 800; line-height: 1.2; opacity: 0.95;
+    overflow-wrap: anywhere;
+  }
+  .forbid-toggle .tick {
+    top: 50%; right: 12px; transform: translateY(-50%); font-size: 15px;
+  }
+  .forbid-toggle[aria-pressed="true"] .tick { display: block; color: #ffffff; }
+  .forbid-toggle.hit { animation: pop 0.22s ease; }
+
   /* 눌림 순간의 톡 튀는 손맛 */
   .tile.hit, .chip.hit, .step-btn.hit, .key.hit, .quick-btn.hit, .sel-chip.hit, .theme-btn.hit { animation: pop 0.22s ease; }
   .lang-card.hit { animation: pop 0.22s ease; }
@@ -828,7 +957,7 @@
     100% { transform: scale(1); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .tile.hit, .chip.hit, .step-btn.hit, .key.hit, .quick-btn.hit, .sel-chip.hit, .theme-btn.hit { animation: none; }
+    .tile.hit, .chip.hit, .step-btn.hit, .key.hit, .quick-btn.hit, .sel-chip.hit, .theme-btn.hit, .forbid-toggle.hit { animation: none; }
     .lang-card.hit { animation: none; }
     .led.talking .led-vi { animation: none; }
     .led-vi.lang-swap { animation: none; }
@@ -1140,7 +1269,7 @@
       <button type="button" class="clear-btn" id="btnClear" aria-label="전광판과 선택 모두 지우기">🗑 <span id="clearLabel">지우기</span></button>
     </div>
 
-    <div class="led" id="led" role="status" aria-live="polite" aria-atomic="true" tabindex="0" title="전광판을 누르면 다시 읽어 드려요">
+    <div class="led" id="led" role="status" aria-live="polite" aria-atomic="true" tabindex="0" title="전광판을 누르면 크게 보여 주고 다시 읽어 드려요">
       <div class="led-stage" id="ledStage">
         <p class="led-vi" id="ledVi" lang="vi">Xin chào quý khách!</p>
       </div>
@@ -1148,6 +1277,7 @@
     </div>
 
     <p class="voice-badge" id="voiceBadge" aria-live="polite"></p>
+    <span class="led-more-hint" id="ledMoreHint" aria-hidden="true">↗ 크게</span>
   </header>
 
   <main class="controls">
@@ -1232,7 +1362,7 @@
     <!-- 부위 -->
     <section class="panel" aria-labelledby="hSite">
       <h2 class="panel-title" id="hSite">부위 <span class="panel-vi" lang="vi">Vị trí</span></h2>
-      <div class="tile-grid cols-4" role="group" aria-labelledby="hSite">
+      <div class="tile-grid cols-5" role="group" aria-labelledby="hSite">
         <button type="button" class="tile tile-site" data-group="site" data-key="mat" aria-pressed="false">
           <span class="tile-ko">눈</span><span class="tile-vi" lang="vi">Mắt</span><span class="tick" aria-hidden="true">✓</span>
         </button>
@@ -1245,12 +1375,15 @@
         <button type="button" class="tile tile-site" data-group="site" data-key="tai" aria-pressed="false">
           <span class="tile-ko">귀</span><span class="tile-vi" lang="vi">Tai</span><span class="tick" aria-hidden="true">✓</span>
         </button>
+        <button type="button" class="tile tile-site" data-group="site" data-key="face" aria-pressed="false">
+          <span class="tile-ko">얼굴</span><span class="tile-vi" lang="vi">Mặt</span><span class="tick" aria-hidden="true">✓</span>
+        </button>
       </div>
     </section>
 
     <!-- 방법 -->
     <section class="panel" aria-labelledby="hMethod">
-      <h2 class="panel-title" id="hMethod">방법 <span class="panel-vi" lang="vi">Cách dùng</span></h2>
+      <h2 class="panel-title" id="hMethod">방법 · 주의 <span class="panel-vi" lang="vi">Cách dùng</span></h2>
       <div class="tile-grid cols-3" role="group" aria-labelledby="hMethod">
         <button type="button" class="tile tile-method" data-group="method" data-key="boi" aria-pressed="false">
           <span class="tile-ko">바르다</span><span class="tile-vi" lang="vi">Bôi</span><span class="tick" aria-hidden="true">✓</span>
@@ -1262,6 +1395,12 @@
           <span class="tile-ko">넣다</span><span class="tile-vi" id="nhoVi" lang="vi">Nhỏ</span><span class="tick" aria-hidden="true">✓</span>
         </button>
       </div>
+      <!-- v3.3.1: 마세요(금지) 토글 — 켜면 위 방법 동사가 자연스러운 부정 명령형이 된다 -->
+      <button type="button" class="forbid-toggle" id="btnForbid" data-standalone="forbid" data-key="forbid" aria-pressed="false" aria-label="마세요(금지) 켜기 — 고른 방법을 하지 말라는 뜻으로 바꾸기">
+        <span class="forbid-ko">🚫 마세요</span>
+        <span class="forbid-vi" id="forbidVi" lang="vi">Không được</span>
+        <span class="tick" aria-hidden="true">✓</span>
+      </button>
     </section>
 
     <!-- 보관 -->
@@ -1366,6 +1505,20 @@
   </div>
 </div>
 
+<!-- v3.3: 전광판 크게 보기 — 가로 풀화면 (아무 데나 탭하면 닫힘 · 🔊 다시 듣기는 그 자리에서 재생) -->
+<div class="led-full" id="ledFull" hidden role="dialog" aria-modal="true" aria-label="전광판 크게 보기">
+  <div class="led-full-panel" id="ledFullPanel">
+    <div class="led-full-stage" id="ledFullStage">
+      <p class="led-full-vi" id="ledFullVi" lang="vi">Xin chào quý khách!</p>
+    </div>
+    <p class="led-full-ko" id="ledFullKo" lang="ko" dir="ltr">버튼을 누르면 베트남어 복약 안내가 크게 나옵니다</p>
+    <div class="led-full-hints">
+      <button type="button" class="led-full-hint" id="ledFullReplay">🔊 다시 듣기</button>
+      <button type="button" class="led-full-hint" id="ledFullClose">× 닫기</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -1401,9 +1554,10 @@
     mat:   { ko: '눈', vi: 'mắt', speak: 'mắt' },
     mui:   { ko: '코', vi: 'mũi', speak: 'mũi' },
     mieng: { ko: '입', vi: 'miệng', speak: 'miệng' },
-    tai:   { ko: '귀', vi: 'tai', speak: 'tai' }
+    tai:   { ko: '귀', vi: 'tai', speak: 'tai' },
+    face:  { ko: '얼굴', vi: 'mặt', speak: 'mặt' }
   };
-  var SITE_ORDER = ['mat', 'mui', 'mieng', 'tai'];
+  var SITE_ORDER = ['mat', 'mui', 'mieng', 'tai', 'face'];
 
   var METHODS = {
     uong: { ko: '먹다', label: '먹기', speak: 'Uống' },
@@ -1511,6 +1665,7 @@
       tax: 'For Tax Free, please show your passport.',
       taxTile: 'Please show your passport.',
       price: 'Total {n} won.', cur: 'won', placeholder: 'Enter amount', half: 'half',
+      forbidTile: 'Do not', forbidSpeak: 'Do not',
       panels: { time: 'Time', meal: 'Before·after meals', qty: 'Amount', site: 'Area', method: 'How to use', store: 'Storage', tax: 'Tax Free · Price' },
       times: {
         sang: { label: 'Morning', phrase: 'in the morning', speak: 'Morning' },
@@ -1535,7 +1690,8 @@
         mat: { label: 'eye', speak: 'eye' },
         mui: { label: 'nose', speak: 'nose' },
         mieng: { label: 'mouth', speak: 'mouth' },
-        tai: { label: 'ear', speak: 'ear' }
+        tai: { label: 'ear', speak: 'ear' },
+        face: { label: 'face', speak: 'face' }
       },
       methods: {
         uong: { label: 'Take', speak: 'Take' },
@@ -1558,12 +1714,18 @@
       if (qty === 1) return '1 ' + u.one;
       return String(qty) + ' ' + u.many;
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var sl = listOf(sites, 'label'), siteTxt = '';
       for (var i = 0; i < sl.length; i++) sl[i] = 'the ' + sl[i];
       siteTxt = this.join(sl);
       var core;
-      if (verb === 'uong') core = 'take ' + (q || 'the medicine') + (siteTxt ? ' for ' + siteTxt : '');
+      if (forbid) {
+        if (verb === 'uong') core = 'do not take' + (q ? ' ' + q : '') + ' by mouth';
+        else if (verb === 'boi') core = 'do not apply' + (q ? ' ' + q : '') + (siteTxt ? ' to ' + siteTxt : '');
+        else if (verb === 'nho') core = 'do not put' + (q ? ' ' + q : '') + (siteTxt ? ' into ' + siteTxt : '');
+        else if (verb === 'chovao') core = 'do not put' + (q ? ' ' + q : '') + ' into ' + siteTxt;
+        else core = 'do not use' + (q ? ' ' + q : '') + (siteTxt ? ' for ' + siteTxt : '');
+      } else if (verb === 'uong') core = 'take ' + (q || 'the medicine') + (siteTxt ? ' for ' + siteTxt : '');
       else if (verb === 'boi') core = 'apply ' + (q || 'the medicine') + (siteTxt ? ' to ' + siteTxt : '');
       else if (verb === 'nho') core = 'put ' + (q || 'the medicine') + (siteTxt ? ' into ' + siteTxt : '');
       else if (verb === 'chovao') core = 'put ' + q + ' into ' + siteTxt;
@@ -1588,6 +1750,7 @@
       tax: '要办理退税（Tax Free），请出示护照。',
       taxTile: '请出示护照。',
       price: '总共 {n} 韩元。', cur: '韩元', placeholder: '输入金额', half: '半',
+      forbidTile: '请勿', forbidSpeak: '请勿',
       panels: { time: '时间', meal: '饭前·饭后', qty: '数量', site: '部位', method: '用法', store: '保存', tax: 'Tax Free · 价格' },
       times: {
         sang: { label: '早上', phrase: '早上', speak: '早上' },
@@ -1612,7 +1775,8 @@
         mat: { label: '眼睛', speak: '眼睛' },
         mui: { label: '鼻子', speak: '鼻子' },
         mieng: { label: '嘴', speak: '嘴' },
-        tai: { label: '耳朵', speak: '耳朵' }
+        tai: { label: '耳朵', speak: '耳朵' },
+        face: { label: '脸部', speak: '脸部' }
       },
       methods: {
         uong: { label: '服用', speak: '服用' },
@@ -1631,11 +1795,18 @@
       if (!unit) return '';
       return (qty === 0.5 ? '半' : String(qty)) + this.units[unit].label;
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var core;
-      if (verb === 'uong') core = '服用' + (q || '此药') + (siteTxt ? '（用于' + siteTxt + '）' : '');
-      else if (verb === 'boi') core = (siteTxt ? '在' + siteTxt + '涂抹' : '涂抹') + q;
+      if (forbid) {
+        var fq = q ? '（' + q + '）' : '';
+        if (verb === 'uong') core = '请勿口服' + fq;
+        else if (verb === 'boi') core = '请勿' + (siteTxt ? '在' + siteTxt : '') + '涂抹' + fq;
+        else if (verb === 'nho') core = '请勿' + (siteTxt ? '滴入' + siteTxt : '滴用') + fq;
+        else if (verb === 'chovao') core = '请勿放入' + siteTxt + fq;
+        else core = '请勿使用' + fq + (siteTxt ? '于' + siteTxt : '');
+      } else if (verb === 'uong') core = '服用' + (q || '此药') + (siteTxt ? '（用于' + siteTxt + '）' : '');
+      else if (verb === 'boi') core = (siteTxt ? '在' + siteTxt + '涂抹' : '涂抹') + (q || '药');
       else if (verb === 'nho') core = '滴' + (q || '药') + (siteTxt ? '到' + siteTxt + '里' : '');
       else if (verb === 'chovao') core = '把' + q + '放入' + siteTxt + '里';
       else core = '使用' + (q || '此药') + (siteTxt ? '，用于' + siteTxt : '');
@@ -1659,6 +1830,7 @@
       tax: '要辦理退稅（Tax Free），請出示護照。',
       taxTile: '請出示護照。',
       price: '總共 {n} 韓元。', cur: '韓元', placeholder: '輸入金額', half: '半',
+      forbidTile: '請勿', forbidSpeak: '請勿',
       panels: { time: '時間', meal: '飯前·飯後', qty: '數量', site: '部位', method: '用法', store: '保存', tax: 'Tax Free · 價格' },
       times: {
         sang: { label: '早上', phrase: '早上', speak: '早上' },
@@ -1683,7 +1855,8 @@
         mat: { label: '眼睛', speak: '眼睛' },
         mui: { label: '鼻子', speak: '鼻子' },
         mieng: { label: '嘴巴', speak: '嘴巴' },
-        tai: { label: '耳朵', speak: '耳朵' }
+        tai: { label: '耳朵', speak: '耳朵' },
+        face: { label: '臉部', speak: '臉部' }
       },
       methods: {
         uong: { label: '服用', speak: '服用' },
@@ -1702,11 +1875,18 @@
       if (!unit) return '';
       return (qty === 0.5 ? '半' : String(qty)) + this.units[unit].label;
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var core;
-      if (verb === 'uong') core = '服用' + (q || '此藥') + (siteTxt ? '（用於' + siteTxt + '）' : '');
-      else if (verb === 'boi') core = (siteTxt ? '在' + siteTxt + '塗抹' : '塗抹') + q;
+      if (forbid) {
+        var fq = q ? '（' + q + '）' : '';
+        if (verb === 'uong') core = '請勿口服' + fq;
+        else if (verb === 'boi') core = '請勿' + (siteTxt ? '在' + siteTxt : '') + '塗抹' + fq;
+        else if (verb === 'nho') core = '請勿' + (siteTxt ? '滴入' + siteTxt : '滴用') + fq;
+        else if (verb === 'chovao') core = '請勿放入' + siteTxt + fq;
+        else core = '請勿使用' + fq + (siteTxt ? '於' + siteTxt : '');
+      } else if (verb === 'uong') core = '服用' + (q || '此藥') + (siteTxt ? '（用於' + siteTxt + '）' : '');
+      else if (verb === 'boi') core = (siteTxt ? '在' + siteTxt + '塗抹' : '塗抹') + (q || '藥');
       else if (verb === 'nho') core = '滴' + (q || '藥') + (siteTxt ? '到' + siteTxt + '裡' : '');
       else if (verb === 'chovao') core = '把' + q + '放入' + siteTxt + '裡';
       else core = '使用' + (q || '此藥') + (siteTxt ? '，用於' + siteTxt : '');
@@ -1730,6 +1910,7 @@
       tax: 'ដើម្បីធ្វើ Tax Free សូមបង្ហាញលិខិតឆ្លងដែន។',
       taxTile: 'សូមបង្ហាញលិខិតឆ្លងដែន។',
       price: 'សរុប {n} វ៉ុន។', cur: 'វ៉ុន', placeholder: 'បញ្ចូលចំនួនទឹកប្រាក់', half: 'កន្លះ',
+      forbidTile: 'មិនត្រូវ', forbidSpeak: 'មិនត្រូវ',
       panels: { time: 'ពេលវេលា', meal: 'មុន·ក្រោយអាហារ', qty: 'បរិមាណ', site: 'ទីតាំង', method: 'វិធីប្រើ', store: 'រក្សាទុក', tax: 'Tax Free · តម្លៃ' },
       times: {
         sang: { label: 'ព្រឹក', phrase: 'ព្រឹក', speak: 'ព្រឹក' },
@@ -1754,7 +1935,8 @@
         mat: { label: 'ភ្នែក', speak: 'ភ្នែក' },
         mui: { label: 'ច្រមុះ', speak: 'ច្រមុះ' },
         mieng: { label: 'មាត់', speak: 'មាត់' },
-        tai: { label: 'ត្រចៀក', speak: 'ត្រចៀក' }
+        tai: { label: 'ត្រចៀក', speak: 'ត្រចៀក' },
+        face: { label: 'មុខ', speak: 'មុខ' }
       },
       methods: {
         uong: { label: 'ញ៉ាំ', speak: 'ញ៉ាំ' },
@@ -1773,10 +1955,16 @@
       if (!unit) return '';
       return (qty === 0.5 ? 'កន្លះ' : String(qty)) + ' ' + this.units[unit].label;
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var core;
-      if (verb === 'uong') core = 'ញ៉ាំ ' + (q || 'ថ្នាំ') + (siteTxt ? ' សម្រាប់' + siteTxt : '');
+      if (forbid) {
+        if (verb === 'uong') core = 'មិនត្រូវញ៉ាំ ' + (q || 'ថ្នាំ');
+        else if (verb === 'boi') core = 'មិនត្រូវលាប ' + (q || 'ថ្នាំ') + (siteTxt ? ' លើ' + siteTxt : '');
+        else if (verb === 'nho') core = 'មិនត្រូវតក់ ' + (q || 'ថ្នាំ') + (siteTxt ? ' ចូល' + siteTxt : '');
+        else if (verb === 'chovao') core = 'មិនត្រូវដាក់ ' + (q || 'ថ្នាំ') + ' ចូល' + siteTxt;
+        else core = 'មិនត្រូវប្រើ ' + (q || 'ថ្នាំ') + (siteTxt ? ' សម្រាប់' + siteTxt : '');
+      } else if (verb === 'uong') core = 'ញ៉ាំ ' + (q || 'ថ្នាំ') + (siteTxt ? ' សម្រាប់' + siteTxt : '');
       else if (verb === 'boi') core = 'លាប ' + (q || 'ថ្នាំ') + (siteTxt ? ' លើ' + siteTxt : '');
       else if (verb === 'nho') core = 'តក់ ' + (q || 'ថ្នាំ') + (siteTxt ? ' ចូល' + siteTxt : '');
       else if (verb === 'chovao') core = 'ដាក់ ' + q + ' ចូល' + siteTxt;
@@ -1801,6 +1989,7 @@
       tax: 'Para sa Tax Free, pakita po ang pasaporte.',
       taxTile: 'Pakita po ang pasaporte.',
       price: 'Kabuuan {n} won.', cur: 'won', placeholder: 'Ilagay ang halaga', half: 'kalahati',
+      forbidTile: 'Huwag', forbidSpeak: 'Huwag',
       panels: { time: 'Oras', meal: 'Bago·pagkatapos kumain', qty: 'Dami', site: 'Bahagi ng katawan', method: 'Paraan', store: 'Pag-iimbak', tax: 'Tax Free · Presyo' },
       times: {
         sang: { label: 'Umaga', phrase: 'tuwing umaga', speak: 'Umaga' },
@@ -1825,7 +2014,8 @@
         mat: { label: 'mata', speak: 'mata' },
         mui: { label: 'ilong', speak: 'ilong' },
         mieng: { label: 'bibig', speak: 'bibig' },
-        tai: { label: 'tainga', speak: 'tainga' }
+        tai: { label: 'tainga', speak: 'tainga' },
+        face: { label: 'mukha', speak: 'mukha' }
       },
       methods: {
         uong: { label: 'Inumin', speak: 'Inumin' },
@@ -1846,10 +2036,16 @@
       if (qty === 0.5) return 'kalahating ' + u.label;
       return String(qty) + ' ' + u.label;
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var core;
-      if (verb === 'uong') core = 'Uminom ng ' + (q || 'gamot') + (siteTxt ? ' para sa ' + siteTxt : '');
+      if (forbid) {
+        if (verb === 'uong') core = 'Huwag inumin ang ' + (q || 'gamot');
+        else if (verb === 'boi') core = 'Huwag ipahid ang ' + (q || 'gamot') + (siteTxt ? ' sa ' + siteTxt : '');
+        else if (verb === 'nho') core = 'Huwag patakan ng ' + (q || 'gamot') + (siteTxt ? ' ang ' + siteTxt : '');
+        else if (verb === 'chovao') core = 'Huwag ilagay ang ' + (q || 'gamot') + ' sa ' + siteTxt;
+        else core = 'Huwag gamitin ang ' + (q || 'gamot') + (siteTxt ? ' sa ' + siteTxt : '');
+      } else if (verb === 'uong') core = 'Uminom ng ' + (q || 'gamot') + (siteTxt ? ' para sa ' + siteTxt : '');
       else if (verb === 'boi') core = 'Ipahid ang ' + (q || 'gamot') + (siteTxt ? ' sa ' + siteTxt : '');
       else if (verb === 'nho') core = 'Patakan ng ' + (q || 'gamot') + (siteTxt ? ' ang ' + siteTxt : '');
       else if (verb === 'chovao') core = 'Ilagay ang ' + q + ' sa ' + siteTxt;
@@ -1874,6 +2070,7 @@
       tax: 'หากต้องการทำ Tax Free กรุณาแสดงหนังสือเดินทาง',
       taxTile: 'กรุณาแสดงหนังสือเดินทาง',
       price: 'ราคารวม {n} วอน', cur: 'วอน', placeholder: 'ใส่จำนวนเงิน', half: 'ครึ่ง',
+      forbidTile: 'ห้าม', forbidSpeak: 'ห้าม',
       panels: { time: 'เวลา', meal: 'ก่อน·หลังอาหาร', qty: 'จำนวน', site: 'ตำแหน่ง', method: 'วิธีใช้', store: 'การเก็บรักษา', tax: 'Tax Free · ราคา' },
       times: {
         sang: { label: 'เช้า', phrase: 'เช้า', speak: 'เช้า' },
@@ -1898,7 +2095,8 @@
         mat: { label: 'ตา', speak: 'ตา' },
         mui: { label: 'จมูก', speak: 'จมูก' },
         mieng: { label: 'ปาก', speak: 'ปาก' },
-        tai: { label: 'หู', speak: 'หู' }
+        tai: { label: 'หู', speak: 'หู' },
+        face: { label: 'ใบหน้า', speak: 'ใบหน้า' }
       },
       methods: {
         uong: { label: 'ทาน', speak: 'ทาน' },
@@ -1919,10 +2117,16 @@
       if (qty === 0.5) return 'ครึ่ง' + u.label;
       return String(qty) + ' ' + u.label;
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var core;
-      if (verb === 'uong') core = 'ทาน ' + (q || 'ยา') + (siteTxt ? ' สำหรับ' + siteTxt : '');
+      if (forbid) {
+        if (verb === 'uong') core = 'ห้ามทาน ' + (q || 'ยา');
+        else if (verb === 'boi') core = 'ห้ามทา ' + (q || 'ยา') + (siteTxt ? ' ที่' + siteTxt : '');
+        else if (verb === 'nho') core = 'ห้ามหยอด ' + (q || 'ยา') + (siteTxt ? ' ที่' + siteTxt : '');
+        else if (verb === 'chovao') core = 'ห้ามใส่ ' + (q || 'ยา') + ' เข้า' + siteTxt;
+        else core = 'ห้ามใช้ ' + (q || 'ยา') + (siteTxt ? ' ที่' + siteTxt : '');
+      } else if (verb === 'uong') core = 'ทาน ' + (q || 'ยา') + (siteTxt ? ' สำหรับ' + siteTxt : '');
       else if (verb === 'boi') core = 'ทา ' + (q || 'ยา') + (siteTxt ? ' ที่' + siteTxt : '');
       else if (verb === 'nho') core = 'หยอด ' + (q || 'ยา') + (siteTxt ? ' ที่' + siteTxt : '');
       else if (verb === 'chovao') core = 'ใส่ ' + q + ' เข้า' + siteTxt;
@@ -1947,6 +2151,7 @@
       tax: 'Tax Free के लिए कृपया अपना पासपोर्ट दिखाएँ।',
       taxTile: 'कृपया पासपोर्ट दिखाएँ।',
       price: 'कुल {n} वॉन।', cur: 'वॉन', placeholder: 'राशि लिखें', half: 'आधी',
+      forbidTile: 'मत', forbidSpeak: 'मत',
       panels: { time: 'समय', meal: 'भोजन से पहले·बाद', qty: 'मात्रा', site: 'शरीर का भाग', method: 'तरीका', store: 'भंडारण', tax: 'Tax Free · कीमत' },
       times: {
         sang: { label: 'सुबह', phrase: 'सुबह', speak: 'सुबह' },
@@ -1971,7 +2176,8 @@
         mat: { label: 'आँख', in: 'आँख में', speak: 'आँख' },
         mui: { label: 'नाक', in: 'नाक में', speak: 'नाक' },
         mieng: { label: 'मुँह', in: 'मुँह में', speak: 'मुँह' },
-        tai: { label: 'कान', in: 'कान में', speak: 'कान' }
+        tai: { label: 'कान', in: 'कान में', speak: 'कान' },
+        face: { label: 'चेहरा', in: 'चेहरे पर', speak: 'चेहरा' }
       },
       methods: {
         uong: { label: 'लें', speak: 'लें' },
@@ -1993,14 +2199,20 @@
       if (qty === 1) return '1 ' + u.label;
       return String(qty) + ' ' + (u.many || u.label);
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var siteIn = this.join(listOf(sites, 'in'));
       var core;
-      if (verb === 'uong') core = (q || 'दवा') + ' लें' + (siteTxt ? ' (' + siteTxt + ' के लिए)' : '');
-      else if (verb === 'boi') core = (siteIn ? siteIn + ' ' : '') + q + ' लगाएँ';
-      else if (verb === 'nho') core = siteIn + ' ' + q + ' डालें';
-      else if (verb === 'chovao') core = siteIn + ' ' + q + ' रखें';
+      if (forbid) {
+        if (verb === 'uong') core = (q || 'दवा') + ' मत लें';
+        else if (verb === 'boi') core = (siteIn ? siteIn + ' ' : '') + (q || 'दवा') + ' मत लगाएँ';
+        else if (verb === 'nho') core = (siteIn ? siteIn + ' ' : '') + (q || 'दवा') + ' मत डालें';
+        else if (verb === 'chovao') core = (siteIn ? siteIn + ' ' : '') + (q || 'दवा') + ' मत रखें';
+        else core = (q || 'दवा') + ' इस्तेमाल मत करें' + (siteTxt ? ' (' + siteTxt + ' के लिए)' : '');
+      } else if (verb === 'uong') core = (q || 'दवा') + ' लें' + (siteTxt ? ' (' + siteTxt + ' के लिए)' : '');
+      else if (verb === 'boi') core = (siteIn ? siteIn + ' ' : '') + (q || 'दवा') + ' लगाएँ';
+      else if (verb === 'nho') core = (siteIn ? siteIn + ' ' : '') + (q || 'दवा') + ' डालें';
+      else if (verb === 'chovao') core = (siteIn ? siteIn + ' ' : '') + (q || 'दवा') + ' रखें';
       else core = (q || 'दवा') + ' इस्तेमाल करें' + (siteTxt ? ' (' + siteTxt + ' के लिए)' : '');
       var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal), anyNoKo = false;
       for (var i = 0; i < times.length; i++) if (times[i].noKo) anyNoKo = true;
@@ -2025,6 +2237,7 @@
       tax: 'Untuk Tax Free, mohon tunjukkan paspor.',
       taxTile: 'Tunjukkan paspor.',
       price: 'Total {n} won.', cur: 'won', placeholder: 'Masukkan jumlah', half: 'setengah',
+      forbidTile: 'Jangan', forbidSpeak: 'Jangan',
       panels: { time: 'Waktu', meal: 'Sebelum·sesudah makan', qty: 'Jumlah', site: 'Bagian tubuh', method: 'Cara pakai', store: 'Penyimpanan', tax: 'Tax Free · Harga' },
       times: {
         sang: { label: 'Pagi', phrase: 'pagi', speak: 'Pagi' },
@@ -2049,7 +2262,8 @@
         mat: { label: 'mata', speak: 'mata' },
         mui: { label: 'hidung', speak: 'hidung' },
         mieng: { label: 'mulut', speak: 'mulut' },
-        tai: { label: 'telinga', speak: 'telinga' }
+        tai: { label: 'telinga', speak: 'telinga' },
+        face: { label: 'wajah', speak: 'wajah' }
       },
       methods: {
         uong: { label: 'Minum', speak: 'Minum' },
@@ -2070,10 +2284,16 @@
       if (qty === 0.5) return 'setengah ' + u.label;
       return String(qty) + ' ' + u.label;
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var core;
-      if (verb === 'uong') core = 'Minum ' + (q || 'obat') + (siteTxt ? ' untuk ' + siteTxt : '');
+      if (forbid) {
+        if (verb === 'uong') core = 'Jangan minum ' + (q || 'obat');
+        else if (verb === 'boi') core = 'Jangan oleskan ' + (q || 'obat') + (siteTxt ? ' di ' + siteTxt : '');
+        else if (verb === 'nho') core = 'Jangan teteskan ' + (q || 'obat') + (siteTxt ? ' ke ' + siteTxt : '');
+        else if (verb === 'chovao') core = 'Jangan masukkan ' + (q || 'obat') + ' ke ' + siteTxt;
+        else core = 'Jangan pakai ' + (q || 'obat') + (siteTxt ? ' untuk ' + siteTxt : '');
+      } else if (verb === 'uong') core = 'Minum ' + (q || 'obat') + (siteTxt ? ' untuk ' + siteTxt : '');
       else if (verb === 'boi') core = 'Oleskan ' + (q || 'obat') + (siteTxt ? ' di ' + siteTxt : '');
       else if (verb === 'nho') core = 'Teteskan ' + (q || 'obat') + (siteTxt ? ' ke ' + siteTxt : '');
       else if (verb === 'chovao') core = 'Masukkan ' + q + ' ke ' + siteTxt;
@@ -2098,6 +2318,7 @@
       tax: 'Для оформления Tax Free, пожалуйста, покажите паспорт.',
       taxTile: 'Покажите паспорт.',
       price: 'Итого {n} вон.', cur: 'вон', placeholder: 'Введите сумму', half: 'половина',
+      forbidTile: 'Нельзя', forbidSpeak: 'Нельзя',
       panels: { time: 'Время', meal: 'До·после еды', qty: 'Количество', site: 'Место', method: 'Способ', store: 'Хранение', tax: 'Tax Free · Цена' },
       times: {
         sang: { label: 'Утром', phrase: 'утром', speak: 'Утром' },
@@ -2122,7 +2343,8 @@
         mat: { label: 'глаз', in: 'в глаз', speak: 'глаз' },
         mui: { label: 'нос', in: 'в нос', speak: 'нос' },
         mieng: { label: 'рот', in: 'в рот', speak: 'рот' },
-        tai: { label: 'ухо', in: 'в ухо', speak: 'ухо' }
+        tai: { label: 'ухо', in: 'в ухо', speak: 'ухо' },
+        face: { label: 'лицо', in: 'на лицо', speak: 'лицо' }
       },
       methods: {
         uong: { label: 'Принимать', speak: 'Принимать' },
@@ -2150,11 +2372,17 @@
       else form = u.many;
       return n + ' ' + form;
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var siteIn = this.join(listOf(sites, 'in'));
       var core;
-      if (verb === 'uong') core = 'Принимать ' + (q || 'лекарство') + (siteTxt ? ' (' + siteTxt + ')' : '');
+      if (forbid) {
+        if (verb === 'uong') core = 'Не принимайте ' + (q || 'лекарство');
+        else if (verb === 'boi') core = 'Не наносите ' + (q || 'лекарство') + (siteTxt ? ' на ' + siteTxt : '');
+        else if (verb === 'nho') core = 'Не закапывайте ' + (q || 'лекарство') + (siteIn ? ' ' + siteIn : '');
+        else if (verb === 'chovao') core = 'Не кладите ' + (q || 'лекарство') + (siteIn ? ' ' + siteIn : '');
+        else core = 'Не используйте ' + (q || 'лекарство') + (siteTxt ? ' (' + siteTxt + ')' : '');
+      } else if (verb === 'uong') core = 'Принимать ' + (q || 'лекарство') + (siteTxt ? ' (' + siteTxt + ')' : '');
       else if (verb === 'boi') core = 'Наносить ' + (q || 'лекарство') + (siteTxt ? ' на ' + siteTxt : '');
       else if (verb === 'nho') core = 'Закапать ' + (q || 'лекарство') + (siteIn ? ' ' + siteIn : '');
       else if (verb === 'chovao') core = 'Положить ' + q + ' ' + siteIn;
@@ -2179,6 +2407,7 @@
       tax: 'Tax Free-এর জন্য অনুগ্রহ করে পাসপোর্ট দেখান।',
       taxTile: 'পাসপোর্ট দেখান।',
       price: 'মোট {n} ওন।', cur: 'ওন', placeholder: 'টাকার পরিমাণ লিখুন', half: 'অর্ধেক',
+      forbidTile: 'করবেন না', forbidSpeak: 'করবেন না',
       panels: { time: 'সময়', meal: 'খাবারের আগে·পরে', qty: 'পরিমাণ', site: 'শরীরের স্থান', method: 'ব্যবহারের নিয়ম', store: 'সংরক্ষণ', tax: 'Tax Free · দাম' },
       times: {
         sang: { label: 'সকাল', phrase: 'সকাল', speak: 'সকাল' },
@@ -2203,7 +2432,8 @@
         mat: { label: 'চোখ', in: 'চোখে', speak: 'চোখ' },
         mui: { label: 'নাক', in: 'নাকে', speak: 'নাক' },
         mieng: { label: 'মুখ', in: 'মুখে', speak: 'মুখ' },
-        tai: { label: 'কান', in: 'কানে', speak: 'কান' }
+        tai: { label: 'কান', in: 'কানে', speak: 'কান' },
+        face: { label: 'চেহারা', in: 'মুখে', speak: 'চেহারা' }
       },
       methods: {
         uong: { label: 'খান', speak: 'খান' },
@@ -2224,14 +2454,20 @@
       if (qty === 0.5) return 'অর্ধেক ' + u.label;
       return String(qty) + ' ' + (u.many || u.label);
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var siteIn = this.join(listOf(sites, 'in'));
       var core;
-      if (verb === 'uong') core = (q || 'ঔষধ') + ' খান' + (siteTxt ? ' (' + siteTxt + ')' : '');
-      else if (verb === 'boi') core = siteIn + ' ' + q + ' লাগান';
-      else if (verb === 'nho') core = siteIn + ' ' + q + ' দিন';
-      else if (verb === 'chovao') core = siteIn + ' ' + q + ' দিন';
+      if (forbid) {
+        if (verb === 'uong') core = (q || 'ঔষধ') + ' খাবেন না';
+        else if (verb === 'boi') core = (siteIn ? siteIn + ' ' : '') + (q || 'ঔষধ') + ' লাগাবেন না';
+        else if (verb === 'nho') core = (siteIn ? siteIn + ' ' : '') + (q || 'ঔষধ') + ' দিবেন না';
+        else if (verb === 'chovao') core = (siteIn ? siteIn + ' ' : '') + (q || 'ঔষধ') + ' দিবেন না';
+        else core = (q || 'ঔষধ') + ' ব্যবহার করবেন না' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      } else if (verb === 'uong') core = (q || 'ঔষধ') + ' খান' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      else if (verb === 'boi') core = (siteIn ? siteIn + ' ' : '') + (q || 'ঔষধ') + ' লাগান';
+      else if (verb === 'nho') core = (siteIn ? siteIn + ' ' : '') + (q || 'ঔষধ') + ' দিন';
+      else if (verb === 'chovao') core = (siteIn ? siteIn + ' ' : '') + (q || 'ঔষধ') + ' দিন';
       else core = (q || 'ঔষধ') + ' ব্যবহার করুন' + (siteTxt ? ' (' + siteTxt + ')' : '');
       var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
       var when = (timeTxt && mealTxt) ? (timeTxt + ' ' + mealTxt) : (timeTxt || mealTxt);
@@ -2251,6 +2487,7 @@
       tax: 'Tax Free کے لیے براہ کرم پاسپورٹ دکھائیں۔',
       taxTile: 'پاسپورٹ دکھائیں۔',
       price: 'کل {n} وون۔', cur: 'وون', placeholder: 'رقم لکھیں', half: 'آدھی',
+      forbidTile: 'نہ کریں', forbidSpeak: 'نہ کریں',
       panels: { time: 'وقت', meal: 'کھانے سے پہلے·بعد', qty: 'مقدار', site: 'جگہ', method: 'استعمال کا طریقہ', store: 'اسٹوریج', tax: 'Tax Free · قیمت' },
       times: {
         sang: { label: 'صبح', phrase: 'صبح', speak: 'صبح' },
@@ -2275,7 +2512,8 @@
         mat: { label: 'آنکھ', in: 'آنکھ میں', speak: 'آنکھ' },
         mui: { label: 'ناک', in: 'ناک میں', speak: 'ناک' },
         mieng: { label: 'منہ', in: 'منہ میں', speak: 'منہ' },
-        tai: { label: 'کان', in: 'کان میں', speak: 'کان' }
+        tai: { label: 'کان', in: 'کان میں', speak: 'کان' },
+        face: { label: 'چہرہ', in: 'چہرے پر', speak: 'چہرہ' }
       },
       methods: {
         uong: { label: 'لیں', speak: 'لیں' },
@@ -2297,14 +2535,20 @@
       if (qty === 1) return '1 ' + u.label;
       return String(qty) + ' ' + (u.many || u.label);
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var siteIn = this.join(listOf(sites, 'in'));
       var core;
-      if (verb === 'uong') core = (q || 'دوا') + ' لیں' + (siteTxt ? ' (' + siteTxt + ')' : '');
-      else if (verb === 'boi') core = siteIn + ' ' + q + ' لگائیں';
-      else if (verb === 'nho') core = siteIn + ' ' + q + ' ڈالیں';
-      else if (verb === 'chovao') core = siteIn + ' ' + q + ' رکھیں';
+      if (forbid) {
+        if (verb === 'uong') core = (q || 'دوا') + ' نہ لیں';
+        else if (verb === 'boi') core = (siteIn ? siteIn + ' ' : '') + (q || 'دوا') + ' نہ لگائیں';
+        else if (verb === 'nho') core = (siteIn ? siteIn + ' ' : '') + (q || 'دوا') + ' نہ ڈالیں';
+        else if (verb === 'chovao') core = (siteIn ? siteIn + ' ' : '') + (q || 'دوا') + ' نہ رکھیں';
+        else core = (q || 'دوا') + ' استعمال نہ کریں' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      } else if (verb === 'uong') core = (q || 'دوا') + ' لیں' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      else if (verb === 'boi') core = (siteIn ? siteIn + ' ' : '') + (q || 'دوا') + ' لگائیں';
+      else if (verb === 'nho') core = (siteIn ? siteIn + ' ' : '') + (q || 'دوا') + ' ڈالیں';
+      else if (verb === 'chovao') core = (siteIn ? siteIn + ' ' : '') + (q || 'دوا') + ' رکھیں';
       else core = (q || 'دوا') + ' استعمال کریں' + (siteTxt ? ' (' + siteTxt + ')' : '');
       var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
       var when = (timeTxt && mealTxt) ? (timeTxt + '، ' + mealTxt) : (timeTxt || mealTxt);
@@ -2324,6 +2568,7 @@
       tax: 'Tax Free uchun pasportni ko‘rsating.',
       taxTile: 'Pasportni ko‘rsating.',
       price: 'Jami {n} von.', cur: 'von', placeholder: 'Summani kiriting', half: 'yarim',
+      forbidTile: 'Qilmang', forbidSpeak: 'Qilmang',
       panels: { time: 'Vaqt', meal: 'Ovqatdan oldin·keyin', qty: 'Miqdor', site: 'Joyi', method: 'Qo‘llash usuli', store: 'Saqlash', tax: 'Tax Free · Narx' },
       times: {
         sang: { label: 'Ertalab', phrase: 'ertalab', speak: 'Ertalab' },
@@ -2348,7 +2593,8 @@
         mat: { label: 'ko‘z', to: 'ko‘zga', speak: 'ko‘z' },
         mui: { label: 'burun', to: 'burunga', speak: 'burun' },
         mieng: { label: 'og‘iz', to: 'og‘izga', speak: 'og‘iz' },
-        tai: { label: 'quloq', to: 'quloqqa', speak: 'quloq' }
+        tai: { label: 'quloq', to: 'quloqqa', speak: 'quloq' },
+        face: { label: 'yuz', to: 'yuzga', speak: 'yuz' }
       },
       methods: {
         uong: { label: 'Iching', speak: 'Iching' },
@@ -2369,14 +2615,21 @@
       if (qty === 0.5) return 'yarim ' + u.label;
       return String(qty) + ' ' + u.label;
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var siteTo = this.join(listOf(sites, 'to'));
       var core;
-      if (verb === 'uong') core = (q || 'dori') + ' iching' + (siteTxt ? ' (' + siteTxt + ')' : '');
-      else if (verb === 'boi') core = siteTo + ' ' + q + ' surting';
-      else if (verb === 'nho') core = siteTo + ' ' + q + ' tomizing';
-      else if (verb === 'chovao') core = siteTo + ' ' + q + ' soling';
+      if (forbid) {
+        var fqUz = q || 'dori';
+        if (verb === 'uong') core = fqUz + ' ichmang';
+        else if (verb === 'boi') core = (siteTo ? siteTo + ' ' : '') + fqUz + ' surtmang';
+        else if (verb === 'nho') core = (siteTo ? siteTo + ' ' : '') + fqUz + ' tomizmang';
+        else if (verb === 'chovao') core = (siteTo ? siteTo + ' ' : '') + fqUz + ' solmang';
+        else core = fqUz + ' ishlatmang' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      } else if (verb === 'uong') core = (q || 'dori') + ' iching' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      else if (verb === 'boi') core = (siteTo ? siteTo + ' ' : '') + (q || 'dori') + ' surting';
+      else if (verb === 'nho') core = (siteTo ? siteTo + ' ' : '') + (q || 'dori') + ' tomizing';
+      else if (verb === 'chovao') core = (siteTo ? siteTo + ' ' : '') + (q || 'dori') + ' soling';
       else core = (q || 'dori') + ' ishlating' + (siteTxt ? ' (' + siteTxt + ')' : '');
       var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
       var when = (timeTxt && mealTxt) ? (timeTxt + ', ' + mealTxt) : (timeTxt || mealTxt);
@@ -2396,6 +2649,7 @@
       tax: 'Tax Free için lütfen pasaportunuzu gösterin.',
       taxTile: 'Pasaportunuzu gösterin.',
       price: 'Toplam {n} won.', cur: 'won', placeholder: 'Tutar girin', half: 'yarım',
+      forbidTile: 'Yapmayın', forbidSpeak: 'Yapmayın',
       panels: { time: 'Zaman', meal: 'Yemekten önce·sonra', qty: 'Miktar', site: 'Bölge', method: 'Kullanım', store: 'Saklama', tax: 'Tax Free · Fiyat' },
       times: {
         sang: { label: 'Sabah', phrase: 'sabah', speak: 'Sabah' },
@@ -2420,7 +2674,8 @@
         mat: { label: 'göz', to: 'göze', speak: 'göz' },
         mui: { label: 'burun', to: 'burna', speak: 'burun' },
         mieng: { label: 'ağız', to: 'ağza', speak: 'ağız' },
-        tai: { label: 'kulak', to: 'kulağa', speak: 'kulak' }
+        tai: { label: 'kulak', to: 'kulağa', speak: 'kulak' },
+        face: { label: 'yüz', to: 'yüze', speak: 'yüz' }
       },
       methods: {
         uong: { label: 'İçin', speak: 'İçin' },
@@ -2441,14 +2696,21 @@
       if (qty === 0.5) return 'yarım ' + u.label;
       return String(qty) + ' ' + u.label;
     };
-    P.sentence = function (verb, q, sites, times, meal) {
+    P.sentence = function (verb, q, sites, times, meal, speech, forbid) {
       var siteTxt = this.join(listOf(sites, 'label'));
       var siteTo = this.join(listOf(sites, 'to'));
       var core;
-      if (verb === 'uong') core = (q || 'ilaç') + ' için' + (siteTxt ? ' (' + siteTxt + ')' : '');
-      else if (verb === 'boi') core = siteTo + ' ' + q + ' sürün';
-      else if (verb === 'nho') core = siteTo + ' ' + q + ' damlatın';
-      else if (verb === 'chovao') core = siteTo + ' ' + q + ' koyun';
+      if (forbid) {
+        var fqTr = q || 'ilaç';
+        if (verb === 'uong') core = fqTr + ' içmeyin';
+        else if (verb === 'boi') core = (siteTo ? siteTo + ' ' : '') + fqTr + ' sürmeyin';
+        else if (verb === 'nho') core = (siteTo ? siteTo + ' ' : '') + fqTr + ' damlatmayın';
+        else if (verb === 'chovao') core = (siteTo ? siteTo + ' ' : '') + fqTr + ' koymayın';
+        else core = fqTr + ' kullanmayın' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      } else if (verb === 'uong') core = (q || 'ilaç') + ' için' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      else if (verb === 'boi') core = (siteTo ? siteTo + ' ' : '') + (q || 'ilaç') + ' sürün';
+      else if (verb === 'nho') core = (siteTo ? siteTo + ' ' : '') + (q || 'ilaç') + ' damlatın';
+      else if (verb === 'chovao') core = (siteTo ? siteTo + ' ' : '') + (q || 'ilaç') + ' koyun';
       else core = (q || 'ilaç') + ' kullanın' + (siteTxt ? ' (' + siteTxt + ')' : '');
       var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
       return capFirst((timeTxt && mealTxt) ? (timeTxt + ' ' + mealTxt + ' ' + core) : ((timeTxt || mealTxt) ? ((timeTxt || mealTxt) + ' ' + core) : core));
@@ -2466,6 +2728,7 @@
       greet: IDLE_BOARD.vi, subKo: IDLE_BOARD.ko,
       tax: TAX_VI, taxTile: 'Vui lòng cho xem hộ chiếu.',
       price: 'Tổng cộng {n} won.', cur: 'won', placeholder: 'Nhập số tiền', half: 'nửa',
+      forbidTile: 'Không được', forbidSpeak: 'Không được',
       panels: { time: 'Thời gian', meal: 'Trước / sau ăn', qty: 'Số lượng', site: 'Vị trí', method: 'Cách dùng', store: 'Bảo quản', tax: 'Tax Free · Giá tiền' },
       times: {
         sang: { label: TIMES.sang.vi, phrase: TIMES.sang.phrase, speak: TIMES.sang.speak },
@@ -2490,7 +2753,8 @@
         mat: { label: SITES.mat.vi, speak: SITES.mat.speak },
         mui: { label: SITES.mui.vi, speak: SITES.mui.speak },
         mieng: { label: SITES.mieng.vi, speak: SITES.mieng.speak },
-        tai: { label: SITES.tai.vi, speak: SITES.tai.speak }
+        tai: { label: SITES.tai.vi, speak: SITES.tai.speak },
+        face: { label: SITES.face.vi, speak: SITES.face.speak }
       },
       methods: {
         uong: { label: 'Uống', speak: METHODS.uong.speak },
@@ -2548,7 +2812,7 @@
     var hasT = st.meal.indexOf('truoc') >= 0;
     var hasS = st.meal.indexOf('sau') >= 0;
     var meal = (hasT && hasS) ? 'both' : (hasT ? 'truoc' : (hasS ? 'sau' : ''));
-    return pack.sentence(verb, q, sites, times, meal, speech);
+    return pack.sentence(verb, q, sites, times, meal, speech, !!st.forbid);
   }
 
   function composeCur(st, speech) {
@@ -2707,7 +2971,7 @@
 
   /* 본문(복약 지시)을 만들 요소가 하나라도 있는가 */
   function hasMainSelection(st) {
-    return !!(st.unit || st.method || st.sites.length || st.times.length ||
+    return !!(st.forbid || st.unit || st.method || st.sites.length || st.times.length ||
       st.meal.indexOf('truoc') >= 0 || st.meal.indexOf('sau') >= 0);
   }
 
@@ -2723,7 +2987,14 @@
       qtyUnit = qw + ' ' + uw;
     }
     var core;
-    if (verb === 'uong') {
+    if (st.forbid) {
+      /* v3.3.1: 마세요(금지) — 자연스러운 베트남어 부정 명령형 (Không được …) */
+      if (verb === 'uong') core = 'không được uống' + (qtyUnit ? ' ' + qtyUnit : '');
+      else if (verb === 'boi') core = 'không được bôi' + (qtyUnit ? ' ' + qtyUnit : '') + (siteVi ? ' vào ' + siteVi : '');
+      else if (verb === 'nho') core = (qtyUnit || siteVi) ? ('không được nhỏ' + (qtyUnit ? ' ' + qtyUnit : '') + (siteVi ? ' vào ' + siteVi : '')) : 'không được cho vào';
+      else if (verb === 'chovao') core = 'không được cho' + (qtyUnit ? ' ' + qtyUnit : '') + (siteVi ? ' vào ' + siteVi : '');
+      else core = 'không được dùng' + (qtyUnit ? ' ' + qtyUnit : '') + (siteVi ? ' cho ' + siteVi : '');
+    } else if (verb === 'uong') {
       core = 'uống' + (qtyUnit ? ' ' + qtyUnit : ' thuốc') + (siteVi ? ' cho ' + siteVi : '');
     } else if (verb === 'boi') {
       core = 'bôi' + (qtyUnit ? ' ' + qtyUnit : ' thuốc') + (siteVi ? ' vào ' + siteVi : '');
@@ -2796,15 +3067,17 @@
     var when = whenParts.length ? whenParts.join(' ') + '에' : '';
 
     var sKeys = ordered(st.sites, SITE_ORDER);
-    var sKo = sKeys.length ? sKeys.map(function (k) { return SITES[k].ko; }).join('·') + '에' : '';
+    var sKo = (sKeys.length && !(st.forbid && verb === 'uong')) ? sKeys.map(function (k) { return SITES[k].ko; }).join('·') + '에' : '';
     var qtyKo = st.unit ? koQty(st.qty, st.unit) : '';
-    var verbKo = { uong: '드세요', boi: '바르세요', nho: '넣으세요', chovao: '넣으세요', dung: '사용하세요' }[verb];
+    var verbKo = st.forbid
+      ? { uong: '먹지 마세요', boi: '바르지 마세요', nho: '넣지 마세요', chovao: '넣지 마세요', dung: '사용하지 마세요' }[verb]
+      : { uong: '드세요', boi: '바르세요', nho: '넣으세요', chovao: '넣으세요', dung: '사용하세요' }[verb];
 
     var parts = [];
     if (when) parts.push(when);
     if (sKo) parts.push(sKo);
     if (qtyKo) parts.push(qtyKo);
-    else if (verb === 'uong') parts.push('약을');
+    else if (verb === 'uong' && !st.forbid) parts.push('약을');
     parts.push(verbKo);
     return parts.join(' ') + '.';
   }
@@ -2832,7 +3105,7 @@
   function emptyState() {
     return {
       times: [], meal: [], qty: 1, unit: null, sites: [], method: null,
-      storage: null, taxFree: false, price: null
+      forbid: false, storage: null, taxFree: false, price: null
     };
   }
 
@@ -2857,6 +3130,7 @@
       unit: (s.unit && UNITS[s.unit]) ? s.unit : null,
       sites: Array.isArray(s.sites) ? uniqValid(s.sites, SITES) : [],
       method: (s.method && (s.method === 'boi' || s.method === 'uong' || s.method === 'nho')) ? s.method : null,
+      forbid: !!s.forbid,
       storage: (s.storage && STORAGES[s.storage]) ? s.storage : null,
       taxFree: !!s.taxFree,
       price: pr
@@ -2873,6 +3147,7 @@
       unit: s.unit,
       sites: ordered(s.sites, SITE_ORDER),
       method: s.method,
+      forbid: !!s.forbid,
       storage: s.storage
     };
   }
@@ -2886,6 +3161,7 @@
     target.unit = p.unit;
     target.sites = p.sites;
     target.method = p.method;
+    target.forbid = !!p.forbid;
     if (part && Object.prototype.hasOwnProperty.call(part, 'storage')) target.storage = p.storage;
   }
 
@@ -2935,6 +3211,7 @@
         parts.push({ uong: '먹기', boi: '바르기', nho: '넣기', dung: '사용' }[v]);
       }
       if (s.meal.indexOf('nuoc') >= 0) parts.push('물 많이');
+      if (s.forbid) parts.push('마세요');
       if (s.storage) parts.push(STORAGES[s.storage].longKo);
       return parts.join(' ');
     }
@@ -3007,6 +3284,12 @@
   var ledStage = $('ledStage');
   var ledVi = $('ledVi');
   var ledKo = $('ledKo');
+  /* v3.3: 전광판 크게 보기(가로 풀화면) */
+  var ledFull = $('ledFull');
+  var ledFullStage = $('ledFullStage');
+  var ledFullVi = $('ledFullVi');
+  var ledFullKo = $('ledFullKo');
+  var ledFullReplay = $('ledFullReplay');
   var btnClear = $('btnClear');
   var clearLabel = $('clearLabel');
   var voiceBadge = $('voiceBadge');
@@ -3025,6 +3308,8 @@
   var qtyQuick = $('qtyQuick');
   var qtyHint = $('qtyHint');
   var nhoVi = $('nhoVi');
+  var btnForbid = $('btnForbid');
+  var forbidVi = $('forbidVi');
   var btnTaxFree = $('btnTaxFree');
   var btnPrice = $('btnPrice');
   var priceTileKo = $('priceTileKo');
@@ -3246,6 +3531,7 @@
   }
 
   function notifyNoVoice() {
+    if (fullLedOpen) return; /* 풀화면 안에서는 🔊 다시 듣기 힌트 자체를 숨긴다 */
     var now = Date.now();
     if (now - lastNoVoiceNotice < 2500) return;
     lastNoVoiceNotice = now;
@@ -3332,7 +3618,9 @@
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && overlayStack.length) {
       ev.preventDefault();
-      closeOverlay(overlayStack[overlayStack.length - 1]);
+      var topWrap = overlayStack[overlayStack.length - 1];
+      if (topWrap === ledFull) closeFullLed();
+      else closeOverlay(topWrap);
       return;
     }
     if (ev.key === 'Tab' && overlayStack.length) {
@@ -3429,6 +3717,7 @@
     });
     if (state.method) items.push({ kind: 'method', key: state.method, label: METHODS[state.method].ko });
     if (state.storage) items.push({ kind: 'storage', key: state.storage, label: STORAGES[state.storage].short });
+    if (state.forbid) items.push({ kind: 'forbid', key: 'forbid', label: '마세요' });
     if (state.taxFree) items.push({ kind: 'taxfree', key: 'tax', label: 'Tax Free' });
     if (state.price != null) items.push({ kind: 'price', key: 'price', label: formatWonComma(state.price) + '원' });
     return items;
@@ -3441,6 +3730,7 @@
     else if (it.kind === 'site') removeFrom(state.sites, it.key);
     else if (it.kind === 'method') state.method = null;
     else if (it.kind === 'storage') state.storage = null;
+    else if (it.kind === 'forbid') state.forbid = false;
     else if (it.kind === 'taxfree') state.taxFree = false;
     else if (it.kind === 'price') state.price = null;
     playTap('tap');
@@ -3483,6 +3773,10 @@
       storeBtns[i].setAttribute('aria-pressed', state.storage === sk ? 'true' : 'false');
     }
     btnTaxFree.setAttribute('aria-pressed', state.taxFree ? 'true' : 'false');
+    if (btnForbid) {
+      btnForbid.setAttribute('aria-pressed', state.forbid ? 'true' : 'false');
+      btnForbid.setAttribute('aria-label', state.forbid ? '마세요(금지) 켜짐 — 눌러서 끄기' : '마세요(금지) 켜기 — 고른 방법을 하지 말라는 뜻으로 바꾸기');
+    }
     btnPrice.setAttribute('aria-pressed', state.price != null ? 'true' : 'false');
     if (state.price != null) {
       priceTileKo.textContent = formatWonComma(state.price) + '원';
@@ -3595,6 +3889,19 @@
     }
     sayWordThenSentence(word);
   });
+
+  /* v3.3.1: 마세요(금지) 토글 — 켜면 경고음과 함께 금지 문장으로 바뀜 */
+  if (btnForbid) {
+    btnForbid.addEventListener('click', function () {
+      state.forbid = !state.forbid;
+      var on = state.forbid;
+      playTap(on ? 'clear' : 'tap');
+      popTile(btnForbid);
+      afterStateChange();
+      if (on) sayWordThenSentence(tokenSpeakWord('forbid', 'forbid'));
+      else stopSpeech();
+    });
+  }
 
   qtyMinus.addEventListener('click', function () {
     var next;
@@ -3785,15 +4092,71 @@
   });
 
   /* =====================================================================
-     14. 전광판 조작 — 전광판을 누르면 다시 읽고, 지우기만 버튼으로 둔다
+     14. 전광판 조작 — 전광판을 누르면 음성으로 읽으며 크게 보기(가로 풀화면)가 열리고,
+         지우기만 버튼으로 둔다
      ===================================================================== */
-  function replayBoard() {
-    if (!canSpeak()) {
-      playTap('ok');
-      notifyNoVoice();
-      return;
+  var fullLedOpen = false;
+
+  /* 크게 보기 전광판 글자 크기 자동 맞춤 — 패널(가로 100dvh × 세로 100dvw) 안에 꽉 차게 */
+  function fitFullLed() {
+    if (!ledFullStage || !ledFullVi) return;
+    var availH = ledFullStage.clientHeight;
+    var availW = ledFullStage.clientWidth;
+    if (!availH || !availW) return;
+    var max = Math.min(190, Math.max(44, Math.round(availH * 0.96)));
+    var min = 20;
+    var size = max;
+    ledFullVi.style.fontSize = size + 'px';
+    var guard = 0;
+    while (size > min && (ledFullVi.scrollHeight > availH || ledFullVi.scrollWidth > availW + 2) && guard < 260) {
+      size -= 1;
+      ledFullVi.style.fontSize = size + 'px';
+      guard++;
     }
+  }
+
+  function setFullLedBoard(b) {
+    if (!ledFullVi || !ledFullKo) return;
+    b = b || board || idleBoard();
+    ledFullVi.textContent = b.vi || '';
+    ledFullKo.textContent = b.ko || '';
+    ledFullVi.setAttribute('lang', curPack.htmlLang);
+    ledFullVi.setAttribute('dir', curPack.dir);
+    ledFullKo.setAttribute('lang', 'ko');
+    ledFullKo.setAttribute('dir', 'ltr');
+  }
+
+  function openFullLed() {
+    if (!ledFull) return;
+    setFullLedBoard(board);
+    if (toast) { toast.classList.remove('show'); clearTimeout(toastTimer); }
+    if (!fullLedOpen) {
+      if (ledFullReplay) ledFullReplay.hidden = !canSpeak();
+      openOverlay(ledFull, null);
+      fullLedOpen = true;
+    }
+    fitFullLed();
+    setTimeout(fitFullLed, 30);
+  }
+
+  function closeFullLed() {
+    if (!fullLedOpen) return;
+    fullLedOpen = false;
+    stopSpeech();
+    closeOverlay(ledFull);
+  }
+
+  function replayFullLed(ev) {
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
     playTap('tap');
+    if (!canSpeak()) { notifyNoVoice(); return; }
+    sayFull(board.speak);
+  }
+
+  function replayBoard() {
+    playTap('tap');
+    openFullLed(); /* 탭 → 음성으로 읽으며 가로 풀화면 크게 보기 */
+    if (!canSpeak()) { notifyNoVoice(); return; }
     sayFull(board.speak);
   }
 
@@ -3804,6 +4167,12 @@
       replayBoard();
     }
   });
+
+  if (ledFull) {
+    /* 풀화면 안 아무 데나 한 번 탭하면 닫힘 (🔊 다시 듣기 버튼은 그 자리에서 다시 재생만) */
+    ledFull.addEventListener('click', function () { closeFullLed(); });
+    if (ledFullReplay) ledFullReplay.addEventListener('click', replayFullLed);
+  }
 
   /* 지우기 — 한 번 누르면 무장, 3.2초 안에 한 번 더 누르면 모두 지움 (오터치 보호) */
   var clearArmed = false;
@@ -3929,6 +4298,8 @@
       if (key && pv) VI_TEXT.panels[key] = pv.textContent;
     }
     VI_TEXT.priceEmpty = priceTileVi.textContent;
+    var fb = document.querySelector('[data-standalone="forbid"] .forbid-vi');
+    VI_TEXT.forbid = fb ? fb.textContent : 'Không được';
   }
 
   function tileLabel(group, key) {
@@ -3960,6 +4331,7 @@
     }
     var tx = btnTaxFree.querySelector('.tile-vi');
     if (tx) tx.textContent = curLangId === 'vi' ? VI_TEXT.taxTile : curPack.taxTile;
+    if (forbidVi) forbidVi.textContent = curLangId === 'vi' ? VI_TEXT.forbid : curPack.forbidTile;
     var panels = document.querySelectorAll('.panel');
     for (var p = 0; p < panels.length; p++) {
       var key = PANEL_KEY_BY_ID[panels[p].getAttribute('aria-labelledby')];
@@ -3976,6 +4348,7 @@
       if (group === 'unit') return UNITS[key].speak;
       if (group === 'site') return SITES[key].speak;
       if (group === 'method') return METHODS[key].speak;
+      if (group === 'forbid') return 'Không được';
       return '';
     }
     if (group === 'times') return curPack.times[key].speak;
@@ -3983,6 +4356,7 @@
     if (group === 'unit') return curPack.units[key].speak;
     if (group === 'site') return curPack.sites[key].speak;
     if (group === 'method') return curPack.methods[key].speak;
+    if (group === 'forbid') return curPack.forbidSpeak || curPack.forbidTile || '';
     return '';
   }
 
@@ -4230,9 +4604,12 @@
     try { synth.addEventListener('voiceschanged', detectVoice); } catch (e) { /* 무시 */ }
   }
 
-  window.addEventListener('resize', function () { fitLed(); });
+  window.addEventListener('resize', function () {
+    fitLed();
+    if (fullLedOpen) fitFullLed();
+  });
   window.addEventListener('orientationchange', function () {
-    setTimeout(fitLed, 160);
+    setTimeout(function () { fitLed(); if (fullLedOpen) fitFullLed(); }, 160);
   });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stopSpeech();
@@ -4269,6 +4646,7 @@
     THEME_ORDER: THEME_ORDER.slice(),
     THEME_KEY: THEME_KEY,
     idleBoard: idleBoard,
+    fullLedOpen: function () { return fullLedOpen; },
     otherKo: function () { return otherKoText(); },
     packInfo: function (code) {
       var pk = PACKS[code];
@@ -4280,6 +4658,7 @@
         tax: pk.tax, taxTile: pk.taxTile, price: pk.price, cur: pk.cur,
         placeholder: pk.placeholder, half: pk.half,
         panels: {}, times: {}, meal: {}, units: {}, sites: {}, methods: {}, stor: {},
+        forbidTile: pk.forbidTile, forbidSpeak: pk.forbidSpeak,
         mealBoth: pk.mealBoth, waterLine: pk.waterLine, storSentence: pk.storSentence, wsBoth: pk.wsBoth,
         speech: pk.speech.slice(), search: packHaystack(pk)
       };
