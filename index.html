@@ -788,6 +788,15 @@
   .bub-pharm .bub-sub { color: var(--bub-p-sub); }
   .bub-guest .bub-main { color: var(--bub-g-ink); }
   .bub-guest .bub-sub { color: var(--bub-g-sub); }
+  /* v3.6: Whisper가 자동 감지한 손님 언어 태그 (예: 🌐 베트남어 · vi) */
+  .bub-tag {
+    display: block; width: 100%;
+    font-size: 10px; font-weight: 700; line-height: 1.3; letter-spacing: 0;
+    text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    opacity: 0.86;
+  }
+  .bub-guest .bub-tag { color: var(--bub-g-sub); }
+  .bub-pharm .bub-tag { color: var(--bub-p-sub); }
   .bub.is-listening .bub-sub { animation: bubPulse 0.95s ease-in-out infinite alternate; }
   @keyframes bubPulse { from { opacity: 0.55; } to { opacity: 1; } }
   /* 현재 작성 중인 약사 안내 아래의 전송 버튼 (이 말풍선을 대화창에 확정) */
@@ -931,6 +940,12 @@
   }
   .mic-btn { width: 100%; min-height: 68px; padding: 0 18px; border-radius: 18px; font-size: 22px; font-weight: 400; letter-spacing: 0.01em; }
   .mic-btn .mic-ico { font-size: 26px; line-height: 1; font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Sans CJK KR', sans-serif; }
+  /* v3.6: 고지 문구 — 녹음해서 번역합니다 (저장 안 함 · 참고용) */
+  .mic-privacy {
+    margin: 6px 2px 0; text-align: center;
+    font-size: 11px; font-weight: 600; line-height: 1.25; letter-spacing: -0.005em;
+    color: var(--ink-2); opacity: 0.9; word-break: keep-all;
+  }
   .mic-btn:active, .led-full-mic:active {
     transform: translateY(2px);
     border-bottom-width: 2px;
@@ -966,6 +981,14 @@
     font-size: clamp(21px, 6vmin, 28px); line-height: 1;
   }
   .led-full-mic .mic-ico { font-size: 1em; line-height: 1; font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Sans CJK KR', sans-serif; }
+  /* v3.6: 풀화면 상단의 작은 고지 문구 — 본문(스테이지) 위 여백 안에만 머문다 */
+  .led-full-privacy {
+    position: absolute; top: clamp(2px, 1.2vmin, 8px); left: 50%; transform: translateX(-50%);
+    max-width: 92%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: Pretendard, "Noto Sans KR", sans-serif;
+    font-size: clamp(9px, 2.2vmin, 11px); font-weight: 600; line-height: 1.2; letter-spacing: -0.005em;
+    color: var(--led-ko); opacity: 0.8; pointer-events: none; z-index: 1;
+  }
 
   /* v3.4: 마이크 미지원 · 번역 연결 실패 안내 + 구글 번역 열기 원탭 폴백 */
   .mic-notice {
@@ -1580,6 +1603,7 @@
     .bub-guest { border-bottom-left-radius: 5px; }
     .bub-main { font-size: 22px; }
     .bub-sub { font-size: 13.5px; }
+    .bub-tag { font-size: 11px; }
     .bub-send { font-size: 13px; min-height: 34px; margin-top: 5px; }
     /* v3.4: 넓은 화면 왼쪽 전광판 아래 큰 🎤 손님 말 듣기 버튼 */
     .mic-wrap { display: block; padding: 12px 0 0; }
@@ -1604,10 +1628,12 @@
     .bub { max-width: 84%; padding: 6px 11px 5px; gap: 2px; border-radius: 14px; }
     .bub-main { font-size: 16px; }
     .bub-sub { font-size: 11.5px; }
+    .bub-tag { font-size: 9.5px; }
     .bub-send { font-size: 12px; min-height: 28px; margin-top: 3px; padding: 0 11px; }
     .mic-wrap { padding: 8px 0 0; }
     .mic-btn { min-height: 54px; font-size: 18px; border-radius: 16px; }
     .mic-btn .mic-ico { font-size: 21px; }
+    .mic-privacy { margin-top: 3px; font-size: 10px; }
   }
 </style>
 </head>
@@ -1648,6 +1674,8 @@
       <span class="mic-ico" aria-hidden="true">🎤</span>
       <span class="mic-label" id="micLabel">손님 말 듣기</span>
     </button>
+    <!-- v3.6: 저장 안 함 · 참고용 고지 -->
+    <div class="mic-privacy" id="micPrivacy" title="번역은 참고용입니다 — 복용량·알레르기는 약사와 꼭 다시 확인하세요">녹음해서 번역합니다 (저장 안 함 · 참고용)</div>
   </div>
   </div>
 
@@ -1892,6 +1920,8 @@
       <span class="mic-dot" aria-hidden="true"></span>
       <span class="mic-ico" aria-hidden="true">🎤</span>
     </button>
+    <!-- v3.6: 풀화면 고지 문구 -->
+    <div class="led-full-privacy" id="ledFullPrivacy" aria-hidden="true">녹음해서 번역합니다 (저장 안 함 · 참고용)</div>
   </div>
 </div>
 
@@ -4125,7 +4155,8 @@
       who: m.who, mic: m.who === 'guest',
       vi: m.main, ko: m.sub,
       viLang: m.mainLang, viDir: m.mainDir, koLang: m.subLang, koDir: m.subDir,
-      speak: m.speak || '', altSpeak: m.altSpeak || '', packId: m.packId
+      speak: m.speak || '', altSpeak: m.altSpeak || '', packId: m.packId,
+      langTag: m.langTag || '', langCode: m.langCode || '', origLocale: m.origLocale || ''
     };
   }
 
@@ -4139,12 +4170,23 @@
     };
   }
 
-  function makeGuestMsg(orig, translated, pack) {
+  /* v3.6: 손님 말풍선 — 큰 글씨=한국어 번역 / 작은 글씨=손님 원문 + Whisper가 자동 감지한 언어 태그.
+     translated가 null이면(미지원 언어·번역 실패) 큰 글씨=손님 원문 + 안내 문구로 폴백한다. */
+  function makeGuestMsg(orig, translated, pack, langCode) {
+    var hasTr = typeof translated === 'string' && translated.length > 0;
+    var info = langInfo(langCode || (pack && pack.htmlLang) || '');
+    var origHtml = info ? info.htmlLang : (pack ? pack.htmlLang : 'und');
+    var origDir = info ? info.dir : (pack ? pack.dir : 'ltr');
     return {
       id: ++chatSeq, who: 'guest', kind: 'mic',
-      main: translated, sub: orig,
-      mainLang: 'ko', mainDir: 'ltr', subLang: pack.htmlLang, subDir: pack.dir,
-      speak: translated, altSpeak: orig, packId: pack.id
+      main: hasTr ? translated : orig,
+      sub: hasTr ? orig : ((info ? info.ko : '이 언어') + '는 한국어 자동 번역을 지원하지 않아요 — 구글 번역으로 확인해 주세요'),
+      mainLang: hasTr ? 'ko' : origHtml, mainDir: hasTr ? 'ltr' : origDir,
+      subLang: hasTr ? origHtml : 'ko', subDir: hasTr ? origDir : 'ltr',
+      speak: hasTr ? translated : '', altSpeak: orig,
+      origLocale: origHtml,
+      packId: pack ? pack.id : curPack.id,
+      langTag: langTagText(info), langCode: info ? info.code : ''
     };
   }
 
@@ -4153,15 +4195,27 @@
     var st = micState;
     if (!st || !micPhase) return null;
     if (micPhase === 'listening') {
+      if (micMode === 'recorder') {
+        return { type: 'mic', who: 'guest', live: 'listening', mic: true, vi: '🎤 듣는 중…', ko: '다시 누르면 바로 번역 · 최대 12초',
+                 viLang: 'ko', viDir: 'ltr', koLang: 'ko', koDir: 'ltr', packId: st.pack.id, speak: '', altSpeak: '' };
+      }
       if (!st.interim) return null;
       return { type: 'mic', who: 'guest', live: 'listening', mic: true, vi: st.interim, ko: '🎤 듣는 중…',
                viLang: st.pack.htmlLang, viDir: st.pack.dir, koLang: 'ko', koDir: 'ltr', packId: st.pack.id, speak: '', altSpeak: st.interim };
     }
     if (micPhase === 'translating') {
+      if (micMode === 'recorder') {
+        return { type: 'mic', who: 'guest', live: 'translating', mic: true, vi: '한국어로 바꾸는 중…', ko: '음성을 알아듣고 번역하고 있어요',
+                 viLang: 'ko', viDir: 'ltr', koLang: 'ko', koDir: 'ltr', packId: st.pack.id, speak: '', altSpeak: '' };
+      }
       return { type: 'mic', who: 'guest', live: 'translating', mic: true, vi: st.original, ko: '한국어로 바꾸는 중…',
                viLang: st.pack.htmlLang, viDir: st.pack.dir, koLang: 'ko', koDir: 'ltr', packId: st.pack.id, speak: '', altSpeak: st.original };
     }
     if (micPhase === 'error') {
+      if (micMode === 'recorder') {
+        return { type: 'mic', who: 'guest', live: 'error', mic: true, vi: '번역 연결 실패', ko: '아래 구글 번역으로 열어 주세요',
+                 viLang: 'ko', viDir: 'ltr', koLang: 'ko', koDir: 'ltr', packId: st.pack.id, speak: '', altSpeak: '' };
+      }
       return { type: 'mic', who: 'guest', live: 'error', mic: true, vi: st.original, ko: '번역 연결 실패 — 구글 번역으로 보여 주세요',
                viLang: st.pack.htmlLang, viDir: st.pack.dir, koLang: 'ko', koDir: 'ltr', packId: st.pack.id, speak: '', altSpeak: st.original };
     }
@@ -4205,7 +4259,15 @@
     sub.setAttribute('dir', b.koDir || 'ltr');
     btn.appendChild(main);
     btn.appendChild(sub);
-    btn.setAttribute('aria-label', (guest ? '손님 말' : '약사 안내') + ' — 크게 보기: ' + (b.vi || '') + ' / ' + (b.ko || ''));
+    /* v3.6: Whisper 자동 감지 언어 태그 (손님 말풍선) */
+    if (b.langTag) {
+      var tag = el('span', 'bub-tag');
+      tag.textContent = b.langTag;
+      tag.setAttribute('lang', 'ko');
+      tag.setAttribute('dir', 'ltr');
+      btn.appendChild(tag);
+    }
+    btn.setAttribute('aria-label', (guest ? '손님 말' : '약사 안내') + ' — 크게 보기: ' + (b.vi || '') + ' / ' + (b.ko || '') + (b.langTag ? ' (' + b.langTag + ')' : ''));
     var item = el('div', 'bub-item ' + (guest ? 'left' : 'right'));
     item.appendChild(btn);
     return item;
@@ -4345,7 +4407,12 @@
         }
       }
       if (b.altSpeak) {
+        /* v3.6: 감지된 언어(origLocale)의 음성으로 손님 원문 읽기 */
         var pk = PACKS[b.packId] || curPack;
+        if (b.origLocale) {
+          var ol = String(b.origLocale).toLowerCase();
+          pk = { id: 'auto', locale: ol, speech: [ol, ol.split('-')[0]] };
+        }
         var pv = findVoiceFor(pk);
         if (pv) return { text: b.altSpeak, lang: pk.locale, voice: pv };
       }
@@ -4934,13 +5001,18 @@
   });
 
   /* =====================================================================
-     14-C. v3.4: 🎤 손님 말 듣기 — SpeechRecognition → Cloudflare Worker 번역 → 전광판
+     14-C. v3.6: 🎤 손님 말 듣기 — MicRecorder(MediaRecorder) → Cloudflare Whisper 99개 언어 자동 인식 → 한국어 번역
      ---------------------------------------------------------------------
-     · 폰 세로 앞화면(1열): 큰 버튼 숨김. 전광판 크게 보기(#ledFull) 귀퉁이의 작은 🎤 버튼으로 사용.
-     · 넓은 화면(2열 ≥900px 또는 landscape ≥640px): 왼쪽 전광판 아래 큰 키캡 버튼(#btnMic).
-     · 흐름: 누름 → 현재 나라 언어로 녹음(빨간 맥박) → 다시 누르면 즉시 중지 → 번역 API →
-             성공: 전광판 큰 글씨 = 한국어 번역 / 바로 아래 작은 글씨 = 손님 원문
-             실패: 손님 원문 + "구글 번역 열기 ↗" 원탭 폴백
+     · v3.4의 SpeechRecognition은 iOS 홈화면 PWA에서 막혀 있어 v3.6부터는 MediaRecorder가 기본!
+       (MediaRecorder/getUserMedia가 없는 브라우저에서만 SpeechRecognition으로 폴백)
+     · iOS 함정 3가지:
+         1) rec.start() 인자를 없이 호출 (start(1000) 금지 — iOS mp4가 깨진다)
+         2) isTypeSupported로 audio/mp4 → audio/webm;codecs=opus 선택, rec.mimeType 그대로 전송
+         3) 매번 새 getUserMedia 스트림 + 종료 즉시 track.stop() 해제
+     · 흐름: 누름 → 녹음(빨간 맥박, 최대 12초 자동 종료 / 다시 누르면 즉시 종료)
+             → POST /transcribe-and-translate (원문 · 감지 언어 · 한국어 번역)
+             → 성공: 왼쪽 손님 말풍선 확정 (큰 글씨=한국어 번역 · 작은 글씨=손님 원문 + 감지 언어 태그)
+             → translatedText 없음/네트워크 실패/무음: 친절한 안내 + "구글 번역 열기 ↗" 폴백
      · 환자 음성·텍스트는 어디에도 저장하지 않는다 (메모리 상태만; 새로고침하면 사라짐).
      ===================================================================== */
   var MIC_REC_LANG = { vi: 'vi-VN', en: 'en-US', zh: 'zh-CN', tw: 'zh-TW', km: 'km-KH', tl: 'fil-PH', th: 'th-TH', hi: 'hi-IN', id: 'id-ID', ru: 'ru-RU', bn: 'bn-BD', ur: 'ur-PK', uz: 'uz-UZ', tr: 'tr-TR' };
@@ -4948,18 +5020,68 @@
   var MIC_LABEL_LISTEN = '듣는 중… (누르면 멈춤)';
   var MIC_LABEL_BUSY = '한국어로 바꾸는 중…';
   var MIC_LABEL_RESULT = '복약 안내로 돌아가기';
-  var micBtn = $('btnMic'), micLabel = $('micLabel'), ledFullMic = $('ledFullMic');
+  var MIC_RECORD_MAX_MS = 12000;     /* 12초 자동 종료 */
+  var MIC_FETCH_TIMEOUT_MS = 30000;  /* 전송 후 30초 abort */
+  var MIC_TRANSCRIBE_URL = TRANSLATE_API_URL.replace(/\/+$/, '') + '/transcribe-and-translate';
+  /* v3.6: Whisper-large-v3-turbo가 자동 인식하는 100개 언어 — 한국어 이름 */
+  var WHISPER_LANG_KO = {
+    en: '영어', zh: '중국어', de: '독일어', es: '스페인어', ru: '러시아어', ko: '한국어', fr: '프랑스어', ja: '일본어',
+    pt: '포르투갈어', tr: '튀르키예어', pl: '폴란드어', ca: '카탈루냐어', nl: '네덜란드어', ar: '아랍어', sv: '스웨덴어', it: '이탈리아어',
+    id: '인도네시아어', hi: '힌디어', fi: '핀란드어', vi: '베트남어', he: '히브리어', uk: '우크라이나어', el: '그리스어', ms: '말레이어',
+    cs: '체코어', ro: '루마니아어', da: '덴마크어', hu: '헝가리어', ta: '타밀어', no: '노르웨이어', th: '태국어', ur: '우르두어',
+    hr: '크로아티아어', bg: '불가리아어', lt: '리투아니아어', la: '라틴어', mi: '마오리어', ml: '말라얄람어', cy: '웨일스어', sk: '슬로바키아어',
+    te: '텔루구어', fa: '페르시아어', lv: '라트비아어', bn: '벵골어', sr: '세르비아어', az: '아제르바이잔어', sl: '슬로베니아어', kn: '칸나다어',
+    et: '에스토니아어', mk: '마케도니아어', br: '브르타뉴어', eu: '바스크어', is: '아이슬란드어', hy: '아르메니아어', ne: '네팔어', mn: '몽골어',
+    bs: '보스니아어', kk: '카자흐어', sq: '알바니아어', sw: '스와힐리어', gl: '갈리시아어', mr: '마라티어', pa: '펀자브어', si: '신할라어',
+    km: '크메르어', sn: '쇼나어', yo: '요루바어', so: '소말리아어', af: '아프리칸스어', oc: '오시탄어', ka: '조지아어', be: '벨라루스어',
+    tg: '타지크어', sd: '신디어', gu: '구자라트어', am: '암하라어', yi: '이디시어', lo: '라오어', uz: '우즈베크어', fo: '페로어',
+    ht: '아이티크레올어', ps: '파슈토어', tk: '투르크멘어', nn: '뉘노르스크', mt: '몰타어', sa: '산스크리트어', lb: '룩셈부르크어', my: '버마어',
+    bo: '티베트어', tl: '타갈로그어', mg: '말라가시어', as: '아삼어', tt: '타타르어', haw: '하와이어', ln: '링갈라어', ha: '하우사어',
+    ba: '바시키르어', jw: '자와어', su: '순다어', yue: '광둥어'
+  };
+  var LANG_RTL = { ar: 1, he: 1, fa: 1, ur: 1, ps: 1, sd: 1, yi: 1, ug: 1, dv: 1 };
+  function langInfo(code) {
+    var c = String(code || '').trim().toLowerCase();
+    if (!c) return null;
+    var html = c === 'jw' ? 'jv' : c;
+    return { code: c, ko: WHISPER_LANG_KO[c] || c.toUpperCase(), htmlLang: html, dir: LANG_RTL[c] ? 'rtl' : 'ltr' };
+  }
+  function langTagText(info) {
+    return info ? ('🌐 ' + info.ko + ' · ' + info.code) : '';
+  }
+  var micBtn = $('btnMic'), micLabel = $('micLabel'), ledFullMic = $('ledFullMic'), micPrivacy = $('micPrivacy');
   var micNotice = $('micNotice'), micNoticeText = $('micNoticeText'), micNoticeLink = $('micNoticeLink'), micNoticeClose = $('micNoticeClose');
-  var micRec = null;
+  var micRec = null;            /* SpeechRecognition 폴백 인스턴스 */
+  var micRecorder = null;       /* v3.6: MediaRecorder 인스턴스 */
+  var micRecStream = null;      /* v3.6: getUserMedia 스트림 (종료 즉시 track.stop) */
+  var micChunks = [];
+  var micAutoStopTimer = null;
+  var micMode = '';             /* 'recorder' | 'sr' — 진행 중인 수음 방식 */
   var micPhase = 'idle'; /* idle | listening | translating | result | error */
-  var micState = null;   /* { phase, interim, original, translated, pack, code } */
+  var micState = null;   /* { phase, interim, original, translated, pack, code, detectedLang, hasTranslation } */
   var micTransAbort = null;
   var micNoticeTimer = null;
   var micIgnoreEnd = false;
 
   function micSR() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
-  function micSupported() { return !!micSR(); }
+  function micMediaSupported() {
+    try { return !!(window.MediaRecorder && navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function'); }
+    catch (e) { return false; }
+  }
+  function micSupported() { return micMediaSupported() || !!micSR(); }
   function micRecLang(pack) { return MIC_REC_LANG[pack.id] || pack.locale; }
+  /* v3.6: iOS 함정 2 — audio/mp4 → audio/webm;codecs=opus 순서로 고르고, rec.mimeType을 그대로 전송 */
+  function micPickMime() {
+    try {
+      if (window.MediaRecorder && typeof window.MediaRecorder.isTypeSupported === 'function') {
+        var cands = ['audio/mp4', 'audio/webm;codecs=opus'];
+        for (var i = 0; i < cands.length; i++) {
+          if (window.MediaRecorder.isTypeSupported(cands[i])) return cands[i];
+        }
+      }
+    } catch (e) { /* 무시 */ }
+    return '';
+  }
 
   function showMicNotice(text, linkHref, autoHideMs) {
     if (!micNotice) return;
@@ -5007,6 +5129,16 @@
   }
 
   function micCancelSilently() {
+    clearTimeout(micAutoStopTimer); micAutoStopTimer = null;
+    if (micRecorder) {
+      var mr = micRecorder; micRecorder = null;
+      try { mr.ondataavailable = null; mr.onstop = null; mr.onerror = null; if (mr.state !== 'inactive') mr.stop(); } catch (e) { /* 무시 */ }
+    }
+    if (micRecStream) {
+      try { micRecStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) { /* 무시 */ }
+      micRecStream = null;
+    }
+    micChunks = [];
     if (micRec) {
       micIgnoreEnd = true;
       try { micRec.abort(); } catch (e) { /* 무시 */ }
@@ -5018,6 +5150,7 @@
     }
     micPhase = 'idle';
     micState = null;
+    micMode = '';
     syncMicButtons();
   }
 
@@ -5084,9 +5217,11 @@
   }
 
   function micErrText(err) {
-    if (err === 'not-allowed' || err === 'service-not-allowed') return '마이크를 쓸 수 없어요 — 마이크 허용 필요 (주소창 설정 → 마이크 → 허용)';
+    if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'NotAllowedError' || err === 'PermissionDeniedError' || err === 'SecurityError') return '마이크를 쓸 수 없어요 — 마이크 허용 필요 (주소창 설정 → 마이크 → 허용)';
     if (err === 'no-speech') return '잘 안 들렸어요 — 한 번 더 눌러 말씀해 주세요';
-    if (err === 'audio-capture') return '마이크를 찾지 못했어요 — 마이크 연결을 확인해 주세요';
+    if (err === 'audio-capture' || err === 'NotFoundError' || err === 'DevicesNotFoundError' || err === 'OverconstrainedError') return '마이크를 찾지 못했어요 — 마이크 연결을 확인해 주세요';
+    if (err === 'NotReadableError' || err === 'TrackStartError' || err === 'mic-busy') return '마이크를 다른 앱이 쓰고 있어요 — 잠시 후 한 번 더 눌러 주세요';
+    if (err === 'rec-error') return '녹음에 문제가 생겼어요 — 한 번 더 눌러 주세요';
     if (err === 'network') return '음성 인식 서버에 연결하지 못했어요 — 잠시 후 한 번 더 눌러 주세요';
     if (err === 'language-not-supported') return '이 기기에서는 이 나라 말 음성 인식을 지원하지 않아요 — 구글 번역을 열어 주세요';
     if (err === 'aborted') return '';
@@ -5109,7 +5244,192 @@
     }
   }
 
+  /* v3.6: 수음 방식 선택 — MediaRecorder(기본)가 없을 때만 SpeechRecognition으로 폴백 */
   function micStart() {
+    if (micMediaSupported()) { micStartRecorder(); return; }
+    micStartSR();
+  }
+
+  /* v3.6 MicRecorder — getUserMedia → MediaRecorder(rec.start() 인자 없이) → 12초 자동 종료 → Worker */
+  function micStartRecorder() {
+    hideMicNotice();
+    if (toast) toast.classList.remove('show');
+    playTap('tap');
+    var pack = curPack;
+    var code = curLangId;
+    fullLedTarget = null;
+    micMode = 'recorder';
+    micPhase = 'listening';
+    micState = { phase: 'listening', interim: '', original: '', translated: '', pack: pack, code: code, detectedLang: '', hasTranslation: false };
+    micChunks = [];
+    micRecorder = null;
+    micRecStream = null;
+    syncMicButtons();
+    refreshBoard();
+
+    var md = navigator.mediaDevices;
+    var req;
+    try { req = md.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { micRecorderError('start'); return; }
+    Promise.resolve(req).then(function (stream) {
+      if (micPhase !== 'listening' || micMode !== 'recorder') {
+        try { stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) { /* 무시 */ }
+        return;
+      }
+      micRecStream = stream;
+      var mime = micPickMime();
+      var rec;
+      try {
+        rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      } catch (e1) {
+        try { rec = new MediaRecorder(stream); } catch (e2) { micRecorderError('start'); return; }
+      }
+      micRecorder = rec;
+      rec.ondataavailable = function (ev) {
+        if (ev && ev.data && ev.data.size > 0) micChunks.push(ev.data);
+      };
+      rec.onerror = function () {
+        if (micPhase !== 'listening' || micMode !== 'recorder') return;
+        micRecorderError('rec-error');
+      };
+      rec.onstop = micOnRecorderStop;
+      try {
+        rec.start(); /* ★ iOS 함정 1: 인자 없이 호출 (start(1000) 금지 — iOS mp4가 깨진다) */
+      } catch (e) {
+        micRecorderError('start');
+        return;
+      }
+      clearTimeout(micAutoStopTimer);
+      micAutoStopTimer = setTimeout(function () {
+        if (micPhase === 'listening' && micMode === 'recorder') micStopRecorder();
+      }, MIC_RECORD_MAX_MS);
+    }).catch(function (err) {
+      if (micPhase !== 'listening' || micMode !== 'recorder') return;
+      var name = err && err.name ? String(err.name) : 'error';
+      micRecorderError(name);
+    });
+  }
+
+  function micStopRecorder() {
+    clearTimeout(micAutoStopTimer); micAutoStopTimer = null;
+    if (!micRecorder) return;
+    try { micRecorder.stop(); } catch (e) { micOnRecorderStop(); }
+  }
+
+  function micReleaseStream() {
+    if (micRecStream) {
+      try { micRecStream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) { /* 무시 */ }
+      micRecStream = null;
+    }
+    micRecorder = null;
+  }
+
+  function micOnRecorderStop() {
+    clearTimeout(micAutoStopTimer); micAutoStopTimer = null;
+    if (micPhase !== 'listening' || micMode !== 'recorder') { micReleaseStream(); micChunks = []; return; }
+    var rec = micRecorder;
+    var mime = (rec && rec.mimeType) || micPickMime() || 'audio/webm';
+    var chunks = micChunks; micChunks = [];
+    if (rec) { try { rec.ondataavailable = null; rec.onstop = null; rec.onerror = null; } catch (e) { /* 무시 */ } }
+    micReleaseStream(); /* ★ iOS 함정 3: 종료 즉시 track.stop() */
+    var blob;
+    try { blob = new Blob(chunks, { type: mime }); } catch (e) { blob = null; }
+    var pack = micState ? micState.pack : curPack;
+    var code = micState ? micState.code : curLangId;
+    if (!blob || !blob.size) { micStopWithMessage('no-speech'); return; }
+    micTranscribeAndTranslate(blob, mime, pack, code);
+  }
+
+  function micTranscribeAndTranslate(blob, mime, pack, code) {
+    if (micTransAbort) { try { micTransAbort.abort(); } catch (e) { /* 무시 */ } }
+    micPhase = 'translating';
+    micState = { phase: 'translating', interim: '', original: '', translated: '', pack: pack, code: code, detectedLang: '', hasTranslation: false };
+    syncMicButtons();
+    refreshBoard();
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    micTransAbort = ctrl;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) { /* 무시 */ } } }, MIC_FETCH_TIMEOUT_MS);
+    var opts = { method: 'POST', headers: { 'Content-Type': mime || blob.type || 'audio/webm' }, body: blob };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(MIC_TRANSCRIBE_URL, opts).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (j) { return { ok: res.ok, status: res.status, json: j }; });
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (micPhase !== 'translating' || micMode !== 'recorder') return;
+      micTransAbort = null;
+      var j = r.json || {};
+      if (r.status === 422 || (j && j.error === 'NO_SPEECH')) { micRecorderError('no-speech'); return; }
+      if (!r.ok) { micRecorderError('network'); return; }
+      var original = typeof j.originalText === 'string' ? j.originalText.trim() : '';
+      var translated = typeof j.translatedText === 'string' ? j.translatedText.trim() : '';
+      var det = typeof j.detectedLang === 'string' ? j.detectedLang.trim().toLowerCase() : '';
+      if (!original) { micRecorderError('no-speech'); return; }
+      micRecorderDone(original, translated, det);
+    }).catch(function () {
+      clearTimeout(timer);
+      if (micPhase !== 'translating' || micMode !== 'recorder') return;
+      micTransAbort = null;
+      micRecorderError('network');
+    });
+  }
+
+  function micRecorderDone(original, translated, det) {
+    var pack = micState ? micState.pack : curPack;
+    var hasTr = !!translated;
+    micPhase = 'result';
+    micState.phase = 'result';
+    micState.original = original;
+    micState.translated = hasTr ? translated : '';
+    micState.detectedLang = det || '';
+    micState.hasTranslation = hasTr;
+    commitDraft();
+    chat.push(makeGuestMsg(original, hasTr ? translated : null, pack, det || pack.htmlLang));
+    syncMicButtons();
+    refreshBoard();
+    playTap('ok');
+    if (!hasTr) {
+      var info = langInfo(det);
+      var nm = info ? info.ko : (det ? det.toUpperCase() : '이 언어');
+      showMicNotice(nm + ' 한국어 자동 번역을 지원하지 않아요 — 구글 번역으로 바로 열어 주세요', GT_TEXT_URL + encodeURIComponent(original), 12000);
+      showToast('손님 원문을 보여 주고 있어요 — 구글 번역으로 이어서 확인해 주세요.');
+    }
+  }
+
+  function micRecorderError(kind) {
+    clearTimeout(micAutoStopTimer); micAutoStopTimer = null;
+    if (micRecorder) {
+      var r = micRecorder; micRecorder = null;
+      try { r.ondataavailable = null; r.onstop = null; r.onerror = null; if (r.state !== 'inactive') r.stop(); } catch (e) { /* 무시 */ }
+    }
+    micReleaseStream();
+    micChunks = [];
+    if (kind === 'no-speech') {
+      micCancelSilently();
+      refreshBoard();
+      showToast('잘 안 들렸어요 — 한 번 더 눌러 말씀해 주세요.');
+      showMicNotice('잘 안 들렸어요 — 한 번 더 눌러 말씀해 주세요. 계속 안 되면 구글 번역으로 열어 보세요', GT_OPEN_URL, 9000);
+      return;
+    }
+    if (kind === 'network') {
+      micTransAbort = null;
+      micPhase = 'error';
+      if (micState) { micState.phase = 'error'; micState.original = ''; }
+      syncMicButtons();
+      refreshBoard();
+      showMicNotice('번역 서버에 연결하지 못했어요 — 구글 번역으로 바로 열어 주세요', GT_OPEN_URL, 12000);
+      showToast('번역 연결 실패 — 구글 번역으로 열어 주세요.');
+      return;
+    }
+    micCancelSilently();
+    refreshBoard();
+    var msg = micErrText(kind);
+    if (!msg) return;
+    if (kind === 'audio-capture' || kind === 'NotFoundError' || kind === 'DevicesNotFoundError' || kind === 'NotReadableError') showMicNotice(msg, GT_OPEN_URL, 10000);
+    else showToast(msg);
+  }
+
+  /* v3.4: SpeechRecognition 폴백 — MediaRecorder/getUserMedia가 없는 브라우저에서만 */
+  function micStartSR() {
     var SR = micSR();
     if (!SR) {
       playTap('clear');
@@ -5122,8 +5442,9 @@
     var pack = curPack;
     var code = curLangId;
     fullLedTarget = null; /* v3.5: 풀화면이 열려 있으면 🎤 수음·번역을 따라가게 */
+    micMode = 'sr';
     micPhase = 'listening';
-    micState = { phase: 'listening', interim: '', original: '', translated: '', pack: pack, code: code };
+    micState = { phase: 'listening', interim: '', original: '', translated: '', pack: pack, code: code, detectedLang: '', hasTranslation: false };
     syncMicButtons();
     refreshBoard();
     var rec;
@@ -5178,6 +5499,11 @@
   function micStopListeningTap() {
     playTap('tap');
     hideMicNotice();
+    if (micMode === 'recorder') {
+      if (micRecorder) micStopRecorder();
+      else if (micPhase === 'listening') { micCancelSilently(); refreshBoard(); }
+      return;
+    }
     if (!micRec) {
       var t0 = micState && micState.interim ? micState.interim.trim() : '';
       if (t0) micTranslate(t0, micState.pack, micState.code);
@@ -5643,7 +5969,8 @@
     /* v3.5: 전광판 핑퐁 스크롤 대화창 (읽기 전용 + 테스트 보조) */
     chat: function () {
       return chat.map(function (m) {
-        return { id: m.id, who: m.who, main: m.main, sub: m.sub, mainLang: m.mainLang, mainDir: m.mainDir, subLang: m.subLang, subDir: m.subDir, packId: m.packId };
+        return { id: m.id, who: m.who, main: m.main, sub: m.sub, mainLang: m.mainLang, mainDir: m.mainDir, subLang: m.subLang, subDir: m.subDir, packId: m.packId,
+                 langTag: m.langTag || '', langCode: m.langCode || '', origLocale: m.origLocale || '', speak: m.speak || '', altSpeak: m.altSpeak || '' };
       });
     },
     draft: function () { return boardFromState(state); },
@@ -5652,16 +5979,29 @@
     sendDraft: function () { sendDraft(); },
     /* v3.4: 🎤 손님 말 듣기 · 번역 Worker (읽기 전용) */
     TRANSLATE_API_URL: TRANSLATE_API_URL,
+    TRANSCRIBE_API_URL: MIC_TRANSCRIBE_URL,
     micLangFor: function (code) { return PACKS[code] ? micRecLang(PACKS[code]) : null; },
     micSupported: micSupported,
+    micInfo: function () {
+      return {
+        recorder: micMediaSupported(), sr: !!micSR(), mode: micMode,
+        recordMaxMs: MIC_RECORD_MAX_MS, fetchTimeoutMs: MIC_FETCH_TIMEOUT_MS,
+        mime: micPickMime(), privacy: (micPrivacy ? micPrivacy.textContent : ''),
+        langCount: Object.keys(WHISPER_LANG_KO).length
+      };
+    },
+    langInfo: function (code) { var i = langInfo(code); return i ? { code: i.code, ko: i.ko, htmlLang: i.htmlLang, dir: i.dir, tag: langTagText(i) } : null; },
     mic: function () {
       return {
         supported: micSupported(),
         phase: micPhase,
+        mode: micMode,
+        recorderSupported: micMediaSupported(),
         notice: !!(micNotice && micNotice.classList.contains('show')),
         noticeText: micNoticeText ? micNoticeText.textContent : '',
         noticeHref: micNoticeLink ? micNoticeLink.getAttribute('href') : '',
-        state: micState ? { phase: micState.phase, interim: micState.interim, original: micState.original, translated: micState.translated, code: micState.code } : null
+        state: micState ? { phase: micState.phase, interim: micState.interim, original: micState.original, translated: micState.translated, code: micState.code,
+                            detectedLang: micState.detectedLang || '', hasTranslation: !!micState.hasTranslation } : null
       };
     },
     packInfo: function (code) {

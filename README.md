@@ -32,6 +32,18 @@
 - 선택된 버튼은 테마의 대표 진한 색(1·2·3·4번) 또는 화이트(5번) 바탕 + 글씨, `지우기`만 은은한 레드 아웃라인.
 - 1·2번 테마는 기기의 다크 모드에 맞춘 슬레이트/웜 차콜 변형이 있고, 3·4번은 밝은 테마 그대로, 5번은 항상 먹색입니다.
 
+## 화면 (v3.6 — 🎤 Whisper 99개 언어 자동 인식 + MediaRecorder)
+
+- **`MediaRecorder`가 기본 수음 방식**이 되었습니다 (기존 `SpeechRecognition`은 iOS 홈화면 PWA에서 막혀 있음).
+  MediaRecorder/getUserMedia가 없는 브라우저에서만 옛 SpeechRecognition으로 폴백합니다.
+  - iOS 함정 3가지를 코드에 못 박음: ① `rec.start()` **인자 없이** 호출(`start(1000)` 금지 — iOS mp4가 깨짐) ② `isTypeSupported`로 `audio/mp4` → `audio/webm;codecs=opus` 선택 후 `rec.mimeType` 그대로 전송 ③ 매번 새 `getUserMedia` 스트림 + 종료 즉시 `track.stop()` 해제.
+- **흐름**: `🎤` 탭 → 녹음(빨간 맥박, **최대 12초 자동 종료**, 다시 탭하면 즉시 종료) → `POST /transcribe-and-translate`
+  → **손님 말풍선(왼쪽)**: 큰 글씨 = 한국어 번역, 작은 글씨 = 손님 원문, 그 아래 **`🌐 감지 언어 · 코드` 태그**(예: `🌐 베트남어 · vi`, `🌐 아랍어 · ar` — RTL 원문은 자동으로 오른쪽→왼쪽).
+- **국가 선택 없이도 자동 인식**: Whisper-large-v3-turbo가 약 99개 언어를 알아서 감지하고 m2m100이 한국어로 번역합니다(한국어로 감지되면 번역 생략).
+- **폴백**: 번역 미지원 언어(`translatedText: null`)·서버 오류·무음(422)·네트워크 실패 시 친절한 안내와 **`구글 번역 열기 ↗`** 링크를 함께 띄웁니다(원문이 있으면 미리 채움).
+- **고지 문구**: 버튼 아래·풀화면 상단에 작게 `녹음해서 번역합니다 (저장 안 함 · 참고용)` (title: 번역은 참고용 — 복용량·알레르기는 약사와 다시 확인).
+- Worker `vi-board-translate`에는 **`POST /transcribe-and-translate`** 추가(최대 2MB·최소 1KB·`audio/mp4`/`audio/webm`/`video/mp4`), `observability` OFF(로그·저장 0건).
+
 ## 화면 (v3.5 — 전광판 핑퐁 스크롤 대화창)
 
 - 전광판 안이 **핑퐁 대화창**이 됩니다. 첫 화면(대화 0개)에는 v3.4처럼 큰 인사말(`Xin chào quý khách!`)이 깔끔히 보입니다.
@@ -108,7 +120,7 @@
 
 - 기기에 해당 나라 음성(TTS)이 있으면 버튼을 누를 때 현지어로 읽어 줍니다.
 - 기기에 그 나라 음성이 없으면(크메르어·우즈베크어 등) 전광판 아래에 `⚠ 음성 없음 · 글자로 안내` 한 줄이 뜨고(자세한 안내는 길게 눌러 title), 탭하면 `설정 → 글자 읽어주기(음성 합성)에서 설치` 안내 토스트가 뜹니다. 음성이 없어도 글자 전광판은 그대로 동작합니다.
-- `🎤 손님 말 듣기`는 기기의 음성 **인식**(SpeechRecognition, 안드로이드 Chrome 권장)과 Cloudflare Worker 번역을 씁니다. 음성 합성(TTS)과는 별개입니다.
+- `🎤 손님 말 듣기`는 기기의 마이크(`MediaRecorder`, iOS 14.3+ Safari/PWA 포함)로 **최대 12초 녹음** → Cloudflare Worker(Whisper-large-v3-turbo 자동 언어 감지 + m2m100 한국어 번역)로 보내고, 지원이 없는 브라우저에서만 기기의 음성 인식(`SpeechRecognition`)으로 폴백합니다. 음성 합성(TTS)과는 별개입니다.
 
 ## 업데이트
 
