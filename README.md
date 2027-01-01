@@ -4,7 +4,6 @@
 `index.html` 한 파일에 모든 것이 들어 있으며, 외부 요청·추적·개인정보가 없습니다.
 
 - 공개 주소: https://dasarang3808-glitch.github.io/vi-board/
-- QR 코드: 위 주소를 그대로 담은 이미지 (`work/dasarang_vi_board/vi_board_qr.png`)
 
 ## 쓰는 법
 
