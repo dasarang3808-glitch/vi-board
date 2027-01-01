@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5EFE0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#081310" media="(prefers-color-scheme: dark)">
-<title>다사랑 베트남어 복약 보드</title>
+<title>다사랑 14개국 복약 보드</title>
 <style>
   /*
     이 화면이 무엇인가 — 다사랑온누리약국 카운터의 LED 전광판 간판.
@@ -91,7 +91,7 @@
     margin: 0;
     min-height: 100dvh;
     color: var(--ink);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Noto Sans", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Noto Sans", "Noto Sans KR", "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 15px;
     line-height: 1.45;
     overflow-wrap: break-word;
@@ -131,7 +131,7 @@
     overflow: hidden;
   }
   .led-stage {
-    height: clamp(128px, 34vw, 230px);
+    height: clamp(108px, 31vw, 222px);
     display: grid;
     align-items: center;
     overflow: hidden;
@@ -140,7 +140,7 @@
     margin: 0;
     width: 100%;
     text-align: center;
-    font-family: Pretendard, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", sans-serif;
+    font-family: Pretendard, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-weight: 800;
     font-size: 38px;
     line-height: 1.22;
@@ -162,6 +162,36 @@
   }
   .led.mirror .led-stage, .led.mirror .led-ko { transform: rotate(180deg); }
   .led.talking .led-vi { animation: ledGlow 0.62s ease-in-out infinite alternate; }
+  /* v3: 나라를 바꿀 때 전광판이 스르륵 바뀌는 전환 + 우르두어(RTL) 오른쪽→왼쪽 */
+  .led-vi.lang-swap { animation: ledSwap 0.34s ease; }
+  @keyframes ledSwap {
+    0% { opacity: 0.12; transform: translateY(8px); }
+    100% { opacity: 1; transform: none; }
+  }
+  .led-vi[dir="rtl"] { direction: rtl; text-align: center; unicode-bidi: isolate; }
+
+  /* ---------- v3: 손님 나라 전환 알약 버튼 ---------- */
+  .lang-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; min-width: 0; }
+  .lang-pill {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 0 14px;
+    border-radius: 999px;
+    background: #FFC469; border: 1px solid #FFD98F; color: #1B1405;
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
+    font-size: 18px; font-weight: 400; line-height: 1;
+    box-shadow: 0 0 14px rgba(255, 196, 105, 0.3);
+    transition: transform 0.08s ease, background-color 0.12s ease;
+    max-width: 76vw;
+  }
+  .lang-pill:active { transform: scale(0.96); background: #FFD183; }
+  .lang-pill-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 48vw; }
+  .lang-pill-flag { font-size: 19px; line-height: 1; font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Sans CJK KR', sans-serif; }
+  .lang-pill-caret { font-size: 13px; opacity: 0.8; margin-left: 1px; }
+  .lang-hint {
+    min-width: 0; font-size: 11.5px; font-weight: 700; line-height: 1.3;
+    color: var(--case-ink); opacity: 0.8;
+  }
   @keyframes ledGlow {
     from { text-shadow: 0 0 8px var(--led-glow), 0 0 2px rgba(255, 226, 160, 0.5); }
     to   { text-shadow: 0 0 28px var(--led-glow), 0 0 5px rgba(255, 236, 186, 0.95); }
@@ -185,7 +215,7 @@
     box-shadow: 0 0 14px rgba(255, 196, 105, 0.45);
   }
   .slot-num {
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", sans-serif;
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-weight: 400; font-size: 21px; line-height: 1.05;
   }
   .slot-name {
@@ -282,7 +312,7 @@
   }
   .panel-title {
     margin: 0 0 10px;
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", sans-serif;
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-weight: 400;
     font-size: 20px;
     line-height: 1.2;
@@ -291,7 +321,7 @@
   }
   .panel-head .panel-title { margin-bottom: 0; }
   .panel-vi {
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", sans-serif;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 13px; font-weight: 600; color: var(--ink-3);
     letter-spacing: 0;
   }
@@ -323,7 +353,7 @@
     box-shadow: var(--shadow-press);
   }
   .tile-ko {
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", sans-serif;
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-weight: 400;
     font-size: 20px;
     line-height: 1.18;
@@ -331,7 +361,7 @@
     word-break: keep-all;
   }
   .tile-vi {
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", sans-serif;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 13px; font-weight: 600; line-height: 1.22;
     color: var(--ink-2);
     word-break: break-word;
@@ -361,6 +391,7 @@
 
   /* 눌림 순간의 톡 튀는 손맛 */
   .tile.hit, .chip.hit, .step-btn.hit, .key.hit, .quick-btn.hit, .bar-btn.hit, .slot-btn.hit, .sel-chip.hit { animation: pop 0.22s ease; }
+  .lang-card.hit { animation: pop 0.22s ease; }
   @keyframes pop {
     0% { transform: scale(1); }
     35% { transform: scale(0.93); }
@@ -368,7 +399,9 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .tile.hit, .chip.hit, .step-btn.hit, .key.hit, .quick-btn.hit, .bar-btn.hit, .slot-btn.hit, .sel-chip.hit { animation: none; }
+    .lang-card.hit { animation: none; }
     .led.talking .led-vi { animation: none; }
+    .led-vi.lang-swap { animation: none; }
     .led-vi, .led-ko { transition: none; }
   }
 
@@ -380,7 +413,7 @@
     background: var(--card);
     border: 1.5px solid var(--line);
     box-shadow: 0 2px 0 var(--line-2);
-    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", sans-serif;
+    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 36px; font-weight: 700; line-height: 1;
     color: var(--ink);
     transition: transform 0.07s ease, background-color 0.12s ease;
@@ -392,7 +425,7 @@
     border-radius: 17px;
     background: var(--accent-tint);
     border: 1.5px solid var(--accent);
-    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", sans-serif;
+    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 44px; font-weight: 700; line-height: 1;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
@@ -403,7 +436,7 @@
     border-radius: 13px;
     background: var(--card-2);
     border: 1.5px solid var(--line);
-    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", sans-serif;
+    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 26px; font-weight: 700; line-height: 1;
     color: var(--ink);
     transition: transform 0.07s ease, background-color 0.12s ease, color 0.12s ease;
@@ -466,17 +499,17 @@
   }
   .sheet-title {
     margin: 0 0 4px;
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", sans-serif; font-weight: 400;
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif; font-weight: 400;
     font-size: 22px; line-height: 1.2; text-align: center;
   }
-  .sheet-title span { font-family: Pretendard, "Noto Sans CJK KR", sans-serif; font-size: 14px; color: var(--ink-3); font-weight: 600; }
+  .sheet-title span { font-family: Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif; font-size: 14px; color: var(--ink-3); font-weight: 600; }
   .sheet-sub {
     margin: 4px 2px 10px; text-align: center;
     font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--ink-2);
   }
   .sheet-amount {
     text-align: center;
-    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", sans-serif;
+    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 52px; font-weight: 700; line-height: 1.1;
     color: var(--ink); font-variant-numeric: tabular-nums;
     min-height: 58px;
@@ -484,7 +517,7 @@
   .sheet-say {
     text-align: center;
     min-height: 24px;
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", sans-serif;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 16.5px; font-weight: 700; line-height: 1.3;
     color: var(--accent-2);
   }
@@ -497,7 +530,7 @@
     background: var(--accent-tint);
     border: 1.5px solid var(--accent);
     color: var(--ink);
-    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", sans-serif;
+    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 20px; font-weight: 700; line-height: 1;
     white-space: nowrap; letter-spacing: -0.02em;
     transition: transform 0.07s ease, background-color 0.12s ease;
@@ -505,13 +538,13 @@
   .quick-btn:active { transform: scale(0.95); background: var(--accent); color: var(--on-accent); }
   .quick-clear {
     background: var(--danger-tint); border-color: var(--danger); color: var(--danger);
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", sans-serif; font-weight: 400; font-size: 18px;
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif; font-weight: 400; font-size: 18px;
   }
   .quick-clear:active { background: var(--danger); color: #FFFFFF; }
   .quick-free {
     width: 100%; margin: 0 0 8px; min-height: 46px;
     background: var(--danger-tint); border-color: var(--danger); color: var(--danger);
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", sans-serif; font-weight: 400; font-size: 17px;
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif; font-weight: 400; font-size: 17px;
   }
   .quick-free:active { background: var(--danger); color: #FFFFFF; }
 
@@ -522,7 +555,7 @@
     background: var(--card);
     border: 1.5px solid var(--line);
     box-shadow: 0 2px 0 var(--line-2);
-    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", sans-serif;
+    font-family: "Barlow Condensed", Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 32px; font-weight: 700; line-height: 1;
     color: var(--ink);
     transition: transform 0.07s ease, background-color 0.1s ease;
@@ -583,7 +616,7 @@
   .set-badge {
     flex: none; width: 36px;
     display: inline-flex; align-items: center; justify-content: center;
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", sans-serif;
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
     font-size: 21px; color: var(--accent-2);
     border-right: 1.5px solid var(--line);
   }
@@ -634,7 +667,7 @@
   .slot-card-head .slot-badge {
     width: 28px; height: 28px; border-radius: 9px;
     background: var(--accent); color: var(--on-accent);
-    font-family: Jua, Pretendard, "Noto Sans CJK KR", sans-serif; font-size: 18px;
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif; font-size: 18px;
     display: inline-flex; align-items: center; justify-content: center;
   }
   .slot-card-title { font-size: 14.5px; font-weight: 800; color: var(--ink); }
@@ -659,6 +692,89 @@
   }
   .slot-op.primary { background: var(--accent); border-color: var(--accent-2); color: var(--on-accent); }
   .slot-op:active { transform: scale(0.97); }
+
+  /* ---------- v3: 나라 고르기 시트 (14개국 + 검색 + 기타 국가) ---------- */
+  .lang-search-wrap { margin: 2px 0 9px; }
+  .lang-search {
+    width: 100%; min-height: 46px; padding: 0 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--card); color: var(--ink);
+    font: inherit; font-size: 16px; font-weight: 700;
+    -webkit-appearance: none; appearance: none;
+  }
+  .lang-search::placeholder { color: var(--ink-3); font-weight: 600; }
+  .lang-search:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .lang-card {
+    position: relative;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+    min-height: 52px; padding: 6px 10px 6px 11px;
+    border-radius: 14px;
+    background: var(--card-2);
+    border: 1.5px solid var(--line);
+    color: var(--ink); text-align: left;
+    transition: transform 0.07s ease, background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .lang-card:active { transform: scale(0.965); }
+  .lang-card[aria-pressed="true"] {
+    background: var(--accent-tint); border-color: var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+  .lang-card[aria-pressed="true"]::after {
+    content: '✓'; position: absolute; top: 7px; right: 9px;
+    font-size: 13px; font-weight: 800; line-height: 1; color: var(--accent-2);
+  }
+  @media (prefers-color-scheme: dark) { .lang-card[aria-pressed="true"]::after { color: var(--accent); } }
+  .lang-card-top { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-width: 0; }
+  .lang-ko {
+    font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif;
+    font-size: 17px; line-height: 1.15; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .lang-flag { flex: none; font-size: 18px; line-height: 1; font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Sans CJK KR', sans-serif; }
+  .lang-native {
+    font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.25;
+    max-width: 100%; overflow-wrap: anywhere;
+  }
+  .lang-card[aria-pressed="true"] .lang-native { color: var(--ink); }
+  .lang-empty {
+    margin: 10px 4px 2px; text-align: center;
+    font-size: 13.5px; font-weight: 700; line-height: 1.45; color: var(--ink-2);
+  }
+  .other-box {
+    margin-top: 10px; padding: 9px 11px 11px;
+    border-radius: 17px;
+    border: 1.5px dashed var(--line);
+    background: var(--card-2);
+  }
+  .other-title { font-family: Jua, Pretendard, "Noto Sans CJK KR", 'Noto Sans Khmer', 'Noto Sans Bengali', 'Noto Sans Devanagari', 'Noto Sans Arabic', 'Noto Sans Thai', 'Noto Color Emoji', sans-serif; font-size: 17px; line-height: 1.2; color: var(--ink); }
+  .other-sub { margin: 2px 0 7px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--ink-2); }
+  .other-preview {
+    margin: 0 0 8px; padding: 8px 10px;
+    border-radius: 12px; background: var(--card); border: 1.5px solid var(--line);
+    font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--ink);
+    word-break: keep-all; overflow-wrap: anywhere;
+    -webkit-user-select: text; user-select: text;
+  }
+  .other-preview.empty { color: var(--ink-3); font-weight: 600; font-size: 12.5px; }
+  .other-actions { display: grid; grid-template-columns: 1.15fr 1fr; gap: 7px; }
+  .other-copy, .other-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 4px 8px;
+    border-radius: 13px;
+    font-size: 13px; font-weight: 800; line-height: 1.25; text-align: center;
+    text-decoration: none;
+    transition: transform 0.07s ease, background-color 0.12s ease;
+  }
+  .other-copy {
+    background: var(--accent); border: 1.5px solid var(--accent-2); color: var(--on-accent);
+    box-shadow: 0 2px 0 var(--accent-2);
+  }
+  .other-copy:active { transform: scale(0.97); }
+  .other-copy[aria-disabled="true"] { opacity: 0.55; }
+  .other-link { background: var(--card); border: 1.5px solid var(--line); color: var(--ink); }
+  .other-link:active { background: var(--accent-tint); }
 
   /* ============ 넓은 화면 (태블릿·가로·PC) ============ */
   @media (min-width: 900px) {
@@ -692,6 +808,15 @@
 <div class="app">
 
   <header class="board-shell" id="boardShell">
+    <div class="lang-row">
+      <button type="button" class="lang-pill" id="btnLang" aria-haspopup="dialog" aria-expanded="false" aria-label="손님 나라 바꾸기">
+        <span class="lang-pill-name" id="langPillName">베트남</span>
+        <span class="lang-pill-flag" id="langPillFlag" aria-hidden="true">🇻🇳</span>
+        <span class="lang-pill-caret" aria-hidden="true">▾</span>
+      </button>
+      <span class="lang-hint">나라를 바꿔도 조합은 그대로</span>
+    </div>
+
     <div class="led" id="led" role="status" aria-live="polite" aria-atomic="true">
       <div class="led-stage" id="ledStage">
         <p class="led-vi" id="ledVi" lang="vi">Xin chào quý khách!</p>
@@ -961,6 +1086,33 @@
   </div>
 </div>
 
+<!-- 🌍 나라 고르기 시트 (14개국 + 검색 + 기타 국가) -->
+<div class="sheet-wrap" id="langSheet" hidden>
+  <div class="sheet-backdrop" id="langBackdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <h2 class="sheet-title" id="langTitle">🌍 나라 고르기 <span>14개국</span></h2>
+    <p class="sheet-sub">나라를 바꿔도 지금 만든 복약 조합은 그대로 유지돼요. 전광판과 버튼 글자만 그 나라 말로 바뀌어요.</p>
+    <div class="lang-search-wrap">
+      <input class="lang-search" id="langSearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="나라 또는 언어 검색…" aria-label="나라 또는 언어 검색">
+    </div>
+    <div class="lang-grid" id="langGrid" role="group" aria-label="나라 고르기"></div>
+    <p class="lang-empty" id="langEmpty" hidden>목록에 없는 나라예요 · 아래 '기타 국가' 버튼을 눌러 주세요</p>
+    <div class="other-box" id="otherBox">
+      <div class="other-title">🌐 기타 국가</div>
+      <p class="other-sub">목록에 없는 나라 손님은 아래 한국어 문장을 복사해 구글 번역에 붙여 넣어 보여 주세요.</p>
+      <p class="other-preview" id="otherPreview"></p>
+      <div class="other-actions">
+        <button type="button" class="other-copy" id="btnOtherCopy">📋 한국어 문장 복사</button>
+        <a class="other-link" id="linkOtherTranslate" href="https://translate.google.com/?sl=ko&amp;op=translate" target="_blank" rel="noopener noreferrer">구글 번역 열기 ↗</a>
+      </div>
+    </div>
+    <div class="sheet-actions single">
+      <button type="button" class="sheet-close" id="langClose">닫기</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -1034,6 +1186,1128 @@
     ko: '버튼을 누르면 베트남어 복약 안내가 크게 나옵니다',
     speak: 'Xin chào quý khách!'
   };
+
+  /* =====================================================================
+     1-B. 14개국 언어 팩 (v3 — 2027-01-01)
+     ---------------------------------------------------------------------
+     · 토큰 키는 v2 그대로(times·meal·units·sites·methods·storage·tax·price)다.
+     · 나라마다 그 토큰의 현지어 표기(label/speak/문장용 phrase)와 문장 조립기(sentence)만 다르다.
+     · 베트남어(vi)는 v2 엔진(composeVi/docSoVn)을 그대로 쓰고, 나머지 13개국은 이 팩으로 조립한다.
+     · 외부 요청 0건 — 모든 번역이 이 파일 안에 들어 있다.
+     ===================================================================== */
+  var LANG_KEY = 'daviet.lang';
+  var LANG_ORDER = ['vi', 'en', 'zh', 'tw', 'km', 'tl', 'th', 'hi', 'id', 'ru', 'bn', 'ur', 'uz', 'tr'];
+  var PACKS = {};
+
+  function mkBase(d) {
+    if (!d.dir) d.dir = 'ltr';
+    if (d.end == null) d.end = '.';
+    if (!d.ko) d.ko = d.country;
+    if (!d.subKo) d.subKo = '버튼을 누르면 ' + d.ko + ' 복약 안내가 크게 나옵니다';
+    if (!d.join) {
+      if (d.allSep) {
+        d.join = function (list) { return list.join(d.allSep); };
+      } else {
+        d.join = function (list) {
+          if (!list.length) return '';
+          if (list.length === 1) return list[0];
+          if (list.length === 2) return list[0] + ' ' + d.and + ' ' + list[1];
+          return list.slice(0, -1).join(', ') + ' ' + d.and + ' ' + list[list.length - 1];
+        };
+      }
+    }
+    d.mealText = function (meal) {
+      if (meal === 'both') return d.mealBoth;
+      if (meal === 'truoc') return d.meal.truoc.phrase;
+      if (meal === 'sau') return d.meal.sau.phrase;
+      return '';
+    };
+    d.ws = function (water, storKey) {
+      if (water && storKey) return d.wsBoth[storKey];
+      if (water) return d.waterLine;
+      if (storKey) return d.storSentence[storKey];
+      return '';
+    };
+    return d;
+  }
+
+  function listOf(sites, field) {
+    var a = [];
+    for (var i = 0; i < sites.length; i++) a.push(sites[i][field]);
+    return a;
+  }
+  function joinTimes(P, times) {
+    var a = [];
+    for (var i = 0; i < times.length; i++) a.push(times[i].phrase);
+    return P.join(a);
+  }
+
+  (function buildPacks() {
+    var P;
+    var viSet = { mat: 1, mui: 1, mieng: 1, tai: 1 };
+
+    /* ------------------------------------------------------------------
+       1) 🇺🇸 영어 (en) — 베트남 다음 2번째
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'en', locale: 'en-US', htmlLang: 'en', flag: '🇺🇸',
+      country: '영어', ko: '영어', native: 'English',
+      en: 'English United States USA America', alias: '영어 미국 english en-us en-gb',
+      speech: ['en-US', 'en-GB', 'en'], dir: 'ltr', end: '.', and: 'and',
+      greet: 'Hello! Welcome!',
+      tax: 'For Tax Free, please show your passport.',
+      taxTile: 'Please show your passport.',
+      price: 'Total {n} won.', cur: 'won', placeholder: 'Enter amount', half: 'half',
+      panels: { time: 'Time', meal: 'Before·after meals', qty: 'Amount', site: 'Area', method: 'How to use', store: 'Storage', tax: 'Tax Free · Price' },
+      times: {
+        sang: { label: 'Morning', phrase: 'in the morning', speak: 'Morning' },
+        trua: { label: 'Noon', phrase: 'at noon', speak: 'Noon' },
+        toi: { label: 'Evening', phrase: 'in the evening', speak: 'Evening' },
+        ngu: { label: 'Before bed', phrase: 'before bed', speak: 'Before bed' }
+      },
+      meal: {
+        truoc: { label: 'Before meals', phrase: 'before meals', speak: 'Before meals' },
+        sau: { label: 'After meals', phrase: 'after meals', speak: 'After meals' },
+        nuoc: { label: 'Drink plenty of water', phrase: 'drink plenty of water', speak: 'Drink plenty of water' }
+      },
+      mealBoth: 'before and after meals',
+      units: {
+        vien: { label: 'tablet', one: 'tablet', many: 'tablets', speak: 'tablet' },
+        giot: { label: 'drop', one: 'drop', many: 'drops', speak: 'drop' },
+        cai: { label: 'piece', one: 'piece', many: 'pieces', speak: 'piece' },
+        lan: { label: 'time', one: 'time', many: 'times', speak: 'time' },
+        ml: { label: 'ml', fixed: true, speak: 'milliliters' }
+      },
+      sites: {
+        mat: { label: 'eye', speak: 'eye' },
+        mui: { label: 'nose', speak: 'nose' },
+        mieng: { label: 'mouth', speak: 'mouth' },
+        tai: { label: 'ear', speak: 'ear' }
+      },
+      methods: {
+        uong: { label: 'Take', speak: 'Take' },
+        boi: { label: 'Apply', speak: 'Apply' },
+        nho: { label: 'Put in', speak: 'Put in', alt: 'Put in mouth', altSpeak: 'Put in mouth' }
+      },
+      stor: {
+        fridge: { label: 'Keep refrigerated (2–8°C)', speak: 'Keep refrigerated' },
+        room: { label: 'Store at room temp', speak: 'Store at room temperature' }
+      },
+      waterLine: 'Drink plenty of water.',
+      storSentence: { fridge: 'Keep refrigerated (2–8°C).', room: 'Store at room temperature.' },
+      wsBoth: { fridge: 'Drink plenty of water and keep it refrigerated (2–8°C).', room: 'Drink plenty of water and store it at room temperature.' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      var u = this.units[unit];
+      if (u.fixed) return (qty === 0.5 ? '0.5' : String(qty)) + ' ' + u.label;
+      if (qty === 0.5) return 'half a ' + u.one;
+      if (qty === 1) return '1 ' + u.one;
+      return String(qty) + ' ' + u.many;
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var sl = listOf(sites, 'label'), siteTxt = '';
+      for (var i = 0; i < sl.length; i++) sl[i] = 'the ' + sl[i];
+      siteTxt = this.join(sl);
+      var core;
+      if (verb === 'uong') core = 'take ' + (q || 'the medicine') + (siteTxt ? ' for ' + siteTxt : '');
+      else if (verb === 'boi') core = 'apply ' + (q || 'the medicine') + (siteTxt ? ' to ' + siteTxt : '');
+      else if (verb === 'nho') core = 'put ' + (q || 'the medicine') + (siteTxt ? ' into ' + siteTxt : '');
+      else if (verb === 'chovao') core = 'put ' + q + ' into ' + siteTxt;
+      else core = 'use ' + (q || 'the medicine') + (siteTxt ? ' for ' + siteTxt : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      var s = core;
+      if (timeTxt) s += ' ' + timeTxt;
+      if (mealTxt) s += (timeTxt ? ', ' : ' ') + mealTxt;
+      return capFirst(s);
+    };
+    PACKS.en = P;
+
+    /* ------------------------------------------------------------------
+       2) 🇨🇳 중국(간체) (zh)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'zh', locale: 'zh-CN', htmlLang: 'zh-CN', flag: '🇨🇳',
+      country: '중국(간체)', ko: '중국어(간체)', native: '简体中文',
+      en: 'Chinese Simplified China Mandarin', alias: '중국 중국어 간체 china mandarin zh-cn',
+      speech: ['zh-CN', 'zh-Hans', 'cmn-Hans-CN', 'zh'], dir: 'ltr', end: '。', allSep: '、',
+      greet: '您好！欢迎光临！',
+      tax: '要办理退税（Tax Free），请出示护照。',
+      taxTile: '请出示护照。',
+      price: '总共 {n} 韩元。', cur: '韩元', placeholder: '输入金额', half: '半',
+      panels: { time: '时间', meal: '饭前·饭后', qty: '数量', site: '部位', method: '用法', store: '保存', tax: 'Tax Free · 价格' },
+      times: {
+        sang: { label: '早上', phrase: '早上', speak: '早上' },
+        trua: { label: '中午', phrase: '中午', speak: '中午' },
+        toi: { label: '晚上', phrase: '晚上', speak: '晚上' },
+        ngu: { label: '睡前', phrase: '睡前', speak: '睡前' }
+      },
+      meal: {
+        truoc: { label: '饭前', phrase: '饭前', speak: '饭前' },
+        sau: { label: '饭后', phrase: '饭后', speak: '饭后' },
+        nuoc: { label: '多喝水', phrase: '多喝水', speak: '多喝水' }
+      },
+      mealBoth: '饭前和饭后',
+      units: {
+        vien: { label: '粒', speak: '粒' },
+        giot: { label: '滴', speak: '滴' },
+        cai: { label: '个', speak: '个' },
+        lan: { label: '次', speak: '次' },
+        ml: { label: '毫升', speak: '毫升' }
+      },
+      sites: {
+        mat: { label: '眼睛', speak: '眼睛' },
+        mui: { label: '鼻子', speak: '鼻子' },
+        mieng: { label: '嘴', speak: '嘴' },
+        tai: { label: '耳朵', speak: '耳朵' }
+      },
+      methods: {
+        uong: { label: '服用', speak: '服用' },
+        boi: { label: '涂抹', speak: '涂抹' },
+        nho: { label: '滴', speak: '滴', alt: '放入', altSpeak: '放入' }
+      },
+      stor: {
+        fridge: { label: '冷藏保存 (2–8°C)', speak: '冷藏保存' },
+        room: { label: '常温保存', speak: '常温保存' }
+      },
+      waterLine: '要多喝水。',
+      storSentence: { fridge: '冷藏保存（2–8°C）。', room: '常温保存。' },
+      wsBoth: { fridge: '要多喝水，并冷藏保存（2–8°C）。', room: '要多喝水，并常温保存。' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      return (qty === 0.5 ? '半' : String(qty)) + this.units[unit].label;
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var core;
+      if (verb === 'uong') core = '服用' + (q || '此药') + (siteTxt ? '（用于' + siteTxt + '）' : '');
+      else if (verb === 'boi') core = (siteTxt ? '在' + siteTxt + '涂抹' : '涂抹') + q;
+      else if (verb === 'nho') core = '滴' + (q || '药') + (siteTxt ? '到' + siteTxt + '里' : '');
+      else if (verb === 'chovao') core = '把' + q + '放入' + siteTxt + '里';
+      else core = '使用' + (q || '此药') + (siteTxt ? '，用于' + siteTxt : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      if (timeTxt && mealTxt) return timeTxt + '，' + mealTxt + core;
+      if (timeTxt) return timeTxt + '，' + core;
+      if (mealTxt) return mealTxt + core;
+      return core;
+    };
+    PACKS.zh = P;
+
+    /* ------------------------------------------------------------------
+       3) 🇹🇼 대만(번체) (tw)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'tw', locale: 'zh-TW', htmlLang: 'zh-TW', flag: '🇹🇼',
+      country: '대만(번체)', ko: '중국어(번체)', native: '繁體中文',
+      en: 'Chinese Traditional Taiwan', alias: '대만 중국어 번체 taiwan zh-tw traditional',
+      speech: ['zh-TW', 'zh-Hant', 'cmn-Hant-TW', 'zh'], dir: 'ltr', end: '。', allSep: '、',
+      greet: '您好！歡迎光臨！',
+      tax: '要辦理退稅（Tax Free），請出示護照。',
+      taxTile: '請出示護照。',
+      price: '總共 {n} 韓元。', cur: '韓元', placeholder: '輸入金額', half: '半',
+      panels: { time: '時間', meal: '飯前·飯後', qty: '數量', site: '部位', method: '用法', store: '保存', tax: 'Tax Free · 價格' },
+      times: {
+        sang: { label: '早上', phrase: '早上', speak: '早上' },
+        trua: { label: '中午', phrase: '中午', speak: '中午' },
+        toi: { label: '晚上', phrase: '晚上', speak: '晚上' },
+        ngu: { label: '睡前', phrase: '睡前', speak: '睡前' }
+      },
+      meal: {
+        truoc: { label: '飯前', phrase: '飯前', speak: '飯前' },
+        sau: { label: '飯後', phrase: '飯後', speak: '飯後' },
+        nuoc: { label: '多喝水', phrase: '多喝水', speak: '多喝水' }
+      },
+      mealBoth: '飯前和飯後',
+      units: {
+        vien: { label: '粒', speak: '粒' },
+        giot: { label: '滴', speak: '滴' },
+        cai: { label: '個', speak: '個' },
+        lan: { label: '次', speak: '次' },
+        ml: { label: '毫升', speak: '毫升' }
+      },
+      sites: {
+        mat: { label: '眼睛', speak: '眼睛' },
+        mui: { label: '鼻子', speak: '鼻子' },
+        mieng: { label: '嘴巴', speak: '嘴巴' },
+        tai: { label: '耳朵', speak: '耳朵' }
+      },
+      methods: {
+        uong: { label: '服用', speak: '服用' },
+        boi: { label: '塗抹', speak: '塗抹' },
+        nho: { label: '滴', speak: '滴', alt: '放入', altSpeak: '放入' }
+      },
+      stor: {
+        fridge: { label: '冷藏保存 (2–8°C)', speak: '冷藏保存' },
+        room: { label: '室溫保存', speak: '室溫保存' }
+      },
+      waterLine: '要多喝水。',
+      storSentence: { fridge: '冷藏保存（2–8°C）。', room: '室溫保存。' },
+      wsBoth: { fridge: '要多喝水，並冷藏保存（2–8°C）。', room: '要多喝水，並室溫保存。' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      return (qty === 0.5 ? '半' : String(qty)) + this.units[unit].label;
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var core;
+      if (verb === 'uong') core = '服用' + (q || '此藥') + (siteTxt ? '（用於' + siteTxt + '）' : '');
+      else if (verb === 'boi') core = (siteTxt ? '在' + siteTxt + '塗抹' : '塗抹') + q;
+      else if (verb === 'nho') core = '滴' + (q || '藥') + (siteTxt ? '到' + siteTxt + '裡' : '');
+      else if (verb === 'chovao') core = '把' + q + '放入' + siteTxt + '裡';
+      else core = '使用' + (q || '此藥') + (siteTxt ? '，用於' + siteTxt : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      if (timeTxt && mealTxt) return timeTxt + '，' + mealTxt + core;
+      if (timeTxt) return timeTxt + '，' + core;
+      if (mealTxt) return mealTxt + core;
+      return core;
+    };
+    PACKS.tw = P;
+
+    /* ------------------------------------------------------------------
+       4) 🇰🇭 캄보디아(크메르어) (km)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'km', locale: 'km-KH', htmlLang: 'km', flag: '🇰🇭',
+      country: '캄보디아', ko: '크메르어', native: 'ភាសាខ្មែរ',
+      en: 'Khmer Cambodia Cambodian', alias: '캄보디아 크메르 khmer cambodia',
+      speech: ['km-KH', 'km'], dir: 'ltr', end: '។', and: 'និង',
+      greet: 'សួស្តី! សូមស្វាគមន៍!',
+      tax: 'ដើម្បីធ្វើ Tax Free សូមបង្ហាញលិខិតឆ្លងដែន។',
+      taxTile: 'សូមបង្ហាញលិខិតឆ្លងដែន។',
+      price: 'សរុប {n} វ៉ុន។', cur: 'វ៉ុន', placeholder: 'បញ្ចូលចំនួនទឹកប្រាក់', half: 'កន្លះ',
+      panels: { time: 'ពេលវេលា', meal: 'មុន·ក្រោយអាហារ', qty: 'បរិមាណ', site: 'ទីតាំង', method: 'វិធីប្រើ', store: 'រក្សាទុក', tax: 'Tax Free · តម្លៃ' },
+      times: {
+        sang: { label: 'ព្រឹក', phrase: 'ព្រឹក', speak: 'ព្រឹក' },
+        trua: { label: 'ថ្ងៃត្រង់', phrase: 'ថ្ងៃត្រង់', speak: 'ថ្ងៃត្រង់' },
+        toi: { label: 'ល្ងាច', phrase: 'ល្ងាច', speak: 'ល្ងាច' },
+        ngu: { label: 'មុនគេង', phrase: 'មុនគេង', speak: 'មុនគេង' }
+      },
+      meal: {
+        truoc: { label: 'មុនអាហារ', phrase: 'មុនអាហារ', speak: 'មុនអាហារ' },
+        sau: { label: 'ក្រោយអាហារ', phrase: 'ក្រោយអាហារ', speak: 'ក្រោយអាហារ' },
+        nuoc: { label: 'ផឹកទឹកច្រើន', phrase: 'ផឹកទឹកច្រើន', speak: 'ផឹកទឹកច្រើន' }
+      },
+      mealBoth: 'មុន និងក្រោយអាហារ',
+      units: {
+        vien: { label: 'គ្រាប់', speak: 'គ្រាប់' },
+        giot: { label: 'ដំណក់', speak: 'ដំណក់' },
+        cai: { label: 'ដុំ', speak: 'ដុំ' },
+        lan: { label: 'ដង', speak: 'ដង' },
+        ml: { label: 'មល', speak: 'មីលីលីត្រ' }
+      },
+      sites: {
+        mat: { label: 'ភ្នែក', speak: 'ភ្នែក' },
+        mui: { label: 'ច្រមុះ', speak: 'ច្រមុះ' },
+        mieng: { label: 'មាត់', speak: 'មាត់' },
+        tai: { label: 'ត្រចៀក', speak: 'ត្រចៀក' }
+      },
+      methods: {
+        uong: { label: 'ញ៉ាំ', speak: 'ញ៉ាំ' },
+        boi: { label: 'លាប', speak: 'លាប' },
+        nho: { label: 'តក់', speak: 'តក់', alt: 'ដាក់', altSpeak: 'ដាក់' }
+      },
+      stor: {
+        fridge: { label: 'ទុកក្នុងធុងទឹកកក (2–8°C)', speak: 'ទុកក្នុងធុងទឹកកក' },
+        room: { label: 'ទុកនៅសីតុណ្ហភាពបន្ទប់', speak: 'ទុកនៅសីតុណ្ហភាពបន្ទប់' }
+      },
+      waterLine: 'ផឹកទឹកច្រើន។',
+      storSentence: { fridge: 'ទុកក្នុងធុងទឹកកក (2–8°C)។', room: 'ទុកនៅសីតុណ្ហភាពបន្ទប់។' },
+      wsBoth: { fridge: 'ផឹកទឹកច្រើន និងទុកក្នុងធុងទឹកកក (2–8°C)។', room: 'ផឹកទឹកច្រើន និងទុកនៅសីតុណ្ហភាពបន្ទប់។' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      return (qty === 0.5 ? 'កន្លះ' : String(qty)) + ' ' + this.units[unit].label;
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var core;
+      if (verb === 'uong') core = 'ញ៉ាំ ' + (q || 'ថ្នាំ') + (siteTxt ? ' សម្រាប់' + siteTxt : '');
+      else if (verb === 'boi') core = 'លាប ' + (q || 'ថ្នាំ') + (siteTxt ? ' លើ' + siteTxt : '');
+      else if (verb === 'nho') core = 'តក់ ' + (q || 'ថ្នាំ') + (siteTxt ? ' ចូល' + siteTxt : '');
+      else if (verb === 'chovao') core = 'ដាក់ ' + q + ' ចូល' + siteTxt;
+      else core = 'ប្រើ ' + (q || 'ថ្នាំ') + (siteTxt ? ' សម្រាប់' + siteTxt : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      var s = core;
+      if (timeTxt) s += ' ' + timeTxt;
+      if (mealTxt) s += (timeTxt ? ', ' : ' ') + mealTxt;
+      return s;
+    };
+    PACKS.km = P;
+
+    /* ------------------------------------------------------------------
+       5) 🇵🇭 필리핀(타갈로그/필리피노) (tl)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'tl', locale: 'fil-PH', htmlLang: 'fil', flag: '🇵🇭',
+      country: '필리핀', ko: '필리핀어', native: 'Filipino',
+      en: 'Filipino Tagalog Philippines', alias: '필리핀 필리피노 타갈로그 tagalog filipino pilipinas',
+      speech: ['fil-PH', 'tl-PH', 'fil', 'tl'], dir: 'ltr', end: '.', and: 'at',
+      greet: 'Magandang araw po! Welcome po!',
+      tax: 'Para sa Tax Free, pakita po ang pasaporte.',
+      taxTile: 'Pakita po ang pasaporte.',
+      price: 'Kabuuan {n} won.', cur: 'won', placeholder: 'Ilagay ang halaga', half: 'kalahati',
+      panels: { time: 'Oras', meal: 'Bago·pagkatapos kumain', qty: 'Dami', site: 'Bahagi ng katawan', method: 'Paraan', store: 'Pag-iimbak', tax: 'Tax Free · Presyo' },
+      times: {
+        sang: { label: 'Umaga', phrase: 'tuwing umaga', speak: 'Umaga' },
+        trua: { label: 'Tanghali', phrase: 'tuwing tanghali', speak: 'Tanghali' },
+        toi: { label: 'Gabi', phrase: 'tuwing gabi', speak: 'Gabi' },
+        ngu: { label: 'Bago matulog', phrase: 'bago matulog', speak: 'Bago matulog' }
+      },
+      meal: {
+        truoc: { label: 'Bago kumain', phrase: 'bago kumain', speak: 'Bago kumain' },
+        sau: { label: 'Pagkatapos kumain', phrase: 'pagkatapos kumain', speak: 'Pagkatapos kumain' },
+        nuoc: { label: 'Uminom ng maraming tubig', phrase: 'uminom ng maraming tubig', speak: 'Uminom ng maraming tubig' }
+      },
+      mealBoth: 'bago at pagkatapos kumain',
+      units: {
+        vien: { label: 'tableta', speak: 'tableta' },
+        giot: { label: 'patak', speak: 'patak' },
+        cai: { label: 'piraso', speak: 'piraso' },
+        lan: { label: 'beses', speak: 'beses' },
+        ml: { label: 'ml', speak: 'mililitro' }
+      },
+      sites: {
+        mat: { label: 'mata', speak: 'mata' },
+        mui: { label: 'ilong', speak: 'ilong' },
+        mieng: { label: 'bibig', speak: 'bibig' },
+        tai: { label: 'tainga', speak: 'tainga' }
+      },
+      methods: {
+        uong: { label: 'Inumin', speak: 'Inumin' },
+        boi: { label: 'Ipahid', speak: 'Ipahid' },
+        nho: { label: 'Patakan', speak: 'Patakan', alt: 'Ilagay', altSpeak: 'Ilagay' }
+      },
+      stor: {
+        fridge: { label: 'Itago sa refrigerator (2–8°C)', speak: 'Itago sa refrigerator' },
+        room: { label: 'Itago sa temperatura ng kuwarto', speak: 'Itago sa temperatura ng kuwarto' }
+      },
+      waterLine: 'Uminom ng maraming tubig.',
+      storSentence: { fridge: 'Itago sa refrigerator (2–8°C).', room: 'Itago sa temperatura ng kuwarto.' },
+      wsBoth: { fridge: 'Uminom ng maraming tubig at itago sa refrigerator (2–8°C).', room: 'Uminom ng maraming tubig at itago sa temperatura ng kuwarto.' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      var u = this.units[unit];
+      if (qty === 0.5) return 'kalahating ' + u.label;
+      return String(qty) + ' ' + u.label;
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var core;
+      if (verb === 'uong') core = 'Uminom ng ' + (q || 'gamot') + (siteTxt ? ' para sa ' + siteTxt : '');
+      else if (verb === 'boi') core = 'Ipahid ang ' + (q || 'gamot') + (siteTxt ? ' sa ' + siteTxt : '');
+      else if (verb === 'nho') core = 'Patakan ng ' + (q || 'gamot') + (siteTxt ? ' ang ' + siteTxt : '');
+      else if (verb === 'chovao') core = 'Ilagay ang ' + q + ' sa ' + siteTxt;
+      else core = 'Gamitin ang ' + (q || 'gamot') + (siteTxt ? ' sa ' + siteTxt : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      var s = core;
+      if (timeTxt) s += ' ' + timeTxt;
+      if (mealTxt) s += (timeTxt ? ', ' : ' ') + mealTxt;
+      return s;
+    };
+    PACKS.tl = P;
+
+    /* ------------------------------------------------------------------
+       6) 🇹🇭 태국 (th)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'th', locale: 'th-TH', htmlLang: 'th', flag: '🇹🇭',
+      country: '태국', ko: '태국어', native: 'ภาษาไทย',
+      en: 'Thai Thailand', alias: '태국 타이 thai thailand',
+      speech: ['th-TH', 'th'], dir: 'ltr', end: '', and: 'และ',
+      greet: 'สวัสดีค่ะ/ครับ ยินดีต้อนรับ',
+      tax: 'หากต้องการทำ Tax Free กรุณาแสดงหนังสือเดินทาง',
+      taxTile: 'กรุณาแสดงหนังสือเดินทาง',
+      price: 'ราคารวม {n} วอน', cur: 'วอน', placeholder: 'ใส่จำนวนเงิน', half: 'ครึ่ง',
+      panels: { time: 'เวลา', meal: 'ก่อน·หลังอาหาร', qty: 'จำนวน', site: 'ตำแหน่ง', method: 'วิธีใช้', store: 'การเก็บรักษา', tax: 'Tax Free · ราคา' },
+      times: {
+        sang: { label: 'เช้า', phrase: 'เช้า', speak: 'เช้า' },
+        trua: { label: 'กลางวัน', phrase: 'กลางวัน', speak: 'กลางวัน' },
+        toi: { label: 'เย็น', phrase: 'เย็น', speak: 'เย็น' },
+        ngu: { label: 'ก่อนนอน', phrase: 'ก่อนนอน', speak: 'ก่อนนอน' }
+      },
+      meal: {
+        truoc: { label: 'ก่อนอาหาร', phrase: 'ก่อนอาหาร', speak: 'ก่อนอาหาร' },
+        sau: { label: 'หลังอาหาร', phrase: 'หลังอาหาร', speak: 'หลังอาหาร' },
+        nuoc: { label: 'ดื่มน้ำมากๆ', phrase: 'ดื่มน้ำมากๆ', speak: 'ดื่มน้ำมากๆ' }
+      },
+      mealBoth: 'ก่อนและหลังอาหาร',
+      units: {
+        vien: { label: 'เม็ด', speak: 'เม็ด' },
+        giot: { label: 'หยด', speak: 'หยด' },
+        cai: { label: 'ชิ้น', speak: 'ชิ้น' },
+        lan: { label: 'ครั้ง', speak: 'ครั้ง' },
+        ml: { label: 'มล.', speak: 'มิลลิลิตร' }
+      },
+      sites: {
+        mat: { label: 'ตา', speak: 'ตา' },
+        mui: { label: 'จมูก', speak: 'จมูก' },
+        mieng: { label: 'ปาก', speak: 'ปาก' },
+        tai: { label: 'หู', speak: 'หู' }
+      },
+      methods: {
+        uong: { label: 'ทาน', speak: 'ทาน' },
+        boi: { label: 'ทา', speak: 'ทา' },
+        nho: { label: 'หยอด', speak: 'หยอด', alt: 'ใส่ปาก', altSpeak: 'ใส่ปาก' }
+      },
+      stor: {
+        fridge: { label: 'เก็บในตู้เย็น (2–8°C)', speak: 'เก็บในตู้เย็น' },
+        room: { label: 'เก็บที่อุณหภูมิห้อง', speak: 'เก็บที่อุณหภูมิห้อง' }
+      },
+      waterLine: 'ดื่มน้ำมากๆ',
+      storSentence: { fridge: 'เก็บในตู้เย็น (2–8°C)', room: 'เก็บที่อุณหภูมิห้อง' },
+      wsBoth: { fridge: 'ดื่มน้ำมากๆ และเก็บในตู้เย็น (2–8°C)', room: 'ดื่มน้ำมากๆ และเก็บที่อุณหภูมิห้อง' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      var u = this.units[unit];
+      if (qty === 0.5) return 'ครึ่ง' + u.label;
+      return String(qty) + ' ' + u.label;
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var core;
+      if (verb === 'uong') core = 'ทาน ' + (q || 'ยา') + (siteTxt ? ' สำหรับ' + siteTxt : '');
+      else if (verb === 'boi') core = 'ทา ' + (q || 'ยา') + (siteTxt ? ' ที่' + siteTxt : '');
+      else if (verb === 'nho') core = 'หยอด ' + (q || 'ยา') + (siteTxt ? ' ที่' + siteTxt : '');
+      else if (verb === 'chovao') core = 'ใส่ ' + q + ' เข้า' + siteTxt;
+      else core = 'ใช้ ' + (q || 'ยา') + (siteTxt ? ' ที่' + siteTxt : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      var s = core;
+      if (timeTxt) s += ' ' + timeTxt;
+      if (mealTxt) s += (timeTxt ? ' ' : ' ') + mealTxt;
+      return s;
+    };
+    PACKS.th = P;
+
+    /* ------------------------------------------------------------------
+       7) 🇮🇳 인도(힌디어) (hi)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'hi', locale: 'hi-IN', htmlLang: 'hi', flag: '🇮🇳',
+      country: '인도', ko: '힌디어', native: 'हिन्दी',
+      en: 'Hindi India', alias: '인도 힌디어 hindi india',
+      speech: ['hi-IN', 'hi'], dir: 'ltr', end: '।', and: 'और',
+      greet: 'नमस्ते! स्वागत है!',
+      tax: 'Tax Free के लिए कृपया अपना पासपोर्ट दिखाएँ।',
+      taxTile: 'कृपया पासपोर्ट दिखाएँ।',
+      price: 'कुल {n} वॉन।', cur: 'वॉन', placeholder: 'राशि लिखें', half: 'आधी',
+      panels: { time: 'समय', meal: 'भोजन से पहले·बाद', qty: 'मात्रा', site: 'शरीर का भाग', method: 'तरीका', store: 'भंडारण', tax: 'Tax Free · कीमत' },
+      times: {
+        sang: { label: 'सुबह', phrase: 'सुबह', speak: 'सुबह' },
+        trua: { label: 'दोपहर', phrase: 'दोपहर', speak: 'दोपहर' },
+        toi: { label: 'शाम', phrase: 'शाम', speak: 'शाम' },
+        ngu: { label: 'सोने से पहले', phrase: 'सोने से पहले', speak: 'सोने से पहले', noKo: true }
+      },
+      meal: {
+        truoc: { label: 'भोजन से पहले', phrase: 'भोजन से पहले', speak: 'भोजन से पहले' },
+        sau: { label: 'भोजन के बाद', phrase: 'भोजन के बाद', speak: 'भोजन के बाद' },
+        nuoc: { label: 'खूब पानी पिएँ', phrase: 'खूब पानी पिएँ', speak: 'खूब पानी पिएँ' }
+      },
+      mealBoth: 'भोजन से पहले और बाद में',
+      units: {
+        vien: { label: 'गोली', many: 'गोलियाँ', halfWord: 'आधी', speak: 'गोली' },
+        giot: { label: 'बूँद', many: 'बूँदें', halfWord: 'आधी', speak: 'बूँद' },
+        cai: { label: 'टुकड़ा', many: 'टुकड़े', halfWord: 'आधा', speak: 'टुकड़ा' },
+        lan: { label: 'बार', many: 'बार', halfWord: 'आधी', speak: 'बार' },
+        ml: { label: 'मि.ली.', many: 'मि.ली.', speak: 'मिलीलीटर' }
+      },
+      sites: {
+        mat: { label: 'आँख', in: 'आँख में', speak: 'आँख' },
+        mui: { label: 'नाक', in: 'नाक में', speak: 'नाक' },
+        mieng: { label: 'मुँह', in: 'मुँह में', speak: 'मुँह' },
+        tai: { label: 'कान', in: 'कान में', speak: 'कान' }
+      },
+      methods: {
+        uong: { label: 'लें', speak: 'लें' },
+        boi: { label: 'लगाएँ', speak: 'लगाएँ' },
+        nho: { label: 'डालें', speak: 'डालें', alt: 'मुँह में रखें', altSpeak: 'मुँह में रखें' }
+      },
+      stor: {
+        fridge: { label: 'फ़्रिज में रखें (2–8°C)', speak: 'फ़्रिज में रखें' },
+        room: { label: 'सामान्य तापमान पर रखें', speak: 'सामान्य तापमान पर रखें' }
+      },
+      waterLine: 'खूब पानी पिएँ।',
+      storSentence: { fridge: 'फ़्रिज में रखें (2–8°C)।', room: 'सामान्य तापमान पर रखें।' },
+      wsBoth: { fridge: 'खूब पानी पिएँ और फ़्रिज में रखें (2–8°C)।', room: 'खूब पानी पिएँ और सामान्य तापमान पर रखें।' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      var u = this.units[unit];
+      if (qty === 0.5) return (u.halfWord ? u.halfWord : '0.5') + ' ' + u.label;
+      if (qty === 1) return '1 ' + u.label;
+      return String(qty) + ' ' + (u.many || u.label);
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var siteIn = this.join(listOf(sites, 'in'));
+      var core;
+      if (verb === 'uong') core = (q || 'दवा') + ' लें' + (siteTxt ? ' (' + siteTxt + ' के लिए)' : '');
+      else if (verb === 'boi') core = (siteIn ? siteIn + ' ' : '') + q + ' लगाएँ';
+      else if (verb === 'nho') core = siteIn + ' ' + q + ' डालें';
+      else if (verb === 'chovao') core = siteIn + ' ' + q + ' रखें';
+      else core = (q || 'दवा') + ' इस्तेमाल करें' + (siteTxt ? ' (' + siteTxt + ' के लिए)' : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal), anyNoKo = false;
+      for (var i = 0; i < times.length; i++) if (times[i].noKo) anyNoKo = true;
+      if (timeTxt && !anyNoKo) timeTxt += ' को';
+      var parts = [];
+      if (timeTxt) parts.push(timeTxt);
+      if (mealTxt) parts.push(mealTxt);
+      parts.push(core);
+      return parts.join(' ');
+    };
+    PACKS.hi = P;
+
+    /* ------------------------------------------------------------------
+       8) 🇮🇩 인도네시아 (id)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'id', locale: 'id-ID', htmlLang: 'id', flag: '🇮🇩',
+      country: '인도네시아', ko: '인도네시아어', native: 'Bahasa Indonesia',
+      en: 'Indonesian Indonesia', alias: '인도네시아 bahasa indonesia indonesian',
+      speech: ['id-ID', 'in-ID', 'id', 'in'], dir: 'ltr', end: '.', and: 'dan',
+      greet: 'Halo, selamat datang!',
+      tax: 'Untuk Tax Free, mohon tunjukkan paspor.',
+      taxTile: 'Tunjukkan paspor.',
+      price: 'Total {n} won.', cur: 'won', placeholder: 'Masukkan jumlah', half: 'setengah',
+      panels: { time: 'Waktu', meal: 'Sebelum·sesudah makan', qty: 'Jumlah', site: 'Bagian tubuh', method: 'Cara pakai', store: 'Penyimpanan', tax: 'Tax Free · Harga' },
+      times: {
+        sang: { label: 'Pagi', phrase: 'pagi', speak: 'Pagi' },
+        trua: { label: 'Siang', phrase: 'siang', speak: 'Siang' },
+        toi: { label: 'Malam', phrase: 'malam', speak: 'Malam' },
+        ngu: { label: 'Sebelum tidur', phrase: 'sebelum tidur', speak: 'Sebelum tidur' }
+      },
+      meal: {
+        truoc: { label: 'Sebelum makan', phrase: 'sebelum makan', speak: 'Sebelum makan' },
+        sau: { label: 'Sesudah makan', phrase: 'sesudah makan', speak: 'Sesudah makan' },
+        nuoc: { label: 'Minum banyak air', phrase: 'minum banyak air', speak: 'Minum banyak air' }
+      },
+      mealBoth: 'sebelum dan sesudah makan',
+      units: {
+        vien: { label: 'tablet', speak: 'tablet' },
+        giot: { label: 'tetes', speak: 'tetes' },
+        cai: { label: 'buah', speak: 'buah' },
+        lan: { label: 'kali', speak: 'kali' },
+        ml: { label: 'ml', speak: 'mililiter' }
+      },
+      sites: {
+        mat: { label: 'mata', speak: 'mata' },
+        mui: { label: 'hidung', speak: 'hidung' },
+        mieng: { label: 'mulut', speak: 'mulut' },
+        tai: { label: 'telinga', speak: 'telinga' }
+      },
+      methods: {
+        uong: { label: 'Minum', speak: 'Minum' },
+        boi: { label: 'Oleskan', speak: 'Oleskan' },
+        nho: { label: 'Teteskan', speak: 'Teteskan', alt: 'Masukkan', altSpeak: 'Masukkan' }
+      },
+      stor: {
+        fridge: { label: 'Simpan di kulkas (2–8°C)', speak: 'Simpan di kulkas' },
+        room: { label: 'Simpan di suhu ruangan', speak: 'Simpan di suhu ruangan' }
+      },
+      waterLine: 'Minum banyak air.',
+      storSentence: { fridge: 'Simpan di kulkas (2–8°C).', room: 'Simpan di suhu ruangan.' },
+      wsBoth: { fridge: 'Minum banyak air dan simpan di kulkas (2–8°C).', room: 'Minum banyak air dan simpan di suhu ruangan.' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      var u = this.units[unit];
+      if (qty === 0.5) return 'setengah ' + u.label;
+      return String(qty) + ' ' + u.label;
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var core;
+      if (verb === 'uong') core = 'Minum ' + (q || 'obat') + (siteTxt ? ' untuk ' + siteTxt : '');
+      else if (verb === 'boi') core = 'Oleskan ' + (q || 'obat') + (siteTxt ? ' di ' + siteTxt : '');
+      else if (verb === 'nho') core = 'Teteskan ' + (q || 'obat') + (siteTxt ? ' ke ' + siteTxt : '');
+      else if (verb === 'chovao') core = 'Masukkan ' + q + ' ke ' + siteTxt;
+      else core = 'Pakai ' + (q || 'obat') + (siteTxt ? ' untuk ' + siteTxt : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      var s = core;
+      if (timeTxt) s += ' ' + timeTxt;
+      if (mealTxt) s += (timeTxt ? ', ' : ' ') + mealTxt;
+      return s;
+    };
+    PACKS.id = P;
+
+    /* ------------------------------------------------------------------
+       9) 🇷🇺 러시아 (ru)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'ru', locale: 'ru-RU', htmlLang: 'ru', flag: '🇷🇺',
+      country: '러시아', ko: '러시아어', native: 'Русский',
+      en: 'Russian Russia', alias: '러시아 러시아어 russian rossiya',
+      speech: ['ru-RU', 'ru'], dir: 'ltr', end: '.', and: 'и',
+      greet: 'Здравствуйте! Добро пожаловать!',
+      tax: 'Для оформления Tax Free, пожалуйста, покажите паспорт.',
+      taxTile: 'Покажите паспорт.',
+      price: 'Итого {n} вон.', cur: 'вон', placeholder: 'Введите сумму', half: 'половина',
+      panels: { time: 'Время', meal: 'До·после еды', qty: 'Количество', site: 'Место', method: 'Способ', store: 'Хранение', tax: 'Tax Free · Цена' },
+      times: {
+        sang: { label: 'Утром', phrase: 'утром', speak: 'Утром' },
+        trua: { label: 'Днём', phrase: 'днём', speak: 'Днём' },
+        toi: { label: 'Вечером', phrase: 'вечером', speak: 'Вечером' },
+        ngu: { label: 'Перед сном', phrase: 'перед сном', speak: 'Перед сном' }
+      },
+      meal: {
+        truoc: { label: 'До еды', phrase: 'до еды', speak: 'До еды' },
+        sau: { label: 'После еды', phrase: 'после еды', speak: 'После еды' },
+        nuoc: { label: 'Пить больше воды', phrase: 'пить больше воды', speak: 'Пейте больше воды' }
+      },
+      mealBoth: 'до и после еды',
+      units: {
+        vien: { label: 'таблетка', one: 'таблетку', few: 'таблетки', many: 'таблеток', speak: 'таблетка' },
+        giot: { label: 'капля', one: 'каплю', few: 'капли', many: 'капель', speak: 'капля' },
+        cai: { label: 'штука', one: 'штуку', few: 'штуки', many: 'штук', speak: 'штука' },
+        lan: { label: 'раз', one: 'раз', few: 'раза', many: 'раз', speak: 'раз' },
+        ml: { label: 'мл', one: 'мл', few: 'мл', many: 'мл', speak: 'миллилитров' }
+      },
+      sites: {
+        mat: { label: 'глаз', in: 'в глаз', speak: 'глаз' },
+        mui: { label: 'нос', in: 'в нос', speak: 'нос' },
+        mieng: { label: 'рот', in: 'в рот', speak: 'рот' },
+        tai: { label: 'ухо', in: 'в ухо', speak: 'ухо' }
+      },
+      methods: {
+        uong: { label: 'Принимать', speak: 'Принимать' },
+        boi: { label: 'Наносить', speak: 'Наносить' },
+        nho: { label: 'Закапать', speak: 'Закапать', alt: 'Положить в рот', altSpeak: 'Положить в рот' }
+      },
+      stor: {
+        fridge: { label: 'Хранить в холодильнике (2–8°C)', speak: 'Хранить в холодильнике' },
+        room: { label: 'Хранить при комнатной температуре', speak: 'Хранить при комнатной температуре' }
+      },
+      waterLine: 'Пейте больше воды.',
+      storSentence: { fridge: 'Хранить в холодильнике (2–8°C).', room: 'Хранить при комнатной температуре.' },
+      wsBoth: { fridge: 'Пейте больше воды и храните в холодильнике (2–8°C).', room: 'Пейте больше воды и храните при комнатной температуре.' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      var u = this.units[unit];
+      if (unit === 'ml') return String(qty).replace('.', ',') + ' ' + u.label;
+      if (qty === 0.5) return '0,5 ' + u.few;
+      var n = Math.floor(qty);
+      var mod10 = n % 10, mod100 = n % 100;
+      var form;
+      if (mod10 === 1 && mod100 !== 11) form = u.one;
+      else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) form = u.few;
+      else form = u.many;
+      return n + ' ' + form;
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var siteIn = this.join(listOf(sites, 'in'));
+      var core;
+      if (verb === 'uong') core = 'Принимать ' + (q || 'лекарство') + (siteTxt ? ' (' + siteTxt + ')' : '');
+      else if (verb === 'boi') core = 'Наносить ' + (q || 'лекарство') + (siteTxt ? ' на ' + siteTxt : '');
+      else if (verb === 'nho') core = 'Закапать ' + (q || 'лекарство') + (siteIn ? ' ' + siteIn : '');
+      else if (verb === 'chovao') core = 'Положить ' + q + ' ' + siteIn;
+      else core = 'Использовать ' + (q || 'лекарство') + (siteTxt ? ' (' + siteTxt + ')' : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      var s = core;
+      if (timeTxt) s += ' ' + timeTxt;
+      if (mealTxt) s += (timeTxt ? ', ' : ' ') + mealTxt;
+      return s;
+    };
+    PACKS.ru = P;
+
+    /* ------------------------------------------------------------------
+       10) 🇧🇩 방글라데시(벵골어) (bn)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'bn', locale: 'bn-BD', htmlLang: 'bn', flag: '🇧🇩',
+      country: '방글라데시', ko: '벵골어', native: 'বাংলা',
+      en: 'Bengali Bangla Bangladesh', alias: '방글라데시 벵골어 벵골 bangla bengali',
+      speech: ['bn-BD', 'bn-IN', 'bn'], dir: 'ltr', end: '।', and: 'ও',
+      greet: 'নমস্কার! স্বাগতম!',
+      tax: 'Tax Free-এর জন্য অনুগ্রহ করে পাসপোর্ট দেখান।',
+      taxTile: 'পাসপোর্ট দেখান।',
+      price: 'মোট {n} ওন।', cur: 'ওন', placeholder: 'টাকার পরিমাণ লিখুন', half: 'অর্ধেক',
+      panels: { time: 'সময়', meal: 'খাবারের আগে·পরে', qty: 'পরিমাণ', site: 'শরীরের স্থান', method: 'ব্যবহারের নিয়ম', store: 'সংরক্ষণ', tax: 'Tax Free · দাম' },
+      times: {
+        sang: { label: 'সকাল', phrase: 'সকাল', speak: 'সকাল' },
+        trua: { label: 'দুপুর', phrase: 'দুপুর', speak: 'দুপুর' },
+        toi: { label: 'সন্ধ্যা', phrase: 'সন্ধ্যা', speak: 'সন্ধ্যা' },
+        ngu: { label: 'ঘুমানোর আগে', phrase: 'ঘুমানোর আগে', speak: 'ঘুমানোর আগে' }
+      },
+      meal: {
+        truoc: { label: 'খাবারের আগে', phrase: 'খাবারের আগে', speak: 'খাবারের আগে' },
+        sau: { label: 'খাবারের পরে', phrase: 'খাবারের পরে', speak: 'খাবারের পরে' },
+        nuoc: { label: 'প্রচুর পানি পান করুন', phrase: 'প্রচুর পানি পান করুন', speak: 'প্রচুর পানি পান করুন' }
+      },
+      mealBoth: 'খাবারের আগে ও পরে',
+      units: {
+        vien: { label: 'ট্যাবলেট', speak: 'ট্যাবলেট' },
+        giot: { label: 'ফোঁটা', speak: 'ফোঁটা' },
+        cai: { label: 'পিস', speak: 'পিস' },
+        lan: { label: 'বার', speak: 'বার' },
+        ml: { label: 'মিলি', speak: 'মিলিলিটার' }
+      },
+      sites: {
+        mat: { label: 'চোখ', in: 'চোখে', speak: 'চোখ' },
+        mui: { label: 'নাক', in: 'নাকে', speak: 'নাক' },
+        mieng: { label: 'মুখ', in: 'মুখে', speak: 'মুখ' },
+        tai: { label: 'কান', in: 'কানে', speak: 'কান' }
+      },
+      methods: {
+        uong: { label: 'খান', speak: 'খান' },
+        boi: { label: 'লাগান', speak: 'লাগান' },
+        nho: { label: 'দিন', speak: 'দিন', alt: 'মুখে দিন', altSpeak: 'মুখে দিন' }
+      },
+      stor: {
+        fridge: { label: 'ফ্রিজে রাখুন (2–8°C)', speak: 'ফ্রিজে রাখুন' },
+        room: { label: 'স্বাভাবিক তাপমাত্রায় রাখুন', speak: 'স্বাভাবিক তাপমাত্রায় রাখুন' }
+      },
+      waterLine: 'প্রচুর পানি পান করুন।',
+      storSentence: { fridge: 'ফ্রিজে রাখুন (2–8°C)।', room: 'স্বাভাবিক তাপমাত্রায় রাখুন।' },
+      wsBoth: { fridge: 'প্রচুর পানি পান করুন এবং ফ্রিজে রাখুন (2–8°C)।', room: 'প্রচুর পানি পান করুন এবং স্বাভাবিক তাপমাত্রায় রাখুন।' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      var u = this.units[unit];
+      if (qty === 0.5) return 'অর্ধেক ' + u.label;
+      return String(qty) + ' ' + (u.many || u.label);
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var siteIn = this.join(listOf(sites, 'in'));
+      var core;
+      if (verb === 'uong') core = (q || 'ঔষধ') + ' খান' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      else if (verb === 'boi') core = siteIn + ' ' + q + ' লাগান';
+      else if (verb === 'nho') core = siteIn + ' ' + q + ' দিন';
+      else if (verb === 'chovao') core = siteIn + ' ' + q + ' দিন';
+      else core = (q || 'ঔষধ') + ' ব্যবহার করুন' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      var when = (timeTxt && mealTxt) ? (timeTxt + ' ' + mealTxt) : (timeTxt || mealTxt);
+      return when ? when + ' ' + core : core;
+    };
+    PACKS.bn = P;
+
+    /* ------------------------------------------------------------------
+       11) 🇵🇰 파키스탄(우르두어) (ur) — RTL (오른쪽 → 왼쪽)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'ur', locale: 'ur-PK', htmlLang: 'ur', flag: '🇵🇰',
+      country: '파키스탄', ko: '우르두어', native: 'اردو',
+      en: 'Urdu Pakistan', alias: '파키스탄 우르두어 urdu pakistan',
+      speech: ['ur-PK', 'ur-IN', 'ur'], dir: 'rtl', end: '۔', and: 'اور',
+      greet: 'السلام علیکم! خوش آمدید!',
+      tax: 'Tax Free کے لیے براہ کرم پاسپورٹ دکھائیں۔',
+      taxTile: 'پاسپورٹ دکھائیں۔',
+      price: 'کل {n} وون۔', cur: 'وون', placeholder: 'رقم لکھیں', half: 'آدھی',
+      panels: { time: 'وقت', meal: 'کھانے سے پہلے·بعد', qty: 'مقدار', site: 'جگہ', method: 'استعمال کا طریقہ', store: 'اسٹوریج', tax: 'Tax Free · قیمت' },
+      times: {
+        sang: { label: 'صبح', phrase: 'صبح', speak: 'صبح' },
+        trua: { label: 'دوپہر', phrase: 'دوپہر', speak: 'دوپہر' },
+        toi: { label: 'شام', phrase: 'شام', speak: 'شام' },
+        ngu: { label: 'سونے سے پہلے', phrase: 'سونے سے پہلے', speak: 'سونے سے پہلے' }
+      },
+      meal: {
+        truoc: { label: 'کھانے سے پہلے', phrase: 'کھانے سے پہلے', speak: 'کھانے سے پہلے' },
+        sau: { label: 'کھانے کے بعد', phrase: 'کھانے کے بعد', speak: 'کھانے کے بعد' },
+        nuoc: { label: 'زیادہ پانی پیئیں', phrase: 'زیادہ پانی پیئیں', speak: 'زیادہ پانی پیئیں' }
+      },
+      mealBoth: 'کھانے سے پہلے اور بعد میں',
+      units: {
+        vien: { label: 'گولی', many: 'گولیاں', speak: 'گولی' },
+        giot: { label: 'قطرہ', many: 'قطرے', speak: 'قطرہ' },
+        cai: { label: 'عدد', many: 'عدد', speak: 'عدد' },
+        lan: { label: 'بار', many: 'بار', speak: 'بار' },
+        ml: { label: 'ایم ایل', many: 'ایم ایل', speak: 'ملی لیٹر' }
+      },
+      sites: {
+        mat: { label: 'آنکھ', in: 'آنکھ میں', speak: 'آنکھ' },
+        mui: { label: 'ناک', in: 'ناک میں', speak: 'ناک' },
+        mieng: { label: 'منہ', in: 'منہ میں', speak: 'منہ' },
+        tai: { label: 'کان', in: 'کان میں', speak: 'کان' }
+      },
+      methods: {
+        uong: { label: 'لیں', speak: 'لیں' },
+        boi: { label: 'لگائیں', speak: 'لگائیں' },
+        nho: { label: 'ڈالیں', speak: 'ڈالیں', alt: 'منہ میں رکھیں', altSpeak: 'منہ میں رکھیں' }
+      },
+      stor: {
+        fridge: { label: 'فریج میں رکھیں (\u20662–8°C\u2069)', speak: 'فریج میں رکھیں' },
+        room: { label: 'کمرے کے درجہ حرارت پر رکھیں', speak: 'کمرے کے درجہ حرارت پر رکھیں' }
+      },
+      waterLine: 'زیادہ پانی پیئیں۔',
+      storSentence: { fridge: 'فریج میں رکھیں (\u20662–8°C\u2069)۔', room: 'کمرے کے درجہ حرارت پر رکھیں۔' },
+      wsBoth: { fridge: 'زیادہ پانی پیئیں اور فریج میں رکھیں (\u20662–8°C\u2069)۔', room: 'زیادہ پانی پیئیں اور کمرے کے درجہ حرارت پر رکھیں۔' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      var u = this.units[unit];
+      if (qty === 0.5) return 'آدھی ' + u.label;
+      if (qty === 1) return '1 ' + u.label;
+      return String(qty) + ' ' + (u.many || u.label);
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var siteIn = this.join(listOf(sites, 'in'));
+      var core;
+      if (verb === 'uong') core = (q || 'دوا') + ' لیں' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      else if (verb === 'boi') core = siteIn + ' ' + q + ' لگائیں';
+      else if (verb === 'nho') core = siteIn + ' ' + q + ' ڈالیں';
+      else if (verb === 'chovao') core = siteIn + ' ' + q + ' رکھیں';
+      else core = (q || 'دوا') + ' استعمال کریں' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      var when = (timeTxt && mealTxt) ? (timeTxt + '، ' + mealTxt) : (timeTxt || mealTxt);
+      return when ? when + ' ' + core : core;
+    };
+    PACKS.ur = P;
+
+    /* ------------------------------------------------------------------
+       12) 🇺🇿 우즈베키스탄(우즈베크어) (uz)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'uz', locale: 'uz-UZ', htmlLang: 'uz', flag: '🇺🇿',
+      country: '우즈베키스탄', ko: '우즈베크어', native: 'Oʻzbekcha',
+      en: 'Uzbek Uzbekistan', alias: '우즈베키스탄 우즈벡 uzbek uzbekistan',
+      speech: ['uz-UZ', 'uz'], dir: 'ltr', end: '.', and: 'va',
+      greet: 'Assalomu alaykum! Xush kelibsiz!',
+      tax: 'Tax Free uchun pasportni ko‘rsating.',
+      taxTile: 'Pasportni ko‘rsating.',
+      price: 'Jami {n} von.', cur: 'von', placeholder: 'Summani kiriting', half: 'yarim',
+      panels: { time: 'Vaqt', meal: 'Ovqatdan oldin·keyin', qty: 'Miqdor', site: 'Joyi', method: 'Qo‘llash usuli', store: 'Saqlash', tax: 'Tax Free · Narx' },
+      times: {
+        sang: { label: 'Ertalab', phrase: 'ertalab', speak: 'Ertalab' },
+        trua: { label: 'Tushlikda', phrase: 'tushlikda', speak: 'Tushlikda' },
+        toi: { label: 'Kechqurun', phrase: 'kechqurun', speak: 'Kechqurun' },
+        ngu: { label: 'Uxlashdan oldin', phrase: 'uxlashdan oldin', speak: 'Uxlashdan oldin' }
+      },
+      meal: {
+        truoc: { label: 'Ovqatdan oldin', phrase: 'ovqatdan oldin', speak: 'Ovqatdan oldin' },
+        sau: { label: 'Ovqatdan keyin', phrase: 'ovqatdan keyin', speak: 'Ovqatdan keyin' },
+        nuoc: { label: 'Ko‘p suv iching', phrase: 'ko‘p suv iching', speak: 'Ko‘p suv iching' }
+      },
+      mealBoth: 'ovqatdan oldin va keyin',
+      units: {
+        vien: { label: 'tabletka', speak: 'tabletka' },
+        giot: { label: 'tomchi', speak: 'tomchi' },
+        cai: { label: 'dona', speak: 'dona' },
+        lan: { label: 'marta', speak: 'marta' },
+        ml: { label: 'ml', speak: 'mililitr' }
+      },
+      sites: {
+        mat: { label: 'ko‘z', to: 'ko‘zga', speak: 'ko‘z' },
+        mui: { label: 'burun', to: 'burunga', speak: 'burun' },
+        mieng: { label: 'og‘iz', to: 'og‘izga', speak: 'og‘iz' },
+        tai: { label: 'quloq', to: 'quloqqa', speak: 'quloq' }
+      },
+      methods: {
+        uong: { label: 'Iching', speak: 'Iching' },
+        boi: { label: 'Suring', speak: 'Suring' },
+        nho: { label: 'Tomizing', speak: 'Tomizing', alt: 'Og‘izga soling', altSpeak: 'Og‘izga soling' }
+      },
+      stor: {
+        fridge: { label: 'Muzlatgichda saqlang (2–8°C)', speak: 'Muzlatgichda saqlang' },
+        room: { label: 'Xona haroratida saqlang', speak: 'Xona haroratida saqlang' }
+      },
+      waterLine: 'Ko‘p suv iching.',
+      storSentence: { fridge: 'Muzlatgichda saqlang (2–8°C).', room: 'Xona haroratida saqlang.' },
+      wsBoth: { fridge: 'Ko‘p suv iching va muzlatgichda saqlang (2–8°C).', room: 'Ko‘p suv iching va xona haroratida saqlang.' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      var u = this.units[unit];
+      if (qty === 0.5) return 'yarim ' + u.label;
+      return String(qty) + ' ' + u.label;
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var siteTo = this.join(listOf(sites, 'to'));
+      var core;
+      if (verb === 'uong') core = (q || 'dori') + ' iching' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      else if (verb === 'boi') core = siteTo + ' ' + q + ' surting';
+      else if (verb === 'nho') core = siteTo + ' ' + q + ' tomizing';
+      else if (verb === 'chovao') core = siteTo + ' ' + q + ' soling';
+      else core = (q || 'dori') + ' ishlating' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      var when = (timeTxt && mealTxt) ? (timeTxt + ', ' + mealTxt) : (timeTxt || mealTxt);
+      return capFirst(when ? when + ' ' + core : core);
+    };
+    PACKS.uz = P;
+
+    /* ------------------------------------------------------------------
+       13) 🇹🇷 튀르키예 (tr)
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'tr', locale: 'tr-TR', htmlLang: 'tr', flag: '🇹🇷',
+      country: '튀르키예', ko: '튀르키예어', native: 'Türkçe',
+      en: 'Turkish Turkiye Turkey', alias: '튀르키예 터키 turkish turkey türkiye',
+      speech: ['tr-TR', 'tr'], dir: 'ltr', end: '.', and: 've',
+      greet: 'Merhaba! Hoş geldiniz!',
+      tax: 'Tax Free için lütfen pasaportunuzu gösterin.',
+      taxTile: 'Pasaportunuzu gösterin.',
+      price: 'Toplam {n} won.', cur: 'won', placeholder: 'Tutar girin', half: 'yarım',
+      panels: { time: 'Zaman', meal: 'Yemekten önce·sonra', qty: 'Miktar', site: 'Bölge', method: 'Kullanım', store: 'Saklama', tax: 'Tax Free · Fiyat' },
+      times: {
+        sang: { label: 'Sabah', phrase: 'sabah', speak: 'Sabah' },
+        trua: { label: 'Öğle', phrase: 'öğle', speak: 'Öğle' },
+        toi: { label: 'Akşam', phrase: 'akşam', speak: 'Akşam' },
+        ngu: { label: 'Yatmadan önce', phrase: 'yatmadan önce', speak: 'Yatmadan önce' }
+      },
+      meal: {
+        truoc: { label: 'Yemekten önce', phrase: 'yemekten önce', speak: 'Yemekten önce' },
+        sau: { label: 'Yemekten sonra', phrase: 'yemekten sonra', speak: 'Yemekten sonra' },
+        nuoc: { label: 'Bol su için', phrase: 'bol su için', speak: 'Bol su için' }
+      },
+      mealBoth: 'yemekten önce ve sonra',
+      units: {
+        vien: { label: 'tablet', speak: 'tablet' },
+        giot: { label: 'damla', speak: 'damla' },
+        cai: { label: 'adet', speak: 'adet' },
+        lan: { label: 'kez', speak: 'kez' },
+        ml: { label: 'ml', speak: 'mililitre' }
+      },
+      sites: {
+        mat: { label: 'göz', to: 'göze', speak: 'göz' },
+        mui: { label: 'burun', to: 'burna', speak: 'burun' },
+        mieng: { label: 'ağız', to: 'ağza', speak: 'ağız' },
+        tai: { label: 'kulak', to: 'kulağa', speak: 'kulak' }
+      },
+      methods: {
+        uong: { label: 'İçin', speak: 'İçin' },
+        boi: { label: 'Sürün', speak: 'Sürün' },
+        nho: { label: 'Damlatın', speak: 'Damlatın', alt: 'Ağza koyun', altSpeak: 'Ağza koyun' }
+      },
+      stor: {
+        fridge: { label: 'Buzdolabında saklayın (2–8°C)', speak: 'Buzdolabında saklayın' },
+        room: { label: 'Oda sıcaklığında saklayın', speak: 'Oda sıcaklığında saklayın' }
+      },
+      waterLine: 'Bol su için.',
+      storSentence: { fridge: 'Buzdolabında saklayın (2–8°C).', room: 'Oda sıcaklığında saklayın.' },
+      wsBoth: { fridge: 'Bol su için ve buzdolabında saklayın (2–8°C).', room: 'Bol su için ve oda sıcaklığında saklayın.' }
+    });
+    P.qtyText = function (qty, unit) {
+      if (!unit) return '';
+      var u = this.units[unit];
+      if (qty === 0.5) return 'yarım ' + u.label;
+      return String(qty) + ' ' + u.label;
+    };
+    P.sentence = function (verb, q, sites, times, meal) {
+      var siteTxt = this.join(listOf(sites, 'label'));
+      var siteTo = this.join(listOf(sites, 'to'));
+      var core;
+      if (verb === 'uong') core = (q || 'ilaç') + ' için' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      else if (verb === 'boi') core = siteTo + ' ' + q + ' sürün';
+      else if (verb === 'nho') core = siteTo + ' ' + q + ' damlatın';
+      else if (verb === 'chovao') core = siteTo + ' ' + q + ' koyun';
+      else core = (q || 'ilaç') + ' kullanın' + (siteTxt ? ' (' + siteTxt + ')' : '');
+      var timeTxt = joinTimes(this, times), mealTxt = this.mealText(meal);
+      return capFirst((timeTxt && mealTxt) ? (timeTxt + ' ' + mealTxt + ' ' + core) : ((timeTxt || mealTxt) ? ((timeTxt || mealTxt) + ' ' + core) : core));
+    };
+    PACKS.tr = P;
+
+    /* ------------------------------------------------------------------
+       14) 🇻🇳 베트남 (vi) — v2 엔진 100% 보존, 팩은 라벨·음성·테스트용
+       ------------------------------------------------------------------ */
+    P = mkBase({
+      id: 'vi', locale: 'vi-VN', htmlLang: 'vi', flag: '🇻🇳',
+      country: '베트남', ko: '베트남어', native: 'Tiếng Việt',
+      en: 'Vietnamese Vietnam', alias: '베트남 베트남어 vietnamese vietnam',
+      speech: ['vi-VN', 'vi'], dir: 'ltr', end: '.', and: 'và',
+      greet: IDLE_BOARD.vi, subKo: IDLE_BOARD.ko,
+      tax: TAX_VI, taxTile: 'Vui lòng cho xem hộ chiếu.',
+      price: 'Tổng cộng {n} won.', cur: 'won', placeholder: 'Nhập số tiền', half: 'nửa',
+      panels: { time: 'Thời gian', meal: 'Trước / sau ăn', qty: 'Số lượng', site: 'Vị trí', method: 'Cách dùng', store: 'Bảo quản', tax: 'Tax Free · Giá tiền' },
+      times: {
+        sang: { label: TIMES.sang.vi, phrase: TIMES.sang.phrase, speak: TIMES.sang.speak },
+        trua: { label: TIMES.trua.vi, phrase: TIMES.trua.phrase, speak: TIMES.trua.speak },
+        toi: { label: TIMES.toi.vi, phrase: TIMES.toi.phrase, speak: TIMES.toi.speak },
+        ngu: { label: TIMES.ngu.vi, phrase: TIMES.ngu.phrase, speak: TIMES.ngu.speak }
+      },
+      meal: {
+        truoc: { label: MEALS.truoc.vi, phrase: 'trước ăn', speak: MEALS.truoc.speak },
+        sau: { label: MEALS.sau.vi, phrase: 'sau ăn', speak: MEALS.sau.speak },
+        nuoc: { label: MEALS.nuoc.vi, phrase: 'uống nhiều nước', speak: MEALS.nuoc.speak }
+      },
+      mealBoth: 'trước và sau ăn',
+      units: {
+        vien: { label: UNITS.vien.vi, speak: UNITS.vien.speak },
+        giot: { label: UNITS.giot.vi, speak: UNITS.giot.speak },
+        cai: { label: UNITS.cai.vi, speak: UNITS.cai.speak },
+        lan: { label: UNITS.lan.vi, speak: UNITS.lan.speak },
+        ml: { label: UNITS.ml.vi, speak: UNITS.ml.speak }
+      },
+      sites: {
+        mat: { label: SITES.mat.vi, speak: SITES.mat.speak },
+        mui: { label: SITES.mui.vi, speak: SITES.mui.speak },
+        mieng: { label: SITES.mieng.vi, speak: SITES.mieng.speak },
+        tai: { label: SITES.tai.vi, speak: SITES.tai.speak }
+      },
+      methods: {
+        uong: { label: 'Uống', speak: METHODS.uong.speak },
+        boi: { label: 'Bôi', speak: METHODS.boi.speak },
+        nho: { label: 'Nhỏ', speak: METHODS.nho.speak, alt: 'Cho vào', altSpeak: 'Cho vào' }
+      },
+      stor: {
+        fridge: { label: STORAGES.fridge.vi, speak: STORAGES.fridge.speakWord },
+        room: { label: STORAGES.room.vi, speak: STORAGES.room.speakWord }
+      },
+      waterLine: 'Uống nhiều nước.',
+      storSentence: { fridge: 'Bảo quản lạnh (2–8°C).', room: 'Bảo quản nhiệt độ phòng.' },
+      wsBoth: { fridge: 'Nhớ uống nhiều nước và bảo quản lạnh (2–8°C).', room: 'Nhớ uống nhiều nước và bảo quản nhiệt độ phòng.' }
+    });
+    P.qtyText = function (qty, unit, speech) {
+      if (!unit) return '';
+      var qw = speech ? qtyToWords(qty) : formatQtyDisplay(qty);
+      var uw = speech ? this.units[unit].speak : this.units[unit].label;
+      return qw + ' ' + uw;
+    };
+    P.sentence = null; // vi는 v2 엔진(composeVi)을 그대로 쓴다
+    PACKS.vi = P;
+  })();
+
+  /* 지금 고른 나라 (기본값 베트남) */
+  var curLangId = 'vi';
+  var curPack = PACKS.vi;
+
+  /* 다른 나라 문장 조립 — vi는 v2 엔진 그대로 */
+  function composeLang(st, speech, pack) {
+    st = cloneState(st);
+    var out = [];
+    var main = mainClauseLang(st, speech, pack);
+    if (main) out.push(main + pack.end);
+    var water = st.meal.indexOf('nuoc') >= 0;
+    var storKey = (st.storage && pack.stor[st.storage]) ? st.storage : null;
+    if (water || storKey) out.push(pack.ws(water, storKey));
+    if (st.price != null && st.price > 0) {
+      out.push(pack.price.replace('{n}', speech ? String(st.price) : formatWonComma(st.price)));
+    }
+    if (st.taxFree) out.push(pack.tax);
+    return out.join(' ');
+  }
+
+  function mainClauseLang(st, speech, pack) {
+    if (!hasMainSelection(st)) return '';
+    var verb = resolveVerb(st);
+    var q = pack.qtyText(st.qty, st.unit, speech);
+    var sites = [];
+    var sKeys = ordered(st.sites, SITE_ORDER);
+    for (var i = 0; i < sKeys.length; i++) sites.push(pack.sites[sKeys[i]]);
+    var times = [];
+    var tKeys = ordered(st.times, TIME_ORDER);
+    for (var j = 0; j < tKeys.length; j++) times.push(pack.times[tKeys[j]]);
+    var hasT = st.meal.indexOf('truoc') >= 0;
+    var hasS = st.meal.indexOf('sau') >= 0;
+    var meal = (hasT && hasS) ? 'both' : (hasT ? 'truoc' : (hasS ? 'sau' : ''));
+    return pack.sentence(verb, q, sites, times, meal, speech);
+  }
+
+  function composeCur(st, speech) {
+    if (curLangId === 'vi') return composeVi(st, speech);
+    return composeLang(st, speech, curPack);
+  }
+
+  function idleBoard() {
+    var p = curPack || PACKS.vi;
+    if (p.id === 'vi') return IDLE_BOARD;
+    return { type: 'idle', vi: p.greet, ko: p.subKo, speak: p.greet };
+  }
 
   /* =====================================================================
      2. 베트남어 숫자 읽기 (0 ~ 999,999,999,999)
@@ -1372,9 +2646,9 @@
   }
 
   function boardFromState(st) {
-    var vi = composeVi(st, false);
-    if (!vi) return null;
-    return { type: 'combo', vi: vi, ko: composeKo(st), speak: composeVi(st, true), state: cloneState(st) };
+    var txt = composeCur(st, false);
+    if (!txt) return null;
+    return { type: 'combo', vi: txt, ko: composeKo(st), speak: composeCur(st, true), state: cloneState(st), lang: curLangId };
   }
 
   function boardFromSnapshot(snap) {
@@ -1430,9 +2704,19 @@
     return shortNameForSnapshot({ type: 'set', state: medPart(st) });
   }
 
-  /* 옛 내보내기용 보드 도우미 (테스트·호환) */
+  /* 옛 내보내기용 보드 도우미 (테스트·호환) — 지금 고른 나라 말로 만든다 */
   function priceBoard(amount) {
     amount = Math.max(0, Math.floor(Number(amount) || 0));
+    if (curLangId !== 'vi') {
+      var tp = emptyState();
+      tp.price = amount > 0 ? amount : null;
+      return {
+        type: 'price', amount: amount, lang: curLangId,
+        vi: composeLang(tp, false, curPack),
+        ko: composeKo(tp),
+        speak: composeLang(tp, true, curPack)
+      };
+    }
     return {
       type: 'price',
       amount: amount,
@@ -1444,9 +2728,29 @@
   function storageBoard(key) {
     var s = STORAGES[key];
     if (!s) return null;
+    if (curLangId !== 'vi') {
+      var ts = emptyState();
+      ts.storage = key;
+      return {
+        type: 'storage', key: key, lang: curLangId,
+        vi: composeLang(ts, false, curPack),
+        ko: composeKo(ts),
+        speak: composeLang(ts, true, curPack)
+      };
+    }
     return { type: 'storage', key: key, vi: capFirst(s.vi), ko: s.longKo, speak: capFirst(s.speak) };
   }
   function taxBoard() {
+    if (curLangId !== 'vi') {
+      var tt = emptyState();
+      tt.taxFree = true;
+      return {
+        type: 'taxfree', lang: curLangId,
+        vi: composeLang(tt, false, curPack),
+        ko: composeKo(tt),
+        speak: composeLang(tt, true, curPack)
+      };
+    }
     return { type: 'taxfree', vi: TAX_VI, ko: TAX_KO, speak: TAX_VI };
   }
 
@@ -1510,6 +2814,23 @@
   var saveCancel = $('saveCancel');
   var saveOk = $('saveOk');
 
+  /* v3: 나라 전환 · 검색 · 기타 국가 */
+  var btnLang = $('btnLang');
+  var langPillName = $('langPillName');
+  var langPillFlag = $('langPillFlag');
+  var langSheet = $('langSheet');
+  var langSearch = $('langSearch');
+  var langGrid = $('langGrid');
+  var langEmpty = $('langEmpty');
+  var langClose = $('langClose');
+  var otherPreview = $('otherPreview');
+  var btnOtherCopy = $('btnOtherCopy');
+  var linkOtherTranslate = $('linkOtherTranslate');
+  var langCards = {};
+  var VI_TEXT = null;
+  var PANEL_KEY_BY_ID = { hTime: 'time', hMeal: 'meal', hQty: 'qty', hSite: 'site', hMethod: 'method', hStore: 'store', hTax: 'tax' };
+  var TRANS_BASE = 'https://translate.google.com/?sl=ko&op=translate&text=';
+
   /* =====================================================================
      6. 효과음 (AudioContext 확인 후 아주 부드러운 톡)
      ===================================================================== */
@@ -1571,48 +2892,61 @@
   }
 
   /* =====================================================================
-     7. 음성 (speechSynthesis vi-VN) + 미지원 폴백
+     7. 음성 (speechSynthesis — 고른 나라 언어) + 미지원 폴백
      ===================================================================== */
   var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
-  var viVoice = null;
+  var curVoice = null;
   var speechBlocked = false;
   var speakingRef = null;
   var speakTimer = null;
   var lastNoVoiceNotice = 0;
 
-  function detectVoice() {
-    if (!synth) {
-      viVoice = null;
-      updateVoiceBadge();
-      return;
-    }
+  function normLang(s) { return String(s || '').replace(/_/g, '-').toLowerCase(); }
+
+  /* 팩의 speech 후보(우선순위 순)에서 기기 음성을 찾는다.
+     예) tl: fil-PH ↔ tl-PH 폴백, zh-TW: 없으면 zh 음성으로 폴백 */
+  function findVoiceFor(pack) {
+    if (!synth) return null;
     var list = [];
     try { list = synth.getVoices() || []; } catch (e) { list = []; }
-    var found = null;
-    for (var i = 0; i < list.length; i++) {
-      var lg = String(list[i].lang || '');
-      if (/^vi([-_]|$)/i.test(lg)) { found = list[i]; break; }
+    var cands = pack.speech || [];
+    for (var c = 0; c < cands.length; c++) {
+      var cand = normLang(cands[c]);
+      for (var i = 0; i < list.length; i++) {
+        if (normLang(list[i].lang) === cand) return list[i];
+      }
+      for (var j = 0; j < list.length; j++) {
+        if (normLang(list[j].lang).indexOf(cand + '-') === 0) return list[j];
+      }
     }
-    viVoice = found;
+    return null;
+  }
+
+  function detectVoice() {
+    curVoice = synth ? findVoiceFor(curPack) : null;
     updateVoiceBadge();
+  }
+
+  function missingVoiceMsg() {
+    return '이 기기에 ' + curPack.ko + ' 음성이 없어요 — 글자로 보여 주세요 (설정 → 글자 읽어주기에서 설치)';
   }
 
   function updateVoiceBadge() {
     if (!voiceBadge) return;
-    if (synth && viVoice && !speechBlocked) {
+    if (synth && curVoice && !speechBlocked) {
       voiceBadge.className = 'voice-badge ok';
-      voiceBadge.textContent = '🔊 베트남어 음성 준비됨' + (viVoice.name ? ' · ' + viVoice.name : '');
-    } else if (synth && viVoice && speechBlocked) {
+      voiceBadge.textContent = '🔊 ' + curPack.ko + ' 음성 준비됨' + (curVoice.name ? ' · ' + curVoice.name : '');
+    } else if (synth && curVoice && speechBlocked) {
       voiceBadge.className = 'voice-badge warn';
-      voiceBadge.textContent = '⚠️ 이 화면에서는 베트남어 음성이 재생되지 않아요. 큰 글씨 전광판으로 쓰세요';
+      voiceBadge.textContent = '⚠️ 이 화면에서는 ' + curPack.ko + ' 음성을 재생하지 못해요 — 글자로 보여 주세요';
     } else {
       voiceBadge.className = 'voice-badge warn';
-      voiceBadge.textContent = '⚠️ 이 기기에 베트남어 음성이 없으면 큰 글씨 전광판으로 쓰세요';
+      voiceBadge.textContent = '⚠️ ' + missingVoiceMsg();
     }
   }
 
   function canSpeak() {
-    return !!(synth && viVoice && !speechBlocked);
+    return !!(synth && curVoice && !speechBlocked);
   }
 
   function setTalking(on) {
@@ -1633,8 +2967,8 @@
       updateVoiceBadge();
       return false;
     }
-    u.lang = 'vi-VN';
-    try { u.voice = viVoice; } catch (e) { /* 무시 */ }
+    u.lang = curPack.locale;
+    try { u.voice = curVoice; } catch (e) { /* 무시 */ }
     u.rate = 0.9;
     u.pitch = 1;
 
@@ -1663,7 +2997,7 @@
       if (!started) {
         speechBlocked = true;
         updateVoiceBadge();
-        showToast('이 화면에서는 베트남어 음성을 재생하지 못했어요. 큰 글씨 전광판으로 안내해 주세요.');
+        showToast('이 화면에서는 ' + curPack.ko + ' 음성을 재생하지 못했어요. 큰 글씨 전광판으로 보여 주세요.');
       }
     };
 
@@ -1679,7 +3013,7 @@
       try { synth.cancel(); } catch (e) { /* 무시 */ }
       speechBlocked = true;
       updateVoiceBadge();
-      showToast('이 화면에서는 베트남어 음성이 들리지 않아요. 큰 글씨 전광판으로 안내해 주세요.');
+      showToast('이 화면에서는 ' + curPack.ko + ' 음성이 들리지 않아요. 큰 글씨 전광판으로 보여 주세요.');
       done(false);
     }, 2200);
     return true;
@@ -1689,7 +3023,7 @@
     var now = Date.now();
     if (now - lastNoVoiceNotice < 2500) return;
     lastNoVoiceNotice = now;
-    showToast('이 기기에는 베트남어 음성이 없어요. 큰 글씨 전광판으로 보여 주세요.');
+    showToast(missingVoiceMsg());
   }
 
   function stopSpeech() {
@@ -1716,9 +3050,9 @@
     }, delay);
   }
 
-  /* 버튼을 누르면: 짧은 베트남어 단어를 바로 읽고 → 이어서 전광판 문장을 읽는다 */
+  /* 버튼을 누르면: 짧은 현지어 단어를 바로 읽고 → 이어서 전광판 문장을 읽는다 */
   function sayWordThenSentence(word) {
-    if (!canSpeak()) return;
+    if (!canSpeak()) { notifyNoVoice(); return; }
     clearTimeout(speakTimer);
     speak(word || '', function () {
       scheduleSentenceSpeech(260, 0);
@@ -1874,7 +3208,7 @@
   }
 
   function setBoard(b) {
-    if (!b) b = IDLE_BOARD;
+    if (!b) b = idleBoard();
     board = b;
     ledVi.textContent = b.vi;
     ledKo.textContent = b.ko;
@@ -1983,10 +3317,10 @@
     btnPrice.setAttribute('aria-pressed', state.price != null ? 'true' : 'false');
     if (state.price != null) {
       priceTileKo.textContent = formatWonComma(state.price) + '원';
-      priceTileVi.textContent = formatWonComma(state.price) + '원 · ' + formatWonDot(state.price) + ' won';
+      priceTileVi.textContent = formatWonComma(state.price) + '원 · ' + formatWonDot(state.price) + ' ' + curPack.cur;
     } else {
       priceTileKo.textContent = '( )원';
-      priceTileVi.textContent = '금액 입력 · Nhập số tiền';
+      priceTileVi.textContent = curLangId === 'vi' ? '금액 입력 · Nhập số tiền' : ('금액 입력 · ' + curPack.placeholder);
     }
 
     for (var j = 0; j < SLOT_ORDER.length; j++) {
@@ -2000,7 +3334,9 @@
       var q = parseFloat(chips[c].getAttribute('data-qty'));
       chips[c].setAttribute('aria-pressed', q === state.qty ? 'true' : 'false');
     }
-    nhoVi.textContent = (state.sites.indexOf('mieng') >= 0 && !hasDropSite(state.sites)) ? 'Cho vào' : 'Nhỏ';
+    var mouthOnly = (state.sites.indexOf('mieng') >= 0 && !hasDropSite(state.sites));
+    if (curLangId === 'vi') nhoVi.textContent = mouthOnly ? 'Cho vào' : 'Nhỏ';
+    else nhoVi.textContent = mouthOnly ? curPack.methods.nho.alt : curPack.methods.nho.label;
     qtyHint.hidden = state.unit != null;
     renderChips();
   }
@@ -2008,10 +3344,12 @@
   function afterStateChange() {
     renderControls();
     var b = boardFromState(state);
-    setBoard(b || IDLE_BOARD);
+    setBoard(b || idleBoard());
+    updateOtherBox();
   }
 
   function qtySpeakText() {
+    if (curLangId !== 'vi') return curPack.qtyText(state.qty, state.unit, true) || String(state.qty);
     var w = qtyToWords(state.qty);
     if (state.unit) w += ' ' + UNITS[state.unit].speak;
     return w;
@@ -2046,7 +3384,7 @@
     playTap('tap');
     popTile(btn);
     afterStateChange();
-    if (on) sayWordThenSentence(TIMES[key].speak);
+    if (on) sayWordThenSentence(tokenSpeakWord('times', key));
     else stopSpeech();
   });
 
@@ -2057,7 +3395,7 @@
     playTap('tap');
     popTile(btn);
     afterStateChange();
-    if (on) sayWordThenSentence(MEALS[key].speak);
+    if (on) sayWordThenSentence(tokenSpeakWord('meal', key));
     else stopSpeech();
   });
 
@@ -2068,7 +3406,7 @@
     playTap('tap');
     popTile(btn);
     afterStateChange();
-    if (on) sayWordThenSentence(UNITS[key].speak);
+    if (on) sayWordThenSentence(tokenSpeakWord('unit', key));
     else stopSpeech();
   });
 
@@ -2079,7 +3417,7 @@
     playTap('tap');
     popTile(btn);
     afterStateChange();
-    if (on) sayWordThenSentence(SITES[key].speak);
+    if (on) sayWordThenSentence(tokenSpeakWord('site', key));
     else stopSpeech();
   });
 
@@ -2091,9 +3429,11 @@
     popTile(btn);
     afterStateChange();
     if (!on) { stopSpeech(); return; }
-    var word = METHODS[key].speak;
+    var word = tokenSpeakWord('method', key);
     if (key === 'nho') {
-      word = (state.method === 'nho' && insetVerb(state) === 'chovao') ? 'Cho vào' : 'Nhỏ';
+      var mouthOnly = (state.sites.indexOf('mieng') >= 0 && !hasDropSite(state.sites));
+      if (curLangId === 'vi') word = mouthOnly ? 'Cho vào' : 'Nhỏ';
+      else word = mouthOnly ? curPack.methods.nho.altSpeak : curPack.methods.nho.speak;
     }
     sayWordThenSentence(word);
   });
@@ -2148,7 +3488,7 @@
           playTap(on ? 'ok' : 'tap');
           popTile(btn);
           afterStateChange();
-          if (on) sayWordThenSentence(STORAGES[key].speakWord);
+          if (on) sayWordThenSentence(curLangId === 'vi' ? STORAGES[key].speakWord : curPack.stor[key].speak);
           else stopSpeech();
         });
       })(nodes[i]);
@@ -2172,8 +3512,13 @@
     var val = priceDigits ? parseInt(priceDigits, 10) : 0;
     if (!(val > 0)) val = 0;
     sheetAmount.textContent = formatWonComma(val) + '원';
-    if (val > 0) sheetSay.textContent = docSoVn(val) + ' won';
-    else sheetSay.textContent = 'Nhập số tiền';
+    if (curLangId === 'vi') {
+      if (val > 0) sheetSay.textContent = docSoVn(val) + ' won';
+      else sheetSay.textContent = 'Nhập số tiền';
+    } else {
+      if (val > 0) sheetSay.textContent = formatWonComma(val) + ' ' + curPack.cur;
+      else sheetSay.textContent = curPack.placeholder;
+    }
   }
 
   function addDigits(str) {
@@ -2785,15 +4130,328 @@
   });
 
   /* =====================================================================
+     15-A. v3: 14개국 나라 전환 · 검색 · 기타 국가(한국어 복사/구글 번역)
+     ===================================================================== */
+
+  /* 베트남어(v2) 원래 타일·패널 문구를 시작할 때 한 번 그대로 보관해 둔다 */
+  function captureViText() {
+    VI_TEXT = { tiles: {}, panels: {}, taxTile: '', priceEmpty: '' };
+    var nodes = document.querySelectorAll('.tile[data-group]');
+    for (var i = 0; i < nodes.length; i++) {
+      var g = nodes[i].getAttribute('data-group');
+      var k = nodes[i].getAttribute('data-key');
+      var v = nodes[i].querySelector('.tile-vi');
+      if (v) VI_TEXT.tiles[g + '|' + k] = v.textContent;
+    }
+    var stn = document.querySelectorAll('[data-standalone="storage"]');
+    for (var s = 0; s < stn.length; s++) {
+      var sv = stn[s].querySelector('.tile-vi');
+      if (sv) VI_TEXT.tiles['storage|' + stn[s].getAttribute('data-key')] = sv.textContent;
+    }
+    var tx = btnTaxFree.querySelector('.tile-vi');
+    if (tx) VI_TEXT.taxTile = tx.textContent;
+    var panels = document.querySelectorAll('.panel');
+    for (var p = 0; p < panels.length; p++) {
+      var key = PANEL_KEY_BY_ID[panels[p].getAttribute('aria-labelledby')];
+      var pv = panels[p].querySelector('.panel-vi');
+      if (key && pv) VI_TEXT.panels[key] = pv.textContent;
+    }
+    VI_TEXT.priceEmpty = priceTileVi.textContent;
+  }
+
+  function tileLabel(group, key) {
+    if (curLangId === 'vi') return VI_TEXT.tiles[group + '|' + key] || '';
+    if (group === 'times') return curPack.times[key].label;
+    if (group === 'meal') return curPack.meal[key].label;
+    if (group === 'unit') return curPack.units[key].label;
+    if (group === 'site') return curPack.sites[key].label;
+    if (group === 'method') return curPack.methods[key].label;
+    return '';
+  }
+
+  function updateStaticLabels() {
+    var nodes = document.querySelectorAll('.tile[data-group]');
+    for (var i = 0; i < nodes.length; i++) {
+      var g = nodes[i].getAttribute('data-group');
+      var k = nodes[i].getAttribute('data-key');
+      var v = nodes[i].querySelector('.tile-vi');
+      if (!v) continue;
+      if (g === 'method' && k === 'nho') continue; /* nhoVi는 renderControls가 부위에 맞춰 정한다 */
+      v.textContent = tileLabel(g, k);
+    }
+    var stn = document.querySelectorAll('[data-standalone="storage"]');
+    for (var s = 0; s < stn.length; s++) {
+      var stv = stn[s].querySelector('.tile-vi');
+      if (!stv) continue;
+      var sk = stn[s].getAttribute('data-key');
+      stv.textContent = curLangId === 'vi' ? VI_TEXT.tiles['storage|' + sk] : curPack.stor[sk].label;
+    }
+    var tx = btnTaxFree.querySelector('.tile-vi');
+    if (tx) tx.textContent = curLangId === 'vi' ? VI_TEXT.taxTile : curPack.taxTile;
+    var panels = document.querySelectorAll('.panel');
+    for (var p = 0; p < panels.length; p++) {
+      var key = PANEL_KEY_BY_ID[panels[p].getAttribute('aria-labelledby')];
+      var pv = panels[p].querySelector('.panel-vi');
+      if (key && pv) pv.textContent = curLangId === 'vi' ? VI_TEXT.panels[key] : curPack.panels[key];
+    }
+  }
+
+  /* 버튼을 누를 때 바로 읽어 주는 현지어 단어 */
+  function tokenSpeakWord(group, key) {
+    if (curLangId === 'vi') {
+      if (group === 'times') return TIMES[key].speak;
+      if (group === 'meal') return MEALS[key].speak;
+      if (group === 'unit') return UNITS[key].speak;
+      if (group === 'site') return SITES[key].speak;
+      if (group === 'method') return METHODS[key].speak;
+      return '';
+    }
+    if (group === 'times') return curPack.times[key].speak;
+    if (group === 'meal') return curPack.meal[key].speak;
+    if (group === 'unit') return curPack.units[key].speak;
+    if (group === 'site') return curPack.sites[key].speak;
+    if (group === 'method') return curPack.methods[key].speak;
+    return '';
+  }
+
+  function updateLangPill() {
+    if (!langPillName || !langPillFlag) return;
+    langPillName.textContent = curPack.country;
+    langPillFlag.textContent = curPack.flag;
+    btnLang.setAttribute('aria-label', '손님 나라 바꾸기 — 지금 ' + curPack.country);
+  }
+
+  function packHaystack(pk) {
+    return [pk.country, pk.ko, pk.native, pk.locale, pk.id, pk.en || '', pk.alias || ''].join(' ').toLowerCase();
+  }
+
+  function buildLangGrid() {
+    if (!langGrid) return;
+    clearChildren(langGrid);
+    for (var i = 0; i < LANG_ORDER.length; i++) {
+      (function (id) {
+        var pk = PACKS[id];
+        var b = el('button', 'lang-card');
+        b.type = 'button';
+        b.setAttribute('data-lang', id);
+        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', pk.country + ' ' + pk.flag + ' — ' + pk.native);
+        var top = el('span', 'lang-card-top');
+        var ko = el('span', 'lang-ko');
+        ko.textContent = pk.country;
+        var fl = el('span', 'lang-flag');
+        fl.setAttribute('aria-hidden', 'true');
+        fl.textContent = pk.flag;
+        top.appendChild(ko);
+        top.appendChild(fl);
+        var nat = el('span', 'lang-native');
+        nat.setAttribute('lang', pk.htmlLang);
+        nat.setAttribute('dir', pk.dir);
+        nat.textContent = pk.native;
+        b.appendChild(top);
+        b.appendChild(nat);
+        b.addEventListener('click', function () {
+          var same = (curLangId === id);
+          applyLanguage(id);
+          closeLangSheet();
+          playTap('ok');
+          popTile(b);
+          showToast(same ? ('이미 ' + pk.ko + '로 보고 있어요.') : ('전광판을 ' + pk.ko + '로 바꿨어요 — 조합은 그대로예요.'));
+        });
+        langGrid.appendChild(b);
+        langCards[id] = b;
+      })(LANG_ORDER[i]);
+    }
+  }
+
+  function updateLangGridState() {
+    for (var i = 0; i < LANG_ORDER.length; i++) {
+      var id = LANG_ORDER[i];
+      var b = langCards[id];
+      if (b) b.setAttribute('aria-pressed', curLangId === id ? 'true' : 'false');
+    }
+  }
+
+  function filterLangGrid(q) {
+    q = String(q || '').trim().toLowerCase();
+    var shown = 0;
+    for (var i = 0; i < LANG_ORDER.length; i++) {
+      var id = LANG_ORDER[i];
+      var ok = !q || packHaystack(PACKS[id]).indexOf(q) >= 0;
+      if (langCards[id]) langCards[id].hidden = !ok;
+      if (ok) shown++;
+    }
+    if (langEmpty) langEmpty.hidden = shown > 0;
+    return shown;
+  }
+
+  function closeLangSheet() {
+    btnLang.setAttribute('aria-expanded', 'false');
+    closeOverlay(langSheet);
+  }
+
+  function applyLanguage(id, opts) {
+    opts = opts || {};
+    if (!PACKS[id]) id = 'vi';
+    curLangId = id;
+    curPack = PACKS[id];
+
+    if (ledVi) {
+      ledVi.setAttribute('lang', curPack.htmlLang);
+      ledVi.setAttribute('dir', curPack.dir);
+      ledStage.setAttribute('dir', curPack.dir);
+      ledKo.setAttribute('dir', 'ltr');
+    }
+    if (sheetSay) {
+      sheetSay.setAttribute('lang', curPack.htmlLang);
+      sheetSay.setAttribute('dir', curPack.dir);
+    }
+
+    updateLangPill();
+    updateStaticLabels();
+
+    speechBlocked = false;
+    stopSpeech();
+    detectVoice();
+
+    afterStateChange(); /* 컨트롤·전광판·기타 국가 미리보기까지 지금 나라 말로 다시 그림 */
+    updateLangGridState();
+
+    if (setSheet && !setSheet.hidden) renderSets();
+    if (slotSheet && !slotSheet.hidden) renderSlotSheet();
+
+    if (opts.persist !== false) {
+      try { localStorage.setItem(LANG_KEY, id); } catch (e) { /* 무시 */ }
+    }
+    if (!opts.silent && ledVi) {
+      ledVi.classList.remove('lang-swap');
+      void ledVi.offsetWidth;
+      ledVi.classList.add('lang-swap');
+      clearTimeout(langSwapTimer);
+      langSwapTimer = setTimeout(function () { ledVi.classList.remove('lang-swap'); }, 400);
+    }
+  }
+  var langSwapTimer = null;
+
+  /* ---------- 🌐 기타 국가: 한국어 문장 복사 + 구글 번역 열기 ---------- */
+  function otherKoText() {
+    return composeKo(state);
+  }
+
+  function updateOtherBox() {
+    if (!otherPreview) return;
+    var ko = otherKoText();
+    if (ko) {
+      otherPreview.textContent = ko;
+      otherPreview.classList.remove('empty');
+      linkOtherTranslate.setAttribute('href', TRANS_BASE + encodeURIComponent(ko));
+      btnOtherCopy.setAttribute('aria-disabled', 'false');
+    } else {
+      otherPreview.textContent = '아직 고른 조합이 없어요. 위 버튼으로 복약 조합을 만들면 여기에 한국어 문장이 나와요.';
+      otherPreview.classList.add('empty');
+      linkOtherTranslate.setAttribute('href', 'https://translate.google.com/?sl=ko&op=translate');
+      btnOtherCopy.setAttribute('aria-disabled', 'true');
+    }
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      try { ta.focus(); } catch (e) { /* 무시 */ }
+      try { ta.select(); ta.setSelectionRange(0, text.length); } catch (e) { /* 무시 */ }
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function copyKoreanSentence() {
+    var text = otherKoText();
+    if (!text) {
+      showToast('먼저 위 버튼으로 복약 조합을 만들어 주세요.');
+      return;
+    }
+    function done() {
+      playTap('ok');
+      showToast('한국어 문장을 복사했어요. 구글 번역에 붙여 넣어 보여 주세요.');
+    }
+    function fail() {
+      playTap('clear');
+      showToast('복사가 안 됐어요 — 위 한국어 문장을 길게 눌러 직접 복사해 주세요.');
+    }
+    var clip = (window.navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') ? navigator.clipboard : null;
+    if (clip) {
+      try {
+        var pr = clip.writeText(text);
+        if (pr && typeof pr.then === 'function') {
+          pr.then(done, function () { if (legacyCopy(text)) done(); else fail(); });
+        } else if (legacyCopy(text)) done(); else fail();
+      } catch (e) {
+        if (legacyCopy(text)) done(); else fail();
+      }
+    } else if (legacyCopy(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
+  function bindLangEvents() {
+    btnLang.addEventListener('click', function () {
+      langSearch.value = '';
+      filterLangGrid('');
+      updateLangGridState();
+      updateOtherBox();
+      playTap('tap');
+      popTile(btnLang);
+      btnLang.setAttribute('aria-expanded', 'true');
+      openOverlay(langSheet, langSearch);
+    });
+    $('langBackdrop').addEventListener('click', function () {
+      closeLangSheet();
+      playTap('tap');
+    });
+    langClose.addEventListener('click', function () {
+      closeLangSheet();
+      playTap('tap');
+    });
+    langSearch.addEventListener('input', function () { filterLangGrid(langSearch.value); });
+    btnOtherCopy.addEventListener('click', copyKoreanSentence);
+    linkOtherTranslate.addEventListener('click', function (ev) {
+      if (!otherKoText()) {
+        ev.preventDefault();
+        showToast('먼저 위 버튼으로 복약 조합을 만들어 주세요.');
+        return;
+      }
+      playTap('tap');
+    });
+  }
+
+  /* =====================================================================
      15. 초기화 (localStorage는 읽기만 — 덮어쓰지 않음)
      ===================================================================== */
+  captureViText();
+  buildLangGrid();
   loadSlots();
   updateSlotBarLabels();
-  renderControls();
-  setBoard(IDLE_BOARD);
   loadSavedSets();
   renderSets();
-  detectVoice();
+
+  var initLang = 'vi';
+  try {
+    var savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang && PACKS[savedLang]) initLang = savedLang;
+  } catch (e) { /* 무시 */ }
+  applyLanguage(initLang, { persist: false, silent: true });
+  bindLangEvents();
 
   if (synth && typeof synth.addEventListener === 'function') {
     try { synth.addEventListener('voiceschanged', detectVoice); } catch (e) { /* 무시 */ }
@@ -2836,7 +4494,43 @@
       return { 1: cloneSlot(slots[1]), 2: cloneSlot(slots[2]), 3: cloneSlot(slots[3]) };
     },
     activeSlot: function () { return activeSlot; },
-    voice: function () { return { hasSynth: !!synth, viVoice: viVoice ? viVoice.name : null, blocked: speechBlocked }; }
+    voice: function () { return { hasSynth: !!synth, voice: curVoice ? curVoice.name : null, lang: curVoice ? curVoice.lang : null, blocked: speechBlocked }; },
+    /* v3: 14개국 */
+    LANG_ORDER: LANG_ORDER.slice(),
+    composeLang: function (st, speech, code) { return composeLang(st, speech, PACKS[code || curLangId]); },
+    composeCur: composeCur,
+    lang: function () { return curLangId; },
+    setLang: function (code) { applyLanguage(code); return curLangId; },
+    idleBoard: idleBoard,
+    otherKo: function () { return otherKoText(); },
+    packInfo: function (code) {
+      var pk = PACKS[code];
+      if (!pk) return null;
+      var out = {
+        id: pk.id, locale: pk.locale, htmlLang: pk.htmlLang, flag: pk.flag,
+        country: pk.country, ko: pk.ko, native: pk.native, en: pk.en || '',
+        dir: pk.dir, end: pk.end, greet: pk.greet, subKo: pk.subKo,
+        tax: pk.tax, taxTile: pk.taxTile, price: pk.price, cur: pk.cur,
+        placeholder: pk.placeholder, half: pk.half,
+        panels: {}, times: {}, meal: {}, units: {}, sites: {}, methods: {}, stor: {},
+        mealBoth: pk.mealBoth, waterLine: pk.waterLine, storSentence: pk.storSentence, wsBoth: pk.wsBoth,
+        speech: pk.speech.slice(), search: packHaystack(pk)
+      };
+      ['panels', 'times', 'meal', 'units', 'sites', 'methods', 'stor'].forEach(function (grp) {
+        for (var k in pk[grp]) {
+          if (!Object.prototype.hasOwnProperty.call(pk[grp], k)) continue;
+          var src = pk[grp][k];
+          if (src && typeof src === 'object') {
+            var cp = {};
+            for (var f in src) if (Object.prototype.hasOwnProperty.call(src, f)) cp[f] = src[f];
+            out[grp][k] = cp;
+          } else {
+            out[grp][k] = src;
+          }
+        }
+      });
+      return out;
+    }
   };
 })();
 </script>
