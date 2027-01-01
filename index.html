@@ -23,6 +23,12 @@
             누르면 translateY(2px)·립이 1px로 줄며 손끝에 푹 눌리는 촉각
     · 선택됨(aria-pressed=true): 딥 네이비(#0b2545→#133863) + 순백 글씨 + 진한 립(#06172d)
     · 다크 모드: 차분한 슬레이트 네이비(#0a1322 바탕)에 맞춰 조화롭게.
+
+    v3.3.2 (2027-01-01) — 넓은 화면 왼쪽 전광판 고정(#59321) + 접는폰·가로 2열(#59339) + ✓ 마크 폴리싱
+    · 왼쪽 전광판을 .board-col 래퍼(grid item)로 감싸 position: sticky; top: 16px; align-self: start
+      → 오른쪽 버튼을 맨 아래까지 스크롤해도 왼쪽 전광판이 항상 또렷하게 고정.
+    · 미디어 쿼리 (min-width: 900px), (orientation: landscape) and (min-width: 640px) → 2열.
+    · 선택된 버튼 ✓ : top 5px · right 6px · 11px.
   */
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -552,9 +558,16 @@
 
   .app { max-width: 1240px; margin: 0 auto; }
 
-  /* ============ 상단 전광판 (끈적하게 머무름) ============ */
+  /* ============ v3.3.2: 왼쪽 전광판 컬럼 (스크롤해도 끈적하게 따라 내려옴) ============ */
+  /* 컬럼 래퍼가 곧 grid item 이자 sticky 주체 — 부모(html·body·.app)에 overflow: hidden/auto 없음 */
+  .board-col {
+    position: -webkit-sticky; position: sticky;
+    top: 0; z-index: 30;
+    align-self: start; min-width: 0;
+  }
+  /* ============ 상단 전광판 ============ */
   .board-shell {
-    position: sticky; top: 0; z-index: 30;
+    position: relative;
     background: linear-gradient(180deg, var(--case-1), var(--case-2));
     border-bottom-left-radius: 26px;
     border-bottom-right-radius: 26px;
@@ -889,8 +902,9 @@
   .tile[aria-pressed="true"] .tile-vi { color: var(--sub-on-accent); }
   .tick {
     display: none;
-    position: absolute; top: 5px; right: 7px;
-    font-size: 12px; font-weight: 800; line-height: 1;
+    /* v3.3.2: 한글 획에 살짝 스치던 ✓ — 더 작게(11px) 살짝 밀어 깔끔하게 분리 */
+    position: absolute; top: 5px; right: 6px;
+    font-size: 11px; font-weight: 800; line-height: 1;
     color: var(--fill-ink);
   }
   .tile[aria-pressed="true"] .tick { display: block; }
@@ -1230,16 +1244,20 @@
   .other-link { color: var(--ink); }
   .other-link:active { background-image: linear-gradient(180deg, var(--key-press-bg), var(--key-press-bg)); }
 
-  /* ============ 넓은 화면 (태블릿·가로·PC) ============ */
-  @media (min-width: 900px) {
+  /* ============ 넓은 화면 (태블릿·가로·PC·접는폰 내부) ============ */
+  /* v3.3.2: ≥900px 뿐만 아니라 가로로 눕힌 ≥640px(아이폰 듀오·폴더블 내부 760×700 등)도 2열 + 왼쪽 전광판 고정 */
+  @media (min-width: 900px), (orientation: landscape) and (min-width: 640px) {
     .app {
       display: grid;
       grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
       column-gap: 22px; align-items: start;
       padding: 18px 22px calc(20px + env(safe-area-inset-bottom));
     }
+    .board-col {
+      position: -webkit-sticky; position: sticky;
+      top: 16px; align-self: start;
+    }
     .board-shell {
-      position: sticky; top: 18px;
       border-radius: 28px;
       padding: 16px 16px 12px;
     }
@@ -1253,11 +1271,21 @@
     .sheet { border-radius: 26px; border-bottom: 1.5px solid var(--sheet-line); padding-bottom: 14px; }
     .toast { bottom: 28px; }
   }
+  /* v3.3.2: 가로로 눕힌 짧은 화면(폰 가로·접는폰 가로)은 전광판 단 높이를 낮춰 왼쪽 컬럼이 한 화면에 들어오게 */
+  @media (orientation: landscape) and (min-width: 640px) and (max-height: 560px) {
+    .board-shell { padding: 10px 12px 8px; }
+    .top-row { margin-bottom: 6px; }
+    .led { padding: 10px 12px; }
+    .led-stage { height: clamp(132px, 36vh, 240px); }
+    .led-ko { font-size: 19px; }
+    .voice-badge { font-size: 11px; margin-top: 4px; }
+  }
 </style>
 </head>
 <body>
 <div class="app">
 
+  <div class="board-col" id="boardCol">
   <header class="board-shell" id="boardShell">
     <div class="top-row">
       <button type="button" class="lang-pill" id="btnLang" aria-haspopup="dialog" aria-expanded="false" aria-label="손님 나라 바꾸기">
@@ -1279,6 +1307,7 @@
     <p class="voice-badge" id="voiceBadge" aria-live="polite"></p>
     <span class="led-more-hint" id="ledMoreHint" aria-hidden="true">↗ 크게</span>
   </header>
+  </div>
 
   <main class="controls">
 
@@ -3649,11 +3678,17 @@
   var priceDigits = '';
 
   /* 전광판 글자 크기 자동 맞춤 — 크게 시작해서 전광판 안에 다 들어올 때까지 줄인다 (여러 줄 여유롭게) */
+  function isTwoColLayout() {
+    return !!(window.matchMedia && window.matchMedia('(min-width: 900px), (orientation: landscape) and (min-width: 640px)').matches);
+  }
   function fitLed() {
     if (!ledVi || !ledStage) return;
     var availH = ledStage.clientHeight;
     if (!availH) return;
-    var max = Math.min(124, Math.max(58, Math.round(window.innerWidth * 0.2)));
+    /* v3.3.2: 2열(왼쪽 컬럼)에서는 전광판 실제 너비 기준으로 상한을 잡아 좁은 컬럼에서도 글씨가 균형 있게 */
+    var max = isTwoColLayout()
+      ? Math.min(124, Math.max(58, Math.round(ledStage.clientWidth * 0.30)))
+      : Math.min(124, Math.max(58, Math.round(window.innerWidth * 0.2)));
     var min = 15;
     var size = max;
     ledVi.style.fontSize = size + 'px';
